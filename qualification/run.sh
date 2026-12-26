@@ -1,4 +1,5 @@
 set -eu
+python3 qualification/oracle.py
 export CCACHE_BASEDIR=$PWD CCACHE_SLOPPINESS=pch_defines,time_macros
 tar xf Vocabulary/ORBvoc.txt.tar.gz -C Vocabulary
 for f in CMakeLists.txt Thirdparty/{DBoW2,g2o}/CMakeLists.txt; do
