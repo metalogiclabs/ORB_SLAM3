@@ -1,0 +1,16 @@
+name: Independent evidence lower bound
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/evidence-lean.yml','qualification/Independent.lean']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst | tar --zstd -x
+          lean-4.19.0-linux/bin/lean qualification/Independent.lean | tee audit
+          ! grep -E 'sorryAx|error:' audit
