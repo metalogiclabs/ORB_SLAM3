@@ -32,6 +32,7 @@ def read(folder, expected):
         groups[series+'-'+seq,int(block)].append([score(a)[1:],score(b)[1:]])
     print(folder,'blocks',len(groups),'pairs',sum(map(len,groups.values())))
     assert len(groups)==expected
+    assert sum(map(len,groups.values()))==dict(discovery=32,validation=60,precision=64,historical=32)[folder]
     return {k:np.array(v) for k,v in groups.items()}
 
 g=read('discovery',8)
@@ -47,6 +48,10 @@ print('common baseline',base,'passing',ok,'medians',m)
 for j in range(4):
     print('omit repetition',j,select(np.delete(X,j,axis=1))[2])
 # Exhaustive certificate for the measured panel rounded to micrometres.
+panels=[select(X)]+[select(np.delete(X,j,axis=1)) for j in range(4)]
+worst=np.max([results-baseline for baseline,results,_ in panels],axis=(0,2))
+assert set(np.flatnonzero(worst<=1))=={2,3,6,7}
+print('worst excess over baseline mm',worst)
 vals=np.rint(m*1000).astype(int).tolist()
 a,b=np.rint(base*1000).astype(int)
 assert ok and ok[0]==2
@@ -55,10 +60,13 @@ with open('Selection.lean','w') as f:
     print(f"""def passes (k : Fin 8) : Bool :=
   let (x,y) := panel[k.val]!
   decide (x ≤ {a+1000} ∧ y ≤ {b+1000})
-theorem minimum : passes 2 = true ∧
-    ∀ k : Fin 8, passes k = true → k.val % 4 ≥ 2 := by decide
+theorem tie : passes 2 = true ∧ passes 4 = true ∧ passes 0 = false := by decide
+def worst : List Int := {np.rint(worst*1000).astype(int).tolist()}
+def stable (k : Fin 8) : Bool := decide (worst[k.val]! ≤ 1000)
+theorem minimum : stable 2 = true ∧
+    ∀ k : Fin 8, stable k = true → k.val % 4 ≥ 2 := by decide
 #print axioms minimum""",file=f)
-for name,count in [('validation',16),('precision',13),('historical',8)]:
+for name,count in [('validation',16),('historical',8),('precision',13)]:
     groups=read(name,count)
     for s in sorted(set(k[0] for k in groups)):
         data=[v for (seq,k),v in groups.items() if seq==s]

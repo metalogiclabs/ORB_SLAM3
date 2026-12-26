@@ -16,6 +16,8 @@ Path('audit.cpp').write_text(r"""
 #include <opencv2/opencv.hpp>
 #include <cam/CamRadtan.h>
 #include <iostream>
+#include <random>
+#include <iomanip>
 #define UASSERT(x) CV_Assert(x)
 #define UASSERT_MSG(x,...) CV_Assert(x)
 """ + dec + r"""
@@ -25,7 +27,8 @@ float filtered(cv::Mat depthmap){
 """ + orb + r"""
     return imDepthToFeed.at<float>(1,1);
 }
-int main(){
+int main(int argc,char** argv){
+    std::cout<<std::setprecision(12);
     for(int i=0;i<2401;i++) {
         int n=i;
         cv::Mat d(6,6,CV_32F,cv::Scalar(1));
@@ -35,11 +38,32 @@ int main(){
             d.at<float>(2+j/2,2+j%2)=n%7;
             n/=7;
         }
-        std::cout<<" "<<filtered(d)<<"\\n";
+        std::cout<<" "<<filtered(d)<<"\n";
     }
     ov_core::CamRadtan camera(640,480);
     Eigen::VectorXd K(8); K << 240,240,320,240,0,0,0,0;
     camera.set_value(K);
+    std::mt19937 gen(std::stoul(argv[1]));
+    for(int i=0;i<2048;i++){
+        cv::Mat d(6,6,CV_32F,cv::Scalar(1));
+        d(cv::Rect(0,0,2,2)).setTo(0);
+        std::cout<<"H";
+        for(int j=0;j<4;j++){
+            int mm=gen()%4 ? 500+gen()%9001 : 0;
+            d.at<float>(2+j/2,2+j%2)=mm;
+            std::cout<<" "<<mm;
+        }
+        std::cout<<" "<<filtered(d);
+        for(int j=0;j<4;j++) {
+            cv::Mat crop=d(cv::Rect(2+j%2,2+j/2,2,2));
+            std::cout<<" "<<decimate(crop,2).at<float>(0,0);
+        }
+        float x=(int(gen()%201)-100)/400.f;
+        float z=(500+gen()%9501)/1000.f;
+        auto l=camera.distort_f(Eigen::Vector2f(x,0));
+        auto r=camera.distort_f(Eigen::Vector2f(x-0.25f/z,0));
+        std::cout<<" "<<x<<" "<<z<<" "<<l.x()<<" "<<r.x()<<"\n";
+    }
     for(int z=1;z<=6;z++) for(int ray=-2;ray<=2;ray++){
         float x=ray/16.f;
         auto l=camera.distort_f(Eigen::Vector2f(x,0));
@@ -79,10 +103,15 @@ def audit(name,rows,fields):
             return
     print(name,'impossible',collision(rows,range(len(fields))))
 B=[]; D=[]; V=[]; R=[]; F=[]; G=[]
-for line in subprocess.check_output('./audit',text=True).splitlines():
+import os
+seed=int(os.environ.get("GITHUB_RUN_ID","1"))%(2**32)
+print('held-out seed',seed)
+H=[]
+for line in subprocess.check_output(['./audit',str(seed)],text=True).splitlines():
     t,*v=line.split()
     z,*data=map(float,v)
-    if t=='B':
+    if t=='H': H.append([z]+data)
+    elif t=='B':
         xs=[int(z)//(7**j)%7 for j in range(4)]
         v=sorted(x for x in xs if x)
         expected={0:0,2:0,4:sum(v)/4}.get(len(v), v[len(v)//2] if v else 0)
@@ -132,3 +161,43 @@ for threshold in range(1,6):
         assert summary==truth
     print('threshold',threshold,'observed evidence mismatch if scalar alone used directly',lost,'of',len(B),'answers at zero',len(by_output[0]))
     assert len(by_output[0])==4
+
+# Discover minimal sufficient subsets over a declared vocabulary.
+def features(xs):
+    v=sorted(x for x in xs if x)
+    return (len(v),sum(v),min(v,default=0),max(v,default=0),sum(x*x for x in v))
+def answers(xs,t):
+    return (any(0<x<=t for x in xs),any(x>t for x in xs))
+def find(rows):
+    for k in range(6):
+        solutions=[]
+        for cols in it.combinations(range(5),k):
+            seen={}
+            for x,y in rows:
+                key=tuple(x[i] for i in cols)
+                if seen.setdefault(key,y)!=y: break
+            else: solutions.append(cols)
+        if solutions: return solutions
+train=[(features(xs),tuple(answers(xs,t) for t in range(7))) for xs,_ in B]
+print('minimum subsets',find(train),'answer classes',len(set(y for x,y in train)))
+assert (2,3) in find(train)
+assert len(H)==2048
+fail=[0,0,0,0]
+for row in H:
+    xs,d,phases=row[:4],row[4],row[5:9]
+    assert xs==phases
+    t=2000
+    truth=answers(xs,t)
+    v=sorted(z for z in xs if z)
+    assert d==({0:0,2:0,4:sum(v)/4}.get(len(v), v[len(v)//2] if v else 0))
+    fail[0]+=answers([d],t)!=truth
+    fail[1]+=answers(phases[:1],t)!=truth
+    for data in (xs,phases):
+        lo,hi=features(data)[2:4]
+        assert (0<lo<=t,hi>t)==truth
+    x,z,l,r=row[-4:]
+    p=camera.project(np.array([x*z,0.,z]))
+    for j,disp in enumerate([l-r,p.uL()-p.uR()]):
+        fail[j+2]+=int((disp>=30)!=(z<=2))
+print('held-out 2048 each; scalar disagreements ORB RTAB and two-view errors OpenVINS GTSAM',fail)
+print('summary mismatches on both depth producers: 0')
