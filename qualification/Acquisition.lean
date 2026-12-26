@@ -4,7 +4,7 @@ abbrev V := Option Bool
 def decide3 (e c i : V) : V :=
   if e = c then e else if c = i then c else if e = i then e else none
 def wrong (truth : Bool) (r : V) : Nat := if r = some (!truth) then 1 else 0
-def feasible (e c i : V) (t : Bool) := wrong t e + wrong t c + wrong t i ≤ 1
+abbrev feasible (e c i : V) (t : Bool) := wrong t e + wrong t c + wrong t i ≤ 1
 
 -- Every admissible truth is considered. An unknown answer has two witnesses.
 theorem exactDecision (e c i : V) (t : Bool) :
@@ -60,7 +60,7 @@ def sufficient (e c i : V) (k : Nat) :=
 theorem least (e c i : V) (k : Nat) :
     sufficient e c i k ↔ oracle e c i ≤ k := by
   unfold sufficient oracle
-  split <;> simp_all <;> try split <;> simp_all <;> omega
+  by_cases h : e = c <;> by_cases j : c = i <;> simp [h,j] <;> omega
 
 theorem overhead (e c i : V) : spend e c ≤ oracle e c i + 2 := by
   unfold spend oracle
