@@ -10,6 +10,8 @@ build() {
     cmake --build "$1/build" --target "$2" -j2
 }
 git grep -lz 'stdint-gcc.h' -- '*.cpp' '*.cc' '*.h' | xargs -0 -r sed -i 's/stdint-gcc.h/stdint.h/g'
+# In both builds preserve the pre-C++17 effect of incrementing a bool.
+sed -i 's/mnFullBAIdx++;/mnFullBAIdx = true;/g' src/LoopClosing.cc
 build Thirdparty/DBoW2 DBoW2
 sed -i '/# If RealSense SDK/,$d' CMakeLists.txt
 cat >> CMakeLists.txt <<'CMAKE'
