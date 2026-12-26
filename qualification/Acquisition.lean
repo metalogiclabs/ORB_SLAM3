@@ -60,7 +60,16 @@ def sufficient (e c i : V) (k : Nat) :=
 theorem least (e c i : V) (k : Nat) :
     sufficient e c i k ↔ oracle e c i ≤ k := by
   unfold sufficient oracle
-  by_cases h : e = c <;> by_cases j : c = i <;> simp [h,j] <;> omega
+  by_cases h : e = c
+  · rw [if_pos h]
+    simp [h] <;> omega
+  · rw [if_neg h]
+    by_cases j : c = i
+    · rw [if_pos j]
+      simp only [h, and_false, false_or]
+      simp [j] <;> omega
+    · rw [if_neg j]
+      simp [h,j]
 
 theorem overhead (e c i : V) : spend e c ≤ oracle e c i + 2 := by
   unfold spend oracle
@@ -86,3 +95,13 @@ theorem lower (p : V → Bool) :
 #print axioms least
 #print axioms overhead
 #print axioms lower
+
+-- If all three depend on a single potentially faulty source, either
+-- truth can coexist with the same reports. Only deferral is universal.
+theorem sharedFailure (out : V)
+    (h : ∀ t : Bool, out = none ∨ out = some t) : out = none := by
+  rcases h true with hx | hx
+  · exact hx
+  · have hf := h false
+    simp [hx] at hf
+#print axioms sharedFailure
