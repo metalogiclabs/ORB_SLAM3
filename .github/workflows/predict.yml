@@ -1,0 +1,51 @@
+name: Seal camera predictions
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/predict.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  predict:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch native products without reference data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for product in wheel orb rtab; do
+            run=51971318432
+            if [ "$product" = wheel ]; then run=51971318432; fi
+            for attempt in {1..80}; do
+              if gh run download "$run" -n "$product-$SEQ" -D "$product"; then break; fi
+              sleep 15
+            done
+            cp "$product/$product.txt" .
+          done
+          cmp orb/source.sha rtab/source.sha && cmp orb/frames rtab/frames
+          cp orb/frames .
+          sha256sum frames wheel.txt */*.sha *.txt
+          head -2 wheel.txt
+          pip install numpy==2.2.6
+          python qualification/predict.py
+          sha256sum frames predictions.json qualification/predict.py wheel.txt > forecast.sha
+          cat forecast.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-${{ matrix.seq }}
+          path: |
+            frames
+            predictions.json
+            forecast.sha
+            wheel.txt
+            */source.sha
