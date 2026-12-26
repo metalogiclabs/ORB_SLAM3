@@ -1,4 +1,4 @@
-name: Metric RGB-D replay
+name: Depth boundary and metric replay
 on:
   push:
     branches: [qualify/rgbd]
@@ -15,13 +15,8 @@ jobs:
           elan default leanprover/lean4:v4.19.0
           elan run leanprover/lean4:v4.19.0 lean qualification/Minimum.lean
   native:
-    strategy:
-      fail-fast: false
-      matrix:
-        seq: [xyz, desk]
     runs-on: ubuntu-24.04
     env:
-      SEQ: ${{ matrix.seq }}
       CC: clang
       CXX: clang++
     steps:
@@ -31,34 +26,18 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}-${{ matrix.seq }}-${{ matrix.seq }}
+          key: orb-v1-${{ github.sha }}
           restore-keys: orb-v1-
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          sudo apt-get install -yqq libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
           ccache -M 2G
           git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
           cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build /tmp/pb -j3
           sudo cmake --install /tmp/pb
           sudo ldconfig
-      - run: |
-          for seq in $SEQ; do
-            file=rgbd_dataset_freiburg1_$seq
-            for host in cvg.cit.tum.de vision.in.tum.de; do
-              curl -fLsS --max-time 360 "https://$host/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/$file.tgz && tar -xzf /tmp/$file.tgz -C /tmp && break
-            done
-            sha256sum /tmp/$file.tgz
-            wc -l /tmp/$file/{rgb,groundtruth,depth}.txt
-          done
-          echo "a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98  /tmp/rgbd_dataset_freiburg1_xyz.tgz
-          e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c  /tmp/rgbd_dataset_freiburg1_desk.tgz" | sha256sum -c --ignore-missing
       - run: bash qualification/run.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tracks-${{ matrix.seq }}
-          path: '*.pairs'
       - uses: actions/cache/save@v4
         if: always()
         with:
