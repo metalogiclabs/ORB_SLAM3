@@ -26,6 +26,17 @@ float filtered(cv::Mat depthmap){
     return imDepthToFeed.at<float>(1,1);
 }
 int main(){
+    for(int i=0;i<2401;i++) {
+        int n=i;
+        cv::Mat d(6,6,CV_32F,cv::Scalar(1));
+        d(cv::Rect(0,0,2,2)).setTo(0);
+        std::cout<<"B "<<i;
+        for(int j=0;j<4;j++){
+            d.at<float>(2+j/2,2+j%2)=n%7;
+            n/=7;
+        }
+        std::cout<<" "<<filtered(d)<<"\\n";
+    }
     ov_core::CamRadtan camera(640,480);
     Eigen::VectorXd K(8); K << 240,240,320,240,0,0,0,0;
     camera.set_value(K);
@@ -67,11 +78,17 @@ def audit(name,rows,fields):
             print(name,len(rows),'witness',witness,'minimum extra',n,'choices',[[fields[i] for i in c] for c in choices])
             return
     print(name,'impossible',collision(rows,range(len(fields))))
-D=[]; V=[]; R=[]; F=[]; G=[]
+B=[]; D=[]; V=[]; R=[]; F=[]; G=[]
 for line in subprocess.check_output('./audit',text=True).splitlines():
     t,*v=line.split()
     z,*data=map(float,v)
-    if t=='V':
+    if t=='B':
+        xs=[int(z)//(7**j)%7 for j in range(4)]
+        v=sorted(x for x in xs if x)
+        expected={0:0,2:0,4:sum(v)/4}.get(len(v), v[len(v)//2] if v else 0)
+        assert data[0]==expected
+        B.append((xs,data[0]))
+    elif t=='V':
         V.append((z,*data))
     else:
         mask,hole,old,new,*phases=data
@@ -97,3 +114,21 @@ for name,rows in [('OpenVINS',V),('GTSAM',G)]:
     # Physical points at 1 and 4 metres with baselines 0.125 and 0.5
     # produce equal disparity. Here the baseline is a necessary assumption.
     assert 240*.125/1==240*.5/4
+
+assert len(B)==2401
+from collections import defaultdict
+for threshold in range(1,6):
+    by_output=defaultdict(set)
+    lost=0
+    for xs,d in B:
+        ys=set(xs)-{0}
+        truth=(any(z<=threshold for z in ys),any(z>threshold for z in ys))
+        by_output[d].add(truth)
+        predicted=(0<d<=threshold,d>threshold)
+        lost+=predicted!=truth
+        summary=(False,False)
+        for z in xs:
+            summary=(summary[0] or 0<z<=threshold, summary[1] or z>threshold)
+        assert summary==truth
+    print('threshold',threshold,'observed evidence mismatch if scalar alone used directly',lost,'of',len(B),'answers at zero',len(by_output[0]))
+    assert len(by_output[0])==4
