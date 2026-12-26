@@ -1,0 +1,46 @@
+name: Frozen transfer and independent recount
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/score-motion.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [rpy,desk,xyz]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce detector and score
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/score
+          source /tmp/score/bin/activate
+          pip install numpy==2.2.6
+          seq=${{ matrix.seq }}
+          for id in 51966465501 51966195520; do
+            for i in {1..80};do
+              status=$(gh run view "$id" --json jobs --jq ".jobs[] | select(.name | contains(\"($seq)\")) | .status")
+              if [[ $status = completed ]];then break;fi
+              sleep 15
+            done
+          done
+          bash qualification/transfer.sh "$seq" 51966195520 51966465501
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.seq }}
+          path: |
+            decisions.json
+            predictions.sha
+            score.json
+            poses
+            frames
+            motion.txt
+            truth.txt
