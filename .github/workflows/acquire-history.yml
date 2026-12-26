@@ -1,0 +1,55 @@
+name: Known failure replay
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/acquire-history.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stress the sealed policy against known failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/h
+          source /tmp/h/bin/activate
+          pip install numpy==2.2.6
+          for seq in rpy desk desk2 room xyz 360 plant;do
+            mkdir "$seq"
+            cd "$seq"
+            echo "SEQUENCE $seq"
+            if [[ $seq == plant || $seq == 360 ]];then
+              gh run download 51970408276 -n blind-$seq -D b
+              cp -r b/{frames,poses,estimates.json} .
+              python -c 'import json; d={r[1]:r[3:5] for r in json.load(open("b/past/decisions.json"))}; [print(i,*d.get(i,[-1,-1])) for i in range(len(open("frames").readlines())-10)]' > motion.txt
+            else
+              case $seq in
+               room|desk2) id=51967639754;;
+               *) id=51967153250;;
+              esac
+              gh run download $id -n results-$seq -D b
+              gh run download 51970242563 -n guard-$seq -D rec
+              cp rec/estimates.json .
+              cp -r b/{poses,frames,motion.txt} .
+            fi
+            sed -e 's/p.stem,i,x/("rtab" if p.stem=="rtab" else "orb"),i,x/' -e '/assert set(x\[0\]/d' ../qualification/acquire.py > ../qualification/archive.py
+            python ../qualification/archive.py
+            sha256sum frozen.json policy.json > seal
+            cp b/truth.txt reference.txt
+            python ../qualification/acquisition_score.py "$seq"
+            if test -f poses/orb.xyz;then node ../qualification/acquisition_check.js;fi
+            sha256sum -c seal
+            cd ..
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history
+          path: |
+            */acquired.json
+            */frozen.json
+            */seal
