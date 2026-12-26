@@ -19,8 +19,9 @@
 
 
 #include "System.h"
-#include <limits>
 #include "Converter.h"
+#include <algorithm>
+#include <cmath>
 #include <thread>
 #include <pangolin/pangolin.h>
 #include <iomanip>
@@ -341,16 +342,37 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
         cv::resize(im,resizedIm,settings_->newImSize());
         imToFeed = resizedIm;
 
-        // Missing depth must contribute neither range nor weight.
-        cv::Mat ranges, weights;
-        depthmap.convertTo(ranges, CV_32F);
-        cv::Mat valid = (ranges > 0) & (ranges < std::numeric_limits<float>::infinity());
-        ranges.setTo(0, ~valid);
-        valid.convertTo(weights, CV_32F, 1.0 / 255);
-        cv::resize(ranges, ranges, settings_->newImSize());
-        cv::resize(weights, weights, settings_->newImSize());
-        cv::divide(ranges, weights, imDepthToFeed);
-        imDepthToFeed.setTo(0, weights == 0);
+        cv::resize(depthmap,imDepthToFeed,settings_->newImSize());
+
+        // At half resolution each output covers exactly four depth samples.
+        // For incomplete blocks use an observed depth, not a blend across an edge.
+        if(depthmap.cols == 2*imDepthToFeed.cols && depthmap.rows == 2*imDepthToFeed.rows)
+        {
+            cv::Mat depth;
+            depthmap.convertTo(depth,CV_32F);
+            imDepthToFeed.convertTo(imDepthToFeed,CV_32F);
+            for(int y = 0; y < imDepthToFeed.rows; ++y)
+            {
+                const float* top = depth.ptr<float>(2*y);
+                const float* bottom = depth.ptr<float>(2*y+1);
+                float* out = imDepthToFeed.ptr<float>(y);
+                for(int x = 0; x < imDepthToFeed.cols; ++x)
+                {
+                    float valid[4];
+                    int n = 0;
+                    for(float d : {top[2*x],top[2*x+1],bottom[2*x],bottom[2*x+1]})
+                        if(d > 0 && std::isfinite(d))
+                            valid[n++] = d;
+
+                    if(n == 4)
+                        continue;
+
+                    // Lower median favors the foreground in a tie.
+                    std::sort(valid,valid+n);
+                    out[x] = n ? valid[(n-1)/2] : 0;
+                }
+            }
+        }
     }
 
     // Check mode change
