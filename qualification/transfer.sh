@@ -23,6 +23,6 @@ python qualification/claims.py
 python qualification/decide.py
 sha256sum decisions.json | tee predictions.sha
 gh run download "$estimate" -n "scoring-$seq"
-python qualification/evaluate.py
+python qualification/evaluate.py "$seq"
 sha256sum -c predictions.sha
 node qualification/recount.js
