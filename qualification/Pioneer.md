@@ -1,0 +1,7 @@
+# Physical witness protocol
+
+Fresh RGB-D only runs on Freiburg 2 Pioneer slam2 and slam3, ORB-SLAM3 and RTAB-Map. Wheel messages from the paired ROS bags are held out of the trackers. Both recordings are evaluation data. No calibration from references. No image-based selection of thresholds. This is procedural blinding, not external custody.
+
+Primary task is a ten-associated-frame translation chord with absolute error over 50 mm. Secondary tasks are relative rotation magnitude over 5 degrees and the same two metrics at lag 30. Use the same rule on all four trajectories. Compare the camera centre with the wheel base only after allowing 0.5 m radius times relative rotation chord, 20 mm base error, and 2 degrees rotation error. These are unvalidated premises, including timing. A constant sensor mounting preserves rotation magnitude. Log missing endpoints, residual budget violations, misses and false positives. No statement of absolute pose or safety. A positive demonstration requires a natural true alarm for each engine on the same metric, no false alarms on that metric, and must report every premise violation. A bad budget precludes unconditional verification. No synthetic shifts count.
+
+Freeze forecasts before opening the motion capture reference. Match reference times greedily within 20 ms as before. Independently recount. Overlapping windows are dependent. Fixed script takes plain numeric poses (seconds, metres, xyzw). Changes for transport or file layout must be documented.
