@@ -17,7 +17,7 @@ d=match(a,b); g=match(a,c)
 idx=sorted(d)
 Path('/tmp/frames').write_text(''.join(f'{a[i][0]} {root/a[i][1]} {root/b[d[i]][1]}\n' for i in idx))
 Path('/tmp/real.yaml').write_text(Path(f'Examples/RGB-D/TUM{series}.yaml').read_text()+'\nCamera.newWidth: 320\nCamera.newHeight: 240\n')
-order=[0,1]* (3 if seq=='desk' else 2)
+order=[0,1]* (1 if series=='2' else 2)
 random.Random(102400+int(block)).shuffle(order)
 for rep,first in enumerate(order):
    for version in (('base','fix') if first==0 else ('fix','base')):

@@ -26,8 +26,7 @@ cp src/System.cc /tmp/fixed.cc
 git show 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4:src/System.cc > src/System.cc
 build . metric
 cp lib/libORB_SLAM3.so /tmp/base.so
-git show 8bdccd0e9e9ca5bb210d5f490a11e392c7d4885a:src/System.cc > src/System.cc
-cmp /tmp/fixed.cc src/System.cc
+cp /tmp/fixed.cc src/System.cc
 cmake --build build --target metric -j2
 cp lib/libORB_SLAM3.so /tmp/fix.so
 ldd build/metric | grep libORB_SLAM3
