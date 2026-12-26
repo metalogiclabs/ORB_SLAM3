@@ -1,0 +1,32 @@
+-- All values use micro-units (one millionth of a mm or degree).
+-- Bound each serialized claim and report centre by ±1 and
+-- each radius by its ceiling. This does not cover sensor modelling error.
+def separated (c t x e y h : Int) : Bool :=
+  decide ((c+t < x-e ∨ x+e < c-t) ∧ (c+t < y-h ∨ y+h < c-t))
+
+theorem roundedAlarm (c t x e y h : Int)
+    (cert : separated c (t+1) x (e+1) y (h+1) = true)
+    (c' x' y' w : Int)
+    (hc : Near c 1 c') (hx : Near x 1 x') (hy : Near y 1 y')
+    (valid : Near x' e w ∨ Near y' h w) : ¬ Near c' t w := by
+  simp only [separated, decide_eq_true_eq] at cert
+  unfold Near at *
+  omega
+
+-- A three-way reply conveys more than an alarm flag.
+inductive Reply where
+  | alarm | inside | unknown
+  deriving DecidableEq
+theorem tritMinimum (send : Reply → Bool) (decode : Bool → Reply)
+    (ok : ∀ a, decode (send a) = a) : False := by
+  have inj : ∀ a b, send a = send b → a = b := by
+    intro a b h
+    rw [← ok a, ← ok b, h]
+  have a := inj .alarm .inside
+  have b := inj .alarm .unknown
+  have c := inj .inside .unknown
+  cases h1 : send .alarm <;> cases h2 : send .inside <;>
+    cases h3 : send .unknown <;> simp_all
+
+#print axioms roundedAlarm
+#print axioms tritMinimum
