@@ -32,6 +32,7 @@ jobs:
             done
           done
           bash qualification/transfer.sh "$seq" 51966195520 51966465501
+          python qualification/control.py "$seq"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
