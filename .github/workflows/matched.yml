@@ -1,0 +1,87 @@
+name: Matched wheel and laser test
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/matched.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for data in wheel orb rtab laser; do
+            run=51971318432
+            if [ "$data" = laser ]; then run=51971751097; fi
+            for n in {1..24}; do
+              if gh run download "$run" -n "$data-$SEQ" -D "$data"; then break; fi
+              sleep 10
+            done
+            cp "$data/$data.txt" .
+          done
+          cmp orb/frames rtab/frames
+          cmp orb/source.sha rtab/source.sha
+          cp orb/frames .
+          cp orb/source.sha input.sha
+          head -2 rtab.txt
+          pip install numpy==2.2.6
+          python qualification/predict.py
+          python qualification/predict-laser.py
+          python qualification/combine.py
+          sha256sum predictions.json laser.json both.json frames input.sha laser.txt wheel.txt orb.txt rtab.txt | tee seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locked-${{ matrix.seq }}
+          path: |
+            seal
+            input.sha
+            predictions.json
+            laser.json
+            both.json
+            orb.txt
+            rtab.txt
+            frames
+            laser.txt
+            wheel.txt
+  evaluate:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: locked-${{ matrix.seq }}
+      - run: sha256sum -c seal
+      - run: |
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum -c input.sha
+          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > truth.txt
+          pip install numpy==2.2.6
+          python qualification/score-physical.py
+          node qualification/check-physical.js
+          sha256sum -c seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: counts-${{ matrix.seq }}
+          path: '*-counts.json'

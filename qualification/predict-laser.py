@@ -34,7 +34,7 @@ def main():
     def sample(t):
         k=int(raw[:,0].searchsorted(t))
         if not 0<k<len(raw): return
-        a,b=raw[k-1:k,:8].copy()
+        a,b=raw[k-1:k+1,:8].copy()
         if b[0]-a[0]>.15 or raw[k,8]!=raw[k-1,8]: return
         if a[4:]@b[4:]<0: b[4:]*=-1
         p=a+(b-a)*((t-a[0])/(b[0]-a[0]))
