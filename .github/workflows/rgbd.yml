@@ -1,0 +1,30 @@
+name: Metric RGB-D replay
+on:
+  push:
+    branches: [qualify/rgbd]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    env:
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: orb-v1-${{ github.sha }}
+          restore-keys: orb-v1-
+          save-always: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          ccache -M 2G
+          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
+          cmake -S /tmp/pango -B /tmp/pb -GNinja -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build /tmp/pb -j3
+          sudo cmake --install /tmp/pb
+          sudo ldconfig
+      - run: bash qualification/run.sh
