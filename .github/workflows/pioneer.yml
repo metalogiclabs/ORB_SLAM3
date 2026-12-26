@@ -1,0 +1,113 @@
+name: Pioneer cameras and separate odometry
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/pioneer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  orb:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth=1 origin 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: orb-v1-${{ github.sha }}-${{ matrix.seq }}-${{ matrix.seq }}
+          restore-keys: orb-v1-
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          ccache -M 2G
+          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
+          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build /tmp/pb -j3
+          sudo cmake --install /tmp/pb
+          sudo ldconfig
+      - run: |
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 2 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz | tee source.sha
+          tar xzf /tmp/data.tgz -C /tmp --exclude='*groundtruth*'
+          python3 qualification/inputs.py "$SEQ"
+      - run: |
+          cp Examples/RGB-D/TUM2.yaml /tmp/real.yaml
+          bash qualification/build-track.sh
+          build/metric /tmp/list orb.txt > metric.log
+          wc -l orb.txt frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orb-${{ matrix.seq }}
+          path: |
+            orb.txt
+            frames
+            source.sha
+  rtab:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap
+          dpkg-query -W ros-jazzy-rtabmap
+      - run: |
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 2 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz | tee source.sha
+          tar xzf /tmp/data.tgz -C /tmp --exclude='*groundtruth*'
+          python3 qualification/inputs.py "$SEQ"
+          source /opt/ros/jazzy/setup.bash
+          mkdir /tmp/output
+          rtabmap-rgbd_dataset --output /tmp/output --output_name monitor --Rtabmap/DetectionRate 0 --RGBD/LinearUpdate 0 --RGBD/AngularUpdate 0 --Mem/BinDataKept false /tmp/input/$file > native.log 2>&1 || { tail -30 native.log; exit 1; }
+          cp /tmp/output/monitor_poses.txt rtab.txt
+          wc -l rtab.txt frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtab-${{ matrix.seq }}
+          path: |
+            rtab.txt
+            frames
+            source.sha
+  wheels:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install rosbags
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 2 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.bag" -o /tmp/data.bag
+          sha256sum /tmp/data.bag | tee bag.sha
+          python qualification/wheel.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.seq }}
+          path: |
+            wheel.txt
+            bag.sha
