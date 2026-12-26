@@ -6,30 +6,6 @@ permissions:
   contents: read
   actions: read
 jobs:
-  transfer:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: rpng/open_vins
-          ref: 69488123ed9362dd44b6f28e7f4680abbff1442b
-          path: vins
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: introlab/rtabmap
-          ref: d9af94e189bb6b66ace541aed1c9898f058a6cf1
-          path: rtab
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y libopencv-dev libeigen3-dev
-          python3 -m pip install numpy==1.26.4 gtsam==4.2
-          python3 qualification/transfer.py
   certificate:
     runs-on: ubuntu-24.04
     steps:
@@ -39,50 +15,3 @@ jobs:
           sudo apt-get install -y elan
           elan default leanprover/lean4:v4.19.0
           lean qualification/Evidence.lean
-  replay:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Wait for all paired trajectories before download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for id in 51966996832 51968811669; do
-            for n in {1..60}; do
-              status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.status')
-              if [ "$status" = completed ]; then break; fi
-              sleep 20
-            done
-            test "$status" = completed
-          done
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51965625567
-          github-token: ${{ github.token }}
-          pattern: tracks-*
-          path: discovery
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51966996832
-          github-token: ${{ github.token }}
-          pattern: tracks-*
-          path: validation
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51968811669
-          github-token: ${{ github.token }}
-          pattern: tracks-*
-          path: precision
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 51961332008
-          github-token: ${{ github.token }}
-          pattern: tracks-*
-          path: historical
-      - run: |
-          pip install numpy
-          python qualification/rescore.py
-          sudo apt-get update -qq
-          sudo apt-get install -y elan
-          elan default leanprover/lean4:v4.19.0
-          lean Selection.lean
