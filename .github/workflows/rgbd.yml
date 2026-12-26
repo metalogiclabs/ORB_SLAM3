@@ -1,54 +1,25 @@
-name: Randomized paired RGB-D replication
+name: Independent randomized RGB-D analysis
 on:
   push:
-    branches: [qualify/rgbd-repeat]
+    branches: [qualify/rgbd-rescore]
 permissions:
   contents: read
+  actions: read
 jobs:
-  native:
-    strategy:
-      fail-fast: false
-      matrix:
-        seq: [1-desk-0, 1-desk-1, 1-desk-2, 1-desk-3, 1-desk-4, 1-desk-5, 1-desk2-6, 1-rpy-7, 1-room-8, 2-xyz-9, 3-structure_texture_near-10]
+  score:
     runs-on: ubuntu-24.04
-    env:
-      CASE: ${{ matrix.seq }}
-      CC: clang
-      CXX: clang++
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          fetch-depth: 0
-      - uses: actions/cache/restore@v4
+          run-id: 51960083160
+          github-token: ${{ github.token }}
+          pattern: tracks-*
+      - uses: actions/download-artifact@v4
         with:
-          path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}-${{ matrix.seq }}-${{ matrix.seq }}
-          restore-keys: orb-v1-
+          run-id: 51961332008
+          github-token: ${{ github.token }}
+          pattern: tracks-*
       - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
-          ccache -M 2G
-          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
-          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-          cmake --build /tmp/pb -j3
-          sudo cmake --install /tmp/pb
-          sudo ldconfig
-      - run: |
-          IFS=- read -r series seq block <<< "$CASE"
-          for seq in "$seq"; do
-            file=rgbd_dataset_freiburg${series}_$seq
-            for host in cvg.cit.tum.de vision.in.tum.de; do
-              curl -fLsS --max-time 360 "https://$host/rgbd/dataset/freiburg${series}/$file.tgz" -o /tmp/$file.tgz && tar -xzf /tmp/$file.tgz -C /tmp && break
-            done
-            sha256sum /tmp/$file.tgz
-            wc -l /tmp/$file/{rgb,groundtruth,depth}.txt
-          done
-          if [ "$seq" = desk ]; then
-            echo "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c  /tmp/$file.tgz" | sha256sum -c
-          fi
-      - run: bash qualification/run.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tracks-${{ matrix.seq }}
-          path: '*.pairs'
+          pip install numpy
+          python qualification/analysis.py
