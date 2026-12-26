@@ -1,0 +1,66 @@
+name: Blind minimum acquisition check
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/acquire-test.yml','qualification/acquisition_check.js','qualification/acquisition_score.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  blind:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [1-floor, 2-desk]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select and seal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          seq=${{ matrix.seq }}
+          for id in 51972780848 51972823377;do
+            for i in {1..130}; do
+              status=$(gh run view "$id" --json jobs --jq ".jobs[] | select(.name | contains(\"($seq)\")) | .status")
+              if [[ $status = completed ]];then break; fi
+              sleep 15
+            done
+          done
+          gh run download 51972780848 -n orb-$seq -D orb
+          gh run download 51972823377 -n channels-$seq -D channels
+          cmp orb/frames channels/frames
+          cmp orb/source.sha channels/source.sha
+          cp -r channels/{frames,estimates.json,poses,motion.txt} .
+          test "$(wc -l < orb/raw.txt)" = "$(wc -l < frames)"
+          awk '$2==2 {print NR-1,$3,$4,$5}' orb/raw.txt > poses/orb.xyz
+          wc -l frames poses/*.xyz
+          python3 -m venv /tmp/score
+          source /tmp/score/bin/activate
+          pip install numpy==2.2.6
+          python qualification/acquire.py
+          sha256sum frozen.json policy.json > seal
+      - name: Open references and independently verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source /tmp/score/bin/activate
+          gh run download 51972823377 -n reference-${{ matrix.seq }}
+          python qualification/acquisition_score.py ${{ matrix.seq }}
+          node qualification/acquisition_check.js
+          sha256sum -c seal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: purchase-${{ matrix.seq }}
+          path: |
+            frames
+            poses
+            acquired.json
+            policy.json
+            frozen.json
+            seal
+            reference.txt
+            estimates.json
+            motion.txt
