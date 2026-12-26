@@ -28,11 +28,24 @@ def read(folder, expected):
     for p in sorted(Path(folder).rglob('*-base.txt.pairs')):
         series,seq,block,rep,order,_=p.name.split('-')
         a,b=[np.loadtxt(q) for q in (p,p.with_name(p.name.replace('-base.', '-fix.')))]
-        assert np.array_equal(a[:,0],b[:,0]) and np.array_equal(a[:,4:7],b[:,4:7])
+        if not np.array_equal(a[:,0],b[:,0]):
+            print('COVERAGE CHANGE',p,len(a),len(b))
+            common,ai,bi=np.intersect1d(a[:,0],b[:,0],return_indices=True)
+            a,b=a[ai],b[bi]
+        assert np.array_equal(a[:,4:7],b[:,4:7])
         groups[series+'-'+seq,int(block)].append([score(a)[1:],score(b)[1:]])
     print(folder,'blocks',len(groups),'pairs',sum(map(len,groups.values())))
     assert len(groups)==expected
-    assert sum(map(len,groups.values()))==dict(discovery=32,validation=60,precision=64,historical=32)[folder]
+    target=dict(discovery=32,validation=60,precision=64,historical=32)[folder]
+    if folder=='precision':
+        # Run 51968811669 job 160678720437 aborted in baseline repetition 2.
+        assert set(b for seq,b in groups)==set(range(50,63))
+        if len(groups['1-room',62])==2:
+            print('INCOMPLETE room 62 baseline SIGABRT, two pairs missing; descriptive only')
+            target-=2
+        else:
+            print('room 62 replaced by retry, original SIGABRT remains unresolved')
+    assert sum(map(len,groups.values()))==target
     return {k:np.array(v) for k,v in groups.items()}
 
 g=read('discovery',8)

@@ -6,25 +6,50 @@ permissions:
   contents: read
   actions: read
 jobs:
-  certificate:
+  replay:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for all paired trajectories before download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in 51966996832 51968811669; do
+            for n in {1..60}; do
+              status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.status')
+              if [ "$status" = completed ]; then break; fi
+              sleep 20
+            done
+            test "$status" = completed
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51965625567
+          github-token: ${{ github.token }}
+          pattern: tracks-*
+          path: discovery
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51966996832
+          github-token: ${{ github.token }}
+          pattern: tracks-*
+          path: validation
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51968811669
+          github-token: ${{ github.token }}
+          pattern: tracks-*
+          path: precision
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51961332008
+          github-token: ${{ github.token }}
+          pattern: tracks-*
+          path: historical
       - run: |
+          pip install numpy
+          python qualification/rescore.py
           sudo apt-get update -qq
           sudo apt-get install -y elan
           elan default leanprover/lean4:v4.19.0
-          lean qualification/Evidence.lean
-  recording:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          pip install numpy opencv-python-headless
-          file=rgbd_dataset_freiburg1_rpy
-          for host in cvg.cit.tum.de vision.in.tum.de; do
-            curl -fLsS --max-time 360 "https://$host/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/$file.tgz && break
-          done
-          echo "78103722a25873dbbb4de027eaa8c810a6382100691f02b6cf95c3adc91c4ac1  /tmp/$file.tgz" | sha256sum -c
-          tar -xzf /tmp/$file.tgz -C /tmp
-          python qualification/recording.py
+          lean Selection.lean
