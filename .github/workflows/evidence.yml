@@ -15,3 +15,16 @@ jobs:
           sudo apt-get install -y elan
           elan default leanprover/lean4:v4.19.0
           lean qualification/Evidence.lean
+  recording:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install numpy opencv-python-headless
+          file=rgbd_dataset_freiburg1_rpy
+          for host in cvg.cit.tum.de vision.in.tum.de; do
+            curl -fLsS --max-time 360 "https://$host/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/$file.tgz && break
+          done
+          echo "78103722a25873dbbb4de027eaa8c810a6382100691f02b6cf95c3adc91c4ac1  /tmp/$file.tgz" | sha256sum -c
+          tar -xzf /tmp/$file.tgz -C /tmp
+          python qualification/recording.py

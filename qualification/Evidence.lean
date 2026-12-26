@@ -63,7 +63,7 @@ theorem exactSummary (t : Nat) (xs : List Nat) :
     by_cases hx : x = 0
     · simp [hx, addReturn, evidence]
     by_cases h : a = 0 <;>
-      apply Prod.ext <;> simp [report, addReturn, evidence, hx, h, Bool.eq_iff_iff] <;> omega
+      apply Prod.ext <;> apply Bool.eq_iff_iff.mpr <;> simp [report, addReturn, evidence, hx, h] <;> omega
 
 -- A downstream decoder must distinguish any two different positive intervals.
 theorem distinguish (a b c d : Nat) (ha : 0 < a) (hc : 0 < c)
