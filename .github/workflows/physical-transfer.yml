@@ -1,0 +1,82 @@
+name: Blind physical transfer
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/physical-transfer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [plant,'360']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap
+          dpkg-query -W ros-jazzy-rtabmap
+      - run: |
+          seq=${{ matrix.seq }}
+          file=rgbd_dataset_freiburg1_$seq
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz > source.sha
+          tar xzf /tmp/data.tgz -C /tmp
+          mv /tmp/$file/groundtruth.txt /tmp/reference.txt
+          python3 qualification/inputs.py "$seq"
+          source /opt/ros/jazzy/setup.bash
+          mkdir /tmp/output
+          rtabmap-rgbd_dataset --output /tmp/output --output_name monitor --Rtabmap/DetectionRate 0 --RGBD/LinearUpdate 0 --RGBD/AngularUpdate 0 --Mem/BinDataKept false /tmp/input/$file > native.log 2>&1 || { tail -30 native.log; exit 1; }
+          cp /tmp/output/monitor_poses.txt trajectory.txt
+          wc -l frames trajectory.txt
+      - name: Freeze all estimates and decisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          seq=${{ matrix.seq }}
+          file=rgbd_dataset_freiburg1_$seq
+          python3 -m venv /tmp/env
+          source /tmp/env/bin/activate
+          pip install numpy==2.2.6 opencv-python-headless==4.11.0.86
+          gh run download 51970004542 -n physical-rpy -D rpy
+          mkdir raw past
+          cp frames raw/
+          cp /tmp/$file/accelerometer.txt raw/accel.txt
+          python qualification/claims.py
+          python qualification/steps.py /tmp/input/$file
+          mv steps.npy raw/
+          python qualification/physical.py calibrate
+          python qualification/physical.py predict
+          python qualification/witness.py /tmp/input/$file > motion.txt
+          python qualification/decide.py
+          mv decisions.json past/
+          sha256sum pred.json estimates.json axes.json past/decisions.json > sealed.sha
+      - name: Open reference and verify counts
+        run: |
+          source /tmp/env/bin/activate
+          cp /tmp/reference.txt truth.txt
+          python qualification/physical_score.py ${{ matrix.seq }}
+          node qualification/check_physical.js
+          sha256sum -c sealed.sha
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-${{ matrix.seq }}
+          path: |
+            frames
+            raw
+            truth.txt
+            native.log
+            source.sha
+            poses
+            past
+            estimates.json
+            pred.json
+            sealed.sha
+            axes.json
+            audit.json
