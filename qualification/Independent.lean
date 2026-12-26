@@ -1,0 +1,74 @@
+import Std
+
+-- Integer units. A world w is the true displacement. Claim c is acceptable
+-- on the closed tolerance interval. A trusted witness z has error at most e.
+def Near (c t w : Int) := c - t ≤ w ∧ w ≤ c + t
+
+theorem noWitness (c t : Int) (ht : 0 ≤ t) :
+    (∃ w, Near c t w) ∧ ∃ w, ¬ Near c t w := by
+  unfold Near
+  exact ⟨⟨c, by omega⟩, ⟨c+t+1, by omega⟩⟩
+
+theorem oneWitness (c t z e : Int) (ht : 0 ≤ t) (he : 0 ≤ e) :
+    (∀ w, Near z e w → ¬ Near c t w) ↔
+    (c+t < z-e ∨ z+e < c-t) := by
+  unfold Near
+  constructor
+  · intro h
+    specialize h (max (c-t) (z-e))
+    omega
+  · intros
+    omega
+
+theorem inside (c t z e : Int) (he : 0 ≤ e) :
+    (∀ w, Near z e w → Near c t w) ↔
+    (c-t ≤ z-e ∧ z+e ≤ c+t) := by
+  unfold Near
+  constructor
+  · intro h
+    have l := h (z-e) (by omega)
+    have r := h (z+e) (by omega)
+    omega
+  · intros
+    omega
+
+-- A report is a set of possible worlds. Multiple reports based on the
+-- same fallible source should be grouped before applying a fault budget.
+def misses {W : Type} (rows : List (W → Bool)) (w : W) :=
+  (rows.filter (fun r => !(r w))).length
+
+theorem exactAlarm {W : Type} (rows : List (W → Bool)) (allowed : W → Prop)
+    (f : Nat) :
+    (∀ w, misses rows w ≤ f → ¬ allowed w) ↔
+    ∀ w, allowed w → f+1 ≤ misses rows w := by
+  constructor
+  · intro h w hw
+    have hn : ¬ misses rows w ≤ f := fun le => h w le hw
+    omega
+  · intro h w le hw
+    have := h w hw
+    omega
+
+theorem minimum {W : Type} (rows : List (W → Bool)) (allowed : W → Prop)
+    (possible : ∃ w, allowed w) (f : Nat)
+    (alarm : ∀ w, misses rows w ≤ f → ¬ allowed w) :
+    f+1 ≤ rows.length := by
+  obtain ⟨w,hw⟩ := possible
+  have h := (exactAlarm rows allowed f).mp alarm w hw
+  exact Nat.le_trans h (List.length_filter_le _ _)
+
+theorem sharp (f : Nat) :
+    ∃ rows : List (Bool → Bool), rows.length = f+1 ∧
+      misses rows false ≤ f ∧ (∀ w, misses rows w ≤ f → w ≠ true) := by
+  refine ⟨List.replicate (f+1) (fun w => !w), by simp, ?_, ?_⟩
+  · simp [misses, List.filter_replicate]
+  · intro w h e
+    subst w
+    simp [misses, List.filter_replicate] at h
+
+#print axioms noWitness
+#print axioms oneWitness
+#print axioms inside
+#print axioms exactAlarm
+#print axioms minimum
+#print axioms sharp
