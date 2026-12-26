@@ -1,0 +1,32 @@
+name: Laser-only pose witness
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/laser.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  laser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install rosbags scipy numpy==2.2.6
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 2 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.bag" -o /tmp/data.bag
+          if [ "$SEQ" = slam2 ]; then sum=7e8f31ec7d1893f6bd7eaaae5092bc186957c9ff0eb0a85cdca404220ebcd37d; else sum=d4b632009bee941fb4daaa659a0ddbf924f4f570b31c5043bcff87152699534f; fi
+          echo "$sum  /tmp/data.bag" | sha256sum -c
+          python qualification/laser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laser-${{ matrix.seq }}
+          path: laser.txt
