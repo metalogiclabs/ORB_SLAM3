@@ -135,3 +135,45 @@ theorem untrusted (c : Int) (r : Int → Bool) :
   have := minimum [r] (Near c 50) ⟨c, by unfold Near; omega⟩ 1 h
   simp at this
 #print axioms untrusted
+
+-- MathGraph decision rule: when at most one report may be arbitrary,
+-- the set of feasible displacements is the union of the two intervals.
+def apart (c t z e : Int) := c+t < z-e ∨ z+e < c-t
+
+theorem twoNecessarySufficient (c t x e y h : Int)
+    (ht : 0 ≤ t) (he : 0 ≤ e) (hh : 0 ≤ h) :
+    (∀ w, Near x e w ∨ Near y h w → ¬ Near c t w) ↔
+    apart c t x e ∧ apart c t y h := by
+  unfold apart
+  rw [← oneWitness c t x e ht he, ← oneWitness c t y h ht hh]
+  constructor
+  · intro H
+    exact ⟨fun w a => H w (.inl a), fun w b => H w (.inr b)⟩
+  · rintro ⟨u,v⟩ w (hw | hw)
+    · exact u w hw
+    · exact v w hw
+
+theorem oneBitEnough (c t z e : Int) (ht : 0 ≤ t) (he : 0 ≤ e) :
+    let separated := decide (c+t < z-e ∨ z+e < c-t)
+    separated = true ↔ ∀ w, Near z e w → ¬ Near c t w := by
+  simp only [decide_eq_true_eq, oneWitness c t z e ht he]
+
+-- At fixed tolerance, an exact distributed AND must consult both bits
+-- when either channel can make or break the decision.
+theorem bothPivotal :
+    (∀ a : Bool, (a && true) = a) ∧
+    (∀ b : Bool, (true && b) = b) ∧
+    ¬ (∃ d : Bool → Bool, ∀ a b, d a = (a && b)) ∧
+    ¬ (∃ d : Bool → Bool, ∀ a b, d b = (a && b)) := by
+  refine ⟨by decide, by decide, ?_, ?_⟩
+  · rintro ⟨d,hd⟩
+    have a := hd true false
+    have b := hd true true
+    simp_all
+  · rintro ⟨d,hd⟩
+    have a := hd false true
+    have b := hd true true
+    simp_all
+#print axioms twoNecessarySufficient
+#print axioms oneBitEnough
+#print axioms bothPivotal

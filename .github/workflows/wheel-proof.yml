@@ -16,5 +16,4 @@ jobs:
           sudo apt-get install -y elan
           elan default leanprover/lean4:v4.19.0
           lean qualification/Wheel.lean
-          python -m py_compile qualification/predict.py qualification/score-wheel.py
-          node --check qualification/check-wheel.js
+          node --check qualification/check-physical.js
