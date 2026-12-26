@@ -65,6 +65,7 @@ theorem sharp (f : Nat) :
   · intro w h e
     subst w
     simp [misses, List.filter_replicate] at h
+    omega
 
 #print axioms noWitness
 #print axioms oneWitness
@@ -72,3 +73,26 @@ theorem sharp (f : Nat) :
 #print axioms exactAlarm
 #print axioms minimum
 #print axioms sharp
+
+-- The algorithm requires both intervals to entail the same answer.
+-- At least one must be valid. Agreement itself does not imply validity.
+theorem alarmSound (x u v w : Int) (valid : Near u 20 w ∨ Near v 20 w)
+    (alarm : max u v + 70 < x ∨ x < min u v - 70) : ¬ Near x 50 w := by
+  unfold Near at *
+  omega
+
+theorem clearanceSound (x u v w : Int) (valid : Near u 20 w ∨ Near v 20 w)
+    (a : Near x 30 u) (b : Near x 30 v) : Near x 50 w := by
+  unfold Near at *
+  omega
+
+theorem sameReadings {W O : Type} (read : W → O) (good : W → Prop)
+    (a b : W) (eq : read a = read b) (yes : good a) (no : ¬good b) :
+    ¬ ∃ decideGood : O → Prop, ∀ w, decideGood (read w) ↔ good w := by
+  rintro ⟨d,h⟩
+  have ha := (h a).mpr yes
+  rw [eq] at ha
+  exact no ((h b).mp ha)
+#print axioms alarmSound
+#print axioms clearanceSound
+#print axioms sameReadings
