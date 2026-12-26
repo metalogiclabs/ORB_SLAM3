@@ -1,0 +1,60 @@
+name: Additional sensor qualification
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/guard.yml','qualification/physical*.py','qualification/check_physical.js']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [rpy,desk,xyz,desk2,room]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Predict without labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/guard
+          source /tmp/guard/bin/activate
+          pip install numpy==2.2.6
+          seq=${{ matrix.seq }}
+          id=51970004542
+          for i in {1..24}; do
+            if gh run download $id -n physical-$seq -D raw;then break;fi
+            sleep 10
+          done
+          gh run download $id -n physical-rpy -D rpy
+          old=51967153250
+          if [[ $seq = room || $seq = desk2 ]];then old=51967639754;fi
+          gh run download $old -n results-$seq -D past
+          cmp past/frames raw/frames
+          mv past/poses .
+          mv past/truth.txt /tmp/held
+          mv past/decisions.json /tmp/previous
+          python qualification/physical.py calibrate
+          python qualification/physical.py predict
+          sha256sum pred.json estimates.json axes.json > sealed.sha
+      - name: Score and independently recount
+        run: |
+          source /tmp/guard/bin/activate
+          mv /tmp/held truth.txt
+          mv /tmp/previous past/decisions.json
+          python qualification/physical_score.py ${{ matrix.seq }}
+          node qualification/check_physical.js
+          sha256sum -c sealed.sha
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guard-${{ matrix.seq }}
+          path: |
+            pred.json
+            estimates.json
+            audit.json
+            axes.json
+            sealed.sha
