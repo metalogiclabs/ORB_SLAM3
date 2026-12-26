@@ -1,0 +1,649 @@
+{
+  "scores": [
+    {
+      "sequence": "rpy",
+      "job": 160673449361,
+      "decision_sha256": "54ad298ee53defa6858de708463e5213fb1984e917a29cf09c0e1805ba34dd53",
+      "recount": {
+        "base": {
+          "claims": 13600,
+          "scored": 13600,
+          "unknown_good": 8002,
+          "inside_good": 4608,
+          "alarm_bad": 69,
+          "unknown_bad": 902,
+          "inside_bad": 19
+        },
+        "fix": {
+          "claims": 13600,
+          "scored": 13600,
+          "unknown_good": 7913,
+          "inside_good": 4485,
+          "alarm_bad": 162,
+          "unknown_bad": 1013,
+          "inside_bad": 27
+        },
+        "rtab": {
+          "claims": 684,
+          "scored": 680,
+          "unknown_good": 411,
+          "inside_good": 256,
+          "unknown_bad": 9,
+          "inside_bad": 4,
+          "missing": 4
+        }
+      },
+      "counters": {
+        "base": {
+          "alarm_bad": 69,
+          "at38_unknown_bad": 11,
+          "at38_unknown_good": 9,
+          "both_outside_budget": 660,
+          "claims": 13600,
+          "either_outside_budget": 1000,
+          "gate": 5360,
+          "inside_bad": 19,
+          "inside_good": 4608,
+          "scored": 13600,
+          "unknown_bad": 902,
+          "unknown_good": 8002
+        },
+        "fix": {
+          "alarm_bad": 162,
+          "at38_unknown_bad": 20,
+          "both_outside_budget": 660,
+          "claims": 13600,
+          "either_outside_budget": 1000,
+          "gate": 5360,
+          "inside_bad": 27,
+          "inside_good": 4485,
+          "scored": 13600,
+          "unknown_bad": 1013,
+          "unknown_good": 7913
+        },
+        "rtab": {
+          "at38_unknown_bad": 1,
+          "both_outside_budget": 33,
+          "claims": 684,
+          "either_outside_budget": 50,
+          "gate": 268,
+          "inside_bad": 4,
+          "inside_good": 256,
+          "missing": 4,
+          "scored": 680,
+          "unknown_bad": 9,
+          "unknown_good": 411
+        }
+      }
+    },
+    {
+      "sequence": "desk",
+      "job": 160673449705,
+      "decision_sha256": "e4c688dcd15007e6cea9ba56e378af2cb59236f53d996f836218fee37e09cd63",
+      "recount": {
+        "base": {
+          "claims": 20268,
+          "scored": 20268,
+          "inside_good": 14445,
+          "unknown_good": 5462,
+          "unknown_bad": 356,
+          "inside_bad": 5
+        },
+        "fix": {
+          "claims": 20268,
+          "scored": 20268,
+          "inside_good": 14615,
+          "unknown_good": 5283,
+          "unknown_bad": 365,
+          "inside_bad": 5
+        },
+        "rtab": {
+          "claims": 563,
+          "scored": 563,
+          "inside_good": 424,
+          "unknown_good": 138,
+          "unknown_bad": 1
+        }
+      },
+      "counters": {
+        "base": {
+          "at38_unknown_good": 36,
+          "both_outside_budget": 1044,
+          "claims": 20268,
+          "either_outside_budget": 2052,
+          "gate": 15444,
+          "inside_bad": 5,
+          "inside_good": 14445,
+          "scored": 20268,
+          "unknown_bad": 356,
+          "unknown_good": 5462
+        },
+        "fix": {
+          "at38_unknown_good": 36,
+          "both_outside_budget": 1044,
+          "claims": 20268,
+          "either_outside_budget": 2052,
+          "gate": 15444,
+          "inside_bad": 5,
+          "inside_good": 14615,
+          "scored": 20268,
+          "unknown_bad": 365,
+          "unknown_good": 5283
+        },
+        "rtab": {
+          "at38_unknown_good": 1,
+          "both_outside_budget": 29,
+          "claims": 563,
+          "either_outside_budget": 57,
+          "gate": 429,
+          "inside_good": 424,
+          "scored": 563,
+          "unknown_bad": 1,
+          "unknown_good": 138
+        }
+      }
+    },
+    {
+      "sequence": "xyz",
+      "job": 160673449726,
+      "decision_sha256": "c8ba15bb6544fe8a944b965b552246d26bc8ca7a6cb624eb865c8209e8fef674",
+      "recount": {
+        "rtab": {
+          "claims": 782,
+          "scored": 778,
+          "inside_good": 743,
+          "missing": 4,
+          "unknown_good": 34,
+          "alarm_good": 1
+        }
+      },
+      "counters": {
+        "rtab": {
+          "alarm_good": 1,
+          "at38_inside_good": 1,
+          "both_outside_budget": 15,
+          "claims": 782,
+          "either_outside_budget": 30,
+          "gate": 745,
+          "inside_good": 743,
+          "missing": 4,
+          "scored": 778,
+          "unknown_good": 34
+        }
+      }
+    },
+    {
+      "sequence": "desk2",
+      "job": 160674997043,
+      "decision_sha256": "52e8cdfa3430daf6d52bd6add2633c42290b2203b5c6a13bb58145d6d7139005",
+      "recount": {
+        "base": {
+          "claims": 11900,
+          "scored": 11900,
+          "unknown_good": 6221,
+          "inside_good": 5163,
+          "unknown_bad": 481,
+          "alarm_bad": 15,
+          "alarm_good": 5,
+          "inside_bad": 15
+        },
+        "fix": {
+          "claims": 11900,
+          "scored": 11900,
+          "unknown_good": 6125,
+          "unknown_bad": 555,
+          "inside_good": 5177,
+          "inside_bad": 21,
+          "alarm_bad": 17,
+          "alarm_good": 5
+        },
+        "rtab": {
+          "claims": 610,
+          "scored": 595,
+          "unknown_good": 293,
+          "inside_good": 281,
+          "missing": 15,
+          "unknown_bad": 20,
+          "inside_bad": 1
+        }
+      },
+      "counters": {
+        "base": {
+          "alarm_bad": 15,
+          "alarm_good": 5,
+          "at38_unknown_good": 20,
+          "both_outside_budget": 480,
+          "claims": 11900,
+          "either_outside_budget": 860,
+          "gate": 5780,
+          "inside_bad": 15,
+          "inside_good": 5163,
+          "scored": 11900,
+          "unknown_bad": 481,
+          "unknown_good": 6221
+        },
+        "fix": {
+          "alarm_bad": 17,
+          "alarm_good": 5,
+          "at38_unknown_good": 20,
+          "both_outside_budget": 480,
+          "claims": 11900,
+          "either_outside_budget": 860,
+          "gate": 5780,
+          "inside_bad": 21,
+          "inside_good": 5177,
+          "scored": 11900,
+          "unknown_bad": 555,
+          "unknown_good": 6125
+        },
+        "rtab": {
+          "at38_unknown_good": 1,
+          "both_outside_budget": 24,
+          "claims": 610,
+          "either_outside_budget": 43,
+          "gate": 289,
+          "inside_bad": 1,
+          "inside_good": 281,
+          "missing": 15,
+          "scored": 595,
+          "unknown_bad": 20,
+          "unknown_good": 293
+        }
+      }
+    },
+    {
+      "sequence": "room",
+      "job": 160674997375,
+      "decision_sha256": "6daa52007631a5c0a16f2eabef110ed6cca0f1fa233c4561e40bb4d8bfde9105",
+      "recount": {
+        "base": {
+          "claims": 5368,
+          "scored": 5368,
+          "inside_good": 2420,
+          "unknown_good": 1775,
+          "unknown_bad": 894,
+          "alarm_bad": 272,
+          "inside_bad": 2,
+          "alarm_good": 5
+        },
+        "fix": {
+          "claims": 5368,
+          "scored": 5368,
+          "inside_good": 2444,
+          "unknown_good": 1843,
+          "unknown_bad": 777,
+          "alarm_bad": 297,
+          "alarm_good": 4,
+          "inside_bad": 3
+        },
+        "rtab": {
+          "claims": 1342,
+          "scored": 1342,
+          "inside_good": 798,
+          "unknown_good": 533,
+          "unknown_bad": 11
+        }
+      },
+      "counters": {
+        "base": {
+          "alarm_bad": 272,
+          "alarm_good": 5,
+          "at38_unknown_bad": 4,
+          "both_outside_budget": 168,
+          "claims": 5368,
+          "either_outside_budget": 392,
+          "gate": 3260,
+          "inside_bad": 2,
+          "inside_good": 2420,
+          "scored": 5368,
+          "unknown_bad": 894,
+          "unknown_good": 1775
+        },
+        "fix": {
+          "alarm_bad": 297,
+          "alarm_good": 4,
+          "at38_alarm_bad": 3,
+          "at38_unknown_good": 1,
+          "both_outside_budget": 168,
+          "claims": 5368,
+          "either_outside_budget": 392,
+          "gate": 3260,
+          "inside_bad": 3,
+          "inside_good": 2444,
+          "scored": 5368,
+          "unknown_bad": 777,
+          "unknown_good": 1843
+        },
+        "rtab": {
+          "at38_inside_good": 1,
+          "both_outside_budget": 42,
+          "claims": 1342,
+          "either_outside_budget": 98,
+          "gate": 815,
+          "inside_good": 798,
+          "scored": 1342,
+          "unknown_bad": 11,
+          "unknown_good": 533
+        }
+      }
+    },
+    {
+      "sequence": "desk_half_depth_control",
+      "job": 160675169045,
+      "decision_sha256": "5ca2b43b4d592830a63e10c535e3d88d79ea4968a89fc235eeda3023925c44c1",
+      "recount": {
+        "base": {
+          "claims": 20268,
+          "scored": 20268,
+          "inside_good": 14445,
+          "unknown_good": 5462,
+          "unknown_bad": 356,
+          "inside_bad": 5
+        },
+        "fix": {
+          "claims": 20268,
+          "scored": 20268,
+          "inside_good": 14615,
+          "unknown_good": 5283,
+          "unknown_bad": 365,
+          "inside_bad": 5
+        },
+        "rtab": {
+          "claims": 563,
+          "scored": 563,
+          "unknown_bad": 219,
+          "alarm_bad": 253,
+          "unknown_good": 36,
+          "inside_good": 55
+        }
+      },
+      "counters": {
+        "base": {
+          "at38_unknown_good": 36,
+          "both_outside_budget": 1044,
+          "claims": 20268,
+          "either_outside_budget": 2052,
+          "gate": 15444,
+          "inside_bad": 5,
+          "inside_good": 14445,
+          "scored": 20268,
+          "unknown_bad": 356,
+          "unknown_good": 5462
+        },
+        "fix": {
+          "at38_unknown_good": 36,
+          "both_outside_budget": 1044,
+          "claims": 20268,
+          "either_outside_budget": 2052,
+          "gate": 15444,
+          "inside_bad": 5,
+          "inside_good": 14615,
+          "scored": 20268,
+          "unknown_bad": 365,
+          "unknown_good": 5283
+        },
+        "rtab": {
+          "alarm_bad": 253,
+          "at38_unknown_good": 1,
+          "both_outside_budget": 29,
+          "claims": 563,
+          "either_outside_budget": 57,
+          "gate": 429,
+          "inside_good": 55,
+          "scored": 563,
+          "unknown_bad": 219,
+          "unknown_good": 36
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "51960083160": [
+      {
+        "id": 17917383960,
+        "name": "tracks-2-xyz-9",
+        "digest": "sha256:edb207691e4ad7db10b9566583d2be9adc57118cbfec6395b0b86a9a3cc3c05b"
+      },
+      {
+        "id": 17917356530,
+        "name": "tracks-1-rpy-7",
+        "digest": "sha256:e9a2f285274c6628f83c13223ac710d6c23bca6f843157b6cf11e8ac78b0f251"
+      },
+      {
+        "id": 17917331131,
+        "name": "tracks-1-room-8",
+        "digest": "sha256:e0cc66c44788215db6a4f04e14ae5cc456d7cec76f26e8e7c313721bc54851b8"
+      },
+      {
+        "id": 17917310624,
+        "name": "tracks-1-desk-5",
+        "digest": "sha256:0859f62b4b0a71e08a6a32d1a3b331a89eb904e6be0c9f702498e25a092aed31"
+      },
+      {
+        "id": 17917177595,
+        "name": "tracks-3-structure_texture_near-10",
+        "digest": "sha256:ec636b072bcf0791e6c57abea398f4798f6f8f04586426a176991388bc1cbda1"
+      },
+      {
+        "id": 17917141856,
+        "name": "tracks-1-desk-0",
+        "digest": "sha256:d7da3784b7fd1bdfc3ae7f2d0581889839ddb90098a26dffc45a2cf689b786b7"
+      },
+      {
+        "id": 17916947038,
+        "name": "tracks-1-desk-4",
+        "digest": "sha256:155163283ce10457bc804353ca160ca4b2a7ae69e56da60e7ec1cf96671f41b0"
+      },
+      {
+        "id": 17916942583,
+        "name": "tracks-1-desk-2",
+        "digest": "sha256:6d88db49786a4dcbebde600f3fca967559ba7ea5ba056b433dcffbe95c40a8b4"
+      },
+      {
+        "id": 17916838471,
+        "name": "tracks-1-desk-1",
+        "digest": "sha256:a60daf669e6a956f5665d23f565d2d20315d32b704b4b765e29d743113d55989"
+      },
+      {
+        "id": 17916594808,
+        "name": "tracks-1-desk-3",
+        "digest": "sha256:c96031a1c0e20065f008d67ec48d9f4d77e50570646922e537911559d33e7354"
+      },
+      {
+        "id": 17916557533,
+        "name": "tracks-1-desk2-6",
+        "digest": "sha256:ad729c94808695de86ede2e3328c0eb752b72b6df4f4d2deaf0d2480ebec8d8d"
+      }
+    ],
+    "51961332008": [
+      {
+        "id": 17917647298,
+        "name": "tracks-1-rpy-13",
+        "digest": "sha256:f22f549555d937c150e0e73ce15b4ea592145c8c427171d5d6252a0c3b417522"
+      },
+      {
+        "id": 17917546938,
+        "name": "tracks-1-desk2-15",
+        "digest": "sha256:3910c8d1cc53797cef420713bb6b0b5adacffe32a9559043e9e96ebab2922fc5"
+      },
+      {
+        "id": 17917218195,
+        "name": "tracks-1-desk2-17",
+        "digest": "sha256:58c26bb0e3a27987bbcc7dd9ee6714672693dd0d5b64d0c594c361b8c98902ef"
+      },
+      {
+        "id": 17916928897,
+        "name": "tracks-1-rpy-12",
+        "digest": "sha256:0a14c3b8446b480adee4571071e6f6f423e689cbe88cb3d821be72f4c57e402f"
+      },
+      {
+        "id": 17916834662,
+        "name": "tracks-1-desk2-16",
+        "digest": "sha256:58a70afb6f65441b924848b57d9fa8c4a79de4a3e2dcfd9cc19c49e69309491b"
+      },
+      {
+        "id": 17916729675,
+        "name": "tracks-1-rpy-14",
+        "digest": "sha256:424b53c7bf526a88ebc43c8d25e2209f2688a8b0765efad57ba69b6cd812c2fe"
+      },
+      {
+        "id": 17916699699,
+        "name": "tracks-1-rpy-11",
+        "digest": "sha256:f6bb6f6989986263f7dfe0f02e36e7cb635f4aba0f768708c1d9da7d09f1eda0"
+      },
+      {
+        "id": 17916619887,
+        "name": "tracks-1-desk2-18",
+        "digest": "sha256:34aea8dd4cccbabfe4026cd43c547be2cada409501adaa6edb901c8e1dd1393f"
+      }
+    ],
+    "51966195520": [
+      {
+        "id": 17919980538,
+        "name": "native-xyz",
+        "digest": "sha256:9ec94a007965d6193f74a2ba2793a05f67b3ae0016a61f4c5b9bd075e4bce2b8"
+      },
+      {
+        "id": 17919007622,
+        "name": "native-desk",
+        "digest": "sha256:61b512e9e3cb8d29d93770a5ff86ac1899e0b7a7d67c3177e75d93f5b55f455d"
+      },
+      {
+        "id": 17918384363,
+        "name": "native-rpy",
+        "digest": "sha256:40150801ff44ff91b6ecb9bf8f7a972070eba540125d25516b74e8055cd5a4e8"
+      }
+    ],
+    "51966465501": [
+      {
+        "id": 17919580591,
+        "name": "estimate-desk",
+        "digest": "sha256:8e9385e05ec6987127c2a5d39c00a7bc2910d0b4d9f1931718fe63ffb48c95cf"
+      },
+      {
+        "id": 17919248155,
+        "name": "scoring-xyz",
+        "digest": "sha256:ed240df661e0513ddf232f8a62b1b44c64cfe7b7808e4941f2da226d638969c9"
+      },
+      {
+        "id": 17919127356,
+        "name": "estimate-xyz",
+        "digest": "sha256:4a1ecffe86ff95f6c9c1c4a6d0b669992aea202fcedf617be1d52224c3aaaf9b"
+      },
+      {
+        "id": 17919098747,
+        "name": "scoring-rpy",
+        "digest": "sha256:f319b41fec352c8e01788078ac89a950d8bcc244f194dfee8b956ccb457a3f4e"
+      },
+      {
+        "id": 17918889767,
+        "name": "estimate-rpy",
+        "digest": "sha256:f731d77b92f7375c981d0a9e09b636975ded55aa0915775e48caf37e71ca3746"
+      },
+      {
+        "id": 17918428822,
+        "name": "scoring-desk",
+        "digest": "sha256:260ccaa57a43c76443a0bb65481def549cac8b729b7e5bd611a23029f65f56f3"
+      }
+    ],
+    "51967153250": [
+      {
+        "id": 17919915171,
+        "name": "results-desk",
+        "digest": "sha256:cb4195205ff0bf2ec88b8271686a1e5ed5dfcec37d974e1b00d75325ab0ac456"
+      },
+      {
+        "id": 17918783472,
+        "name": "results-xyz",
+        "digest": "sha256:34f6b3b023705c9c0b4872154156c2e6c74e500e9fe10350fc2de2e5a387188b"
+      },
+      {
+        "id": 17918573995,
+        "name": "results-rpy",
+        "digest": "sha256:9434917af55a6e36e066ecbd646ce9416aff56cc977392689b08bdd3ba77401b"
+      }
+    ],
+    "51967559866": [
+      {
+        "id": 17919318368,
+        "name": "native-room",
+        "digest": "sha256:1e0ff2f6ed614e44e4cf13d0d441d4ffec7f8e7bbcbf29df28004d5ef939ff3b"
+      },
+      {
+        "id": 17919014903,
+        "name": "native-desk2",
+        "digest": "sha256:400d41a7730d63b203b91d81804b97cf8acad1454d55b7dcd173bcdd621c40f1"
+      }
+    ],
+    "51967563514": [
+      {
+        "id": 17920410229,
+        "name": "estimate-desk2",
+        "digest": "sha256:6a84ae6fc3173889afbd11fcdafa87971aad9936c400a3fd9e65cbc5963e5b14"
+      },
+      {
+        "id": 17919852921,
+        "name": "scoring-desk2",
+        "digest": "sha256:4eac7ef34e7980207f0ea893a518844373e29ec4841e69b2c5dd19c0a56110ba"
+      },
+      {
+        "id": 17919608906,
+        "name": "estimate-room",
+        "digest": "sha256:41818f3bed61026cf63fff7522abdf8b4afbdf8b68385bf6e67b2dc090e577eb"
+      },
+      {
+        "id": 17919444585,
+        "name": "scoring-room",
+        "digest": "sha256:2bafd8b255259f0e8b9042b7ad74a406cf57fb8fad48f327b0c0e34f1a90334d"
+      }
+    ],
+    "51967639754": [
+      {
+        "id": 17920105922,
+        "name": "results-desk2",
+        "digest": "sha256:50819f1f9159053b698be6c9ff1deec77ecee66634ab08c2b7207c23014820e5"
+      },
+      {
+        "id": 17920021548,
+        "name": "results-room",
+        "digest": "sha256:e89ccf5655f193e31f473555a76a4686d62a6ad4ed71d8be719dca4974977117"
+      }
+    ],
+    "51967636836": [
+      {
+        "id": 17920555306,
+        "name": "native-desk",
+        "digest": "sha256:a5a5878bcf2a09180932c1c6d055c93cddd681573cb7d294f1448e3896b2960d"
+      }
+    ],
+    "51967692389": [
+      {
+        "id": 17920192052,
+        "name": "results-desk",
+        "digest": "sha256:a936736d1310d3d0cb0e8531b4017677718c2b89093eeb88848fdc02a9e3c2e3"
+      }
+    ]
+  },
+  "natural": {
+    "ORB": {
+      "claims": 102272,
+      "scored": 102272,
+      "unknown_good": 42624,
+      "inside_good": 53357,
+      "alarm_bad": 832,
+      "unknown_bad": 5343,
+      "inside_bad": 97,
+      "alarm_good": 19
+    },
+    "RTAB": {
+      "claims": 3981,
+      "scored": 3958,
+      "unknown_good": 1409,
+      "inside_good": 2502,
+      "unknown_bad": 41,
+      "inside_bad": 5,
+      "missing": 23,
+      "alarm_good": 1
+    }
+  }
+}
