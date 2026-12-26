@@ -25,7 +25,7 @@ jobs:
           for data in wheel orb rtab laser; do
             run=51971318432
             if [ "$data" = laser ]; then run=51971751097; fi
-            for n in {1..24}; do
+            for n in {1..120}; do
               if gh run download "$run" -n "$data-$SEQ" -D "$data"; then break; fi
               sleep 10
             done
@@ -40,6 +40,9 @@ jobs:
           python qualification/predict.py
           python qualification/predict-laser.py
           python qualification/combine.py
+          if [ "$SEQ" = slam2 ]; then
+            echo 'fd197e8ed61c06e4e7b124d8320d1d14c95ef9634136eb30aeb650efb4ae7196  both.json' | sha256sum -c
+          fi
           sha256sum predictions.json laser.json both.json frames input.sha laser.txt wheel.txt orb.txt rtab.txt | tee seal
       - uses: actions/upload-artifact@v4
         with:
