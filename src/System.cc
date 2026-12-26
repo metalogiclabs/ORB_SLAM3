@@ -352,6 +352,8 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
             cv::Mat depth;
             depthmap.convertTo(depth,CV_32F);
             imDepthToFeed.convertTo(imDepthToFeed,CV_32F);
+            cv::Mat mask = (imDepthToFeed > 0);
+            cv::erode(mask,mask,cv::Mat());
             for(int y = 0; y < imDepthToFeed.rows; ++y)
             {
                 const float* top = depth.ptr<float>(2*y);
@@ -365,16 +367,25 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
                         if(d > 0 && std::isfinite(d))
                             valid[n++] = d;
 
-                    if(n == 4 || !n || (mode<8 && !(mode & (1 << (n-1)))))
+                    if(n == 4)
                         continue;
 
                     // Lower median favors the foreground in a tie.
                     std::sort(valid,valid+n);
-                    out[x] = valid[(n-1)/2];
-                    if(mode==8) out[x]=valid[n/2];
-                    if(mode==9 && valid[0]!=valid[n-1]) out[x]=0;
-                    if(mode==10) out[x]=0;
-                    if(mode==11 && valid[0]!=valid[n-1]) out[x]=depthmap.at<unsigned short>(2*y,2*x);
+                    out[x] = n ? valid[(n-1)/2] : 0;
+                    if (!n) continue;
+                    if(mode==0 && n==1) out[x]=0;
+                    if(mode==1 && n==2) out[x]=0;
+                    if(mode==2 && n<=2) out[x]=0;
+                    if(mode==3 && !mask.at<unsigned char>(y,x)) out[x]=0;
+                    if(mode==4 && n==1 && !mask.at<unsigned char>(y,x)) out[x]=0;
+                    if(mode==5 && n==2 && !mask.at<unsigned char>(y,x)) out[x]=0;
+                    if(mode==6 && n==2 && valid[0]!=valid[1]) out[x]=0;
+                    if(mode==7 && n==2 && valid[0]==valid[1]) out[x]=0;
+                    if(mode==8 && n<=2 && !mask.at<unsigned char>(y,x)) out[x]=0;
+                    if(mode==9 && n<=2 && !mask.at<unsigned char>(y,x)) out[x]=depthmap.at<unsigned short>(2*y,2*x);
+                    if(mode==10 && n==1 && !mask.at<unsigned char>(y,x)) out[x]=depthmap.at<unsigned short>(2*y,2*x);
+                    if(mode==11 && n==2 && !mask.at<unsigned char>(y,x)) out[x]=depthmap.at<unsigned short>(2*y,2*x);
                 }
             }
         }

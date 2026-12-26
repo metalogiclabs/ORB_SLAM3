@@ -1,7 +1,7 @@
 name: Randomized paired RGB-D replication
 on:
   push:
-    branches: [qualify/rgbd-factorial]
+    branches: [qualify/rgbd-support]
 permissions:
   contents: read
 jobs:
