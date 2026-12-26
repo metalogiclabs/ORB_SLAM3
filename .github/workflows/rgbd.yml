@@ -20,6 +20,13 @@ jobs:
           run-id: 51968811669
           github-token: ${{ github.token }}
           pattern: tracks-*
+      - run: mv tracks-1-room-62 /tmp/incomplete-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51968811669
+          github-token: ${{ github.token }}
+          artifact-ids: 17920723063
+          path: confirmed-room
       - run: |
           pip install numpy
           python qualification/analysis.py
