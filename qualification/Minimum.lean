@@ -13,7 +13,7 @@ theorem wrong_iff (n k z d : Nat) (hk : k ≤ n) :
     · simp [c] at h
     omega
   · rintro ⟨a,b,c⟩
-    exact ne_of_lt (Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_right a b) c)
+    exact Nat.ne_of_lt (Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_right a b) c)
 
 theorem unique_weight (k z w : Nat) (hz : 0 < z) :
     k * z = w * z ↔ k = w := by

@@ -8,6 +8,7 @@ build() {
     cmake -S "$1" -B "$1/build" -GNinja -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O1 -DNDEBUG -w -Xclang -fno-pch-timestamp -include cstdint -include unistd.h -include array"
     cmake --build "$1/build" --target "$2" -j2
 }
+git grep -lz 'stdint-gcc.h' -- '*.cpp' '*.cc' '*.h' | xargs -0 -r sed -i 's/stdint-gcc.h/stdint.h/g'
 build Thirdparty/DBoW2 DBoW2
 sed -i '/# If RealSense SDK/,$d' CMakeLists.txt
 cat >> CMakeLists.txt <<'CMAKE'
