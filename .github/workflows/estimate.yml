@@ -1,0 +1,43 @@
+name: Sealed raw motion witnesses
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/estimate.yml']
+permissions:
+  contents: read
+jobs:
+  estimate:
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [rpy,desk,xyz]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          seq=${{ matrix.seq }}
+          file=rgbd_dataset_freiburg1_$seq
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz > source.sha
+          tar xzf /tmp/data.tgz -C /tmp
+          python3 qualification/inputs.py "$seq"
+          python3 -m venv /tmp/venv
+          source /tmp/venv/bin/activate
+          pip install numpy==2.2.6 opencv-python-headless==4.11.0.86
+          mv /tmp/$file/groundtruth.txt truth.txt
+          sha256sum qualification/{witness,decide}.py > lock
+          python qualification/witness.py /tmp/input/$file > motion.txt
+          wc -l motion.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estimate-${{ matrix.seq }}
+          path: |
+            frames
+            motion.txt
+            source.sha
+            lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoring-${{ matrix.seq }}
+          path: truth.txt
