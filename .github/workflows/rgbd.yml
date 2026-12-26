@@ -1,7 +1,7 @@
 name: Depth boundary and metric replay
 on:
   push:
-    branches: [qualify/rgbd-locality]
+    branches: [qualify/rgbd-finite]
 permissions:
   contents: read
 jobs:
