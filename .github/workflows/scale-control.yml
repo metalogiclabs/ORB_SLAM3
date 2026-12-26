@@ -1,0 +1,54 @@
+name: Controlled half-depth replay
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/scale-control.yml','qualification/inputs.py']
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [desk]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap python3-opencv
+          dpkg-query -W ros-jazzy-rtabmap
+      - run: |
+          seq=${{ matrix.seq }}
+          file=rgbd_dataset_freiburg1_$seq
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz > source.sha
+          tar xzf /tmp/data.tgz -C /tmp
+          python3 qualification/inputs.py "$seq"
+          /usr/bin/python3 - <<'PY'
+          import cv2, pathlib
+          files=sorted(pathlib.Path('/tmp/input').glob('*/depth_sync/*.png'))
+          assert len(files)==573
+          for p in files:
+              assert p.is_symlink()
+              x=cv2.imread(str(p),-1)
+              assert x.dtype.name=='uint16'
+              p.unlink()
+              assert cv2.imwrite(str(p),x//2)
+          PY
+          source /opt/ros/jazzy/setup.bash
+          mkdir /tmp/output
+          rtabmap-rgbd_dataset --output /tmp/output --output_name monitor --Rtabmap/DetectionRate 0 --RGBD/LinearUpdate 0 --RGBD/AngularUpdate 0 --Mem/BinDataKept false /tmp/input/$file > native.log 2>&1 || { tail -30 native.log; exit 1; }
+          cp /tmp/output/monitor_poses.txt trajectory.txt
+          wc -l frames trajectory.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.seq }}
+          path: |
+            trajectory.txt
+            frames
+            source.sha
+            native.log
