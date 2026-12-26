@@ -1,0 +1,3 @@
+# Prospective test
+
+Apply the unchanged paired sensor pipeline from 36d5bc58c591e40178d26d253cd457470486157d to both remaining Pioneer test recordings with references (slam and 360). Exclude the separate validation set. No changing thresholds, signal processing, lag, tracking gates, camera parameters or scoring after inspection. Primary translation criterion and secondary evaluations as in Pioneer.md. A missed recording or unavailable witness is a coverage loss. No score-dependent reruns. Report each camera system and sequence separately with all mistakes and abstentions. If no positive cases occur, sensitivity cannot be inferred. Verify against the original code by tree diff. Trigger the reference stage only after both forecast artifacts exist.
