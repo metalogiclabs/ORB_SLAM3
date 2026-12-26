@@ -348,6 +348,7 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
         // For incomplete blocks use an observed depth, not a blend across an edge.
         if(depthmap.cols == 2*imDepthToFeed.cols && depthmap.rows == 2*imDepthToFeed.rows)
         {
+            const int mode = atoi(getenv("MASK"));
             cv::Mat depth;
             depthmap.convertTo(depth,CV_32F);
             imDepthToFeed.convertTo(imDepthToFeed,CV_32F);
@@ -364,12 +365,16 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
                         if(d > 0 && std::isfinite(d))
                             valid[n++] = d;
 
-                    if(n == 4)
+                    if(n == 4 || !n || (mode<8 && !(mode & (1 << (n-1)))))
                         continue;
 
                     // Lower median favors the foreground in a tie.
                     std::sort(valid,valid+n);
-                    out[x] = n ? valid[(n-1)/2] : 0;
+                    out[x] = valid[(n-1)/2];
+                    if(mode==8) out[x]=valid[n/2];
+                    if(mode==9 && valid[0]!=valid[n-1]) out[x]=0;
+                    if(mode==10) out[x]=0;
+                    if(mode==11 && valid[0]!=valid[n-1]) out[x]=depthmap.at<unsigned short>(2*y,2*x);
                 }
             }
         }
