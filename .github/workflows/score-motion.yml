@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seq: [rpy,desk,xyz]
+        seq: [desk2,room]
     steps:
       - uses: actions/checkout@v4
       - name: Reproduce detector and score
@@ -24,14 +24,14 @@ jobs:
           source /tmp/score/bin/activate
           pip install numpy==2.2.6
           seq=${{ matrix.seq }}
-          for id in 51966465501 51966195520; do
+          for id in 51967563514 51967559866; do
             for i in {1..80};do
               status=$(gh run view "$id" --json jobs --jq ".jobs[] | select(.name | contains(\"($seq)\")) | .status")
               if [[ $status = completed ]];then break;fi
               sleep 15
             done
           done
-          bash qualification/transfer.sh "$seq" 51966195520 51966465501
+          bash qualification/transfer.sh "$seq" 51967559866 51967563514
           python qualification/control.py "$seq"
       - uses: actions/upload-artifact@v4
         if: always()
