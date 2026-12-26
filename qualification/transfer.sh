@@ -13,10 +13,10 @@ if [[ $native != skip ]]; then
   cmp native/source.sha monitor/source.sha
   cp native/trajectory.txt .
 fi
-if [[ $seq = rpy || $seq = desk ]]; then
+if [[ $seq = rpy || $seq = desk || $seq = room || $seq = desk2 ]]; then
   gh run download 51960083160 -p "tracks-1-$seq-*" -D tracks
-  if [[ $seq = rpy ]];then
-    gh run download 51961332008 -p "tracks-1-rpy-*" -D tracks
+  if [[ $seq = rpy || $seq = desk2 ]];then
+    gh run download 51961332008 -p "tracks-1-$seq-*" -D tracks
   fi
 fi
 python qualification/claims.py
