@@ -1,0 +1,34 @@
+name: Alarm replay from native poses
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/alarm-replay.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: locked-${{ matrix.seq }}
+          run-id: 51972985159
+          github-token: ${{ github.token }}
+      - run: |
+          sha256sum -c seal
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum -c input.sha
+          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > truth.txt
+          pip install numpy==2.2.6 scipy
+          python qualification/alarm-replay.py
