@@ -1,0 +1,53 @@
+name: Seal both physical witnesses
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/two.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare identical camera claims
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for spec in 51971751097:laser 51971658486:sealed; do
+            for n in {1..90}; do
+              if gh run download "${spec%:*}" -n "${spec#*:}-$SEQ" -D . ; then break; fi
+              sleep 15
+            done
+          done
+          sha256sum -c forecast.sha
+          pip install numpy==2.2.6
+          gh run download 51971318432 -n "orb-$SEQ" -D tracker1
+          gh run download 51971318432 -n "rtab-$SEQ" -D tracker2
+          cp tracker1/orb.txt tracker2/rtab.txt .
+          python qualification/predict-laser.py
+          python qualification/combine.py
+          cmp tracker1/source.sha tracker2/source.sha
+          cp tracker1/source.sha input.sha
+          sha256sum predictions.json laser.json both.json frames input.sha laser.txt wheel.txt | tee seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locked-${{ matrix.seq }}
+          path: |
+            seal
+            input.sha
+            predictions.json
+            laser.json
+            both.json
+            laser.txt
+            wheel.txt
+            frames
