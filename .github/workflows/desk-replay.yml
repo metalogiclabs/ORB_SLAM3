@@ -1,0 +1,67 @@
+name: Desk independent replay
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/desk-replay.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [desk]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Predict without labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/guard
+          source /tmp/guard/bin/activate
+          pip install numpy==2.2.6 opencv-python-headless==4.11.0.86
+          seq=${{ matrix.seq }}
+          id=51970004542
+          file=rgbd_dataset_freiburg1_$seq
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/data.tgz
+          echo "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c  /tmp/data.tgz" | sha256sum -c
+          tar xzf /tmp/data.tgz -C /tmp
+          python qualification/inputs.py "$seq"
+          mkdir raw
+          cp frames raw/
+          cp /tmp/$file/accelerometer.txt raw/accel.txt
+          python qualification/steps.py /tmp/input/$file
+          mv steps.npy raw/
+          gh run download $id -n physical-rpy -D rpy
+          old=51967153250
+          if [[ $seq = room || $seq = desk2 ]];then old=51967639754;fi
+          gh run download $old -n results-$seq -D past
+          cmp past/frames raw/frames
+          mv past/poses .
+          mv past/truth.txt /tmp/held
+          mv past/decisions.json /tmp/previous
+          python qualification/physical.py calibrate
+          python qualification/physical.py predict
+          sha256sum pred.json estimates.json axes.json > sealed.sha
+      - name: Score and independently recount
+        run: |
+          source /tmp/guard/bin/activate
+          mv /tmp/held truth.txt
+          mv /tmp/previous past/decisions.json
+          python qualification/physical_score.py ${{ matrix.seq }}
+          node qualification/check_physical.js
+          sha256sum -c sealed.sha
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guard-${{ matrix.seq }}
+          path: |
+            raw
+            pred.json
+            estimates.json
+            audit.json
+            axes.json
+            sealed.sha
