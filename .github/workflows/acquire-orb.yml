@@ -1,0 +1,61 @@
+name: Acquisition ORB trajectories
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/acquire-orb.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [1-floor, 2-desk]
+    runs-on: ubuntu-24.04
+    env:
+      CASE: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: orb-v1-${{ github.sha }}-${{ matrix.seq }}-${{ matrix.seq }}
+          restore-keys: orb-v1-
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          ccache -M 2G
+          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
+          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build /tmp/pb -j3
+          sudo cmake --install /tmp/pb
+          sudo ldconfig
+      - run: |
+          IFS=- read -r series seq block <<< "$CASE"
+          file=rgbd_dataset_freiburg${series}_$seq
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg${series}/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz > source.sha
+          tar xzf /tmp/data.tgz -C /tmp
+          rm /tmp/$file/groundtruth.txt
+          sed "s/freiburg1_/freiburg${series}_/" qualification/inputs.py >/tmp/in.py
+          python3 /tmp/in.py "$seq"
+          awk -v dir=/tmp/input/$file '{print $1,dir"/rgb_sync/"$1".png",dir"/depth_sync/"$1".png"}' frames >/tmp/frames
+          cp Examples/RGB-D/TUM$series.yaml /tmp/real.yaml
+          printf '\nCamera.newWidth: 320\nCamera.newHeight: 240\n' >>/tmp/real.yaml
+          sed '/^cp lib\/libORB_SLAM3.so /,$d' qualification/run.sh > /tmp/build.sh
+          bash /tmp/build.sh
+          build/metric /tmp/frames raw.txt > native.log 2>&1
+          wc -l frames raw.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orb-${{ matrix.seq }}
+          path: |
+            frames
+            source.sha
+            raw.txt
+            native.log
