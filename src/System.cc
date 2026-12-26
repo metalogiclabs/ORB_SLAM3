@@ -348,10 +348,14 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
         // For incomplete blocks use an observed depth, not a blend across an edge.
         if(depthmap.cols == 2*imDepthToFeed.cols && depthmap.rows == 2*imDepthToFeed.rows)
         {
-            const int mode = atoi(getenv("MASK"));
             cv::Mat depth;
             depthmap.convertTo(depth,CV_32F);
             imDepthToFeed.convertTo(imDepthToFeed,CV_32F);
+            // An empty neighboring block marks the boundary of depth coverage.
+            const int omit = atoi(getenv("MASK")) % 8;
+            cv::Mat supported = imDepthToFeed > 0;
+            cv::erode(supported,supported,cv::Mat());
+
             for(int y = 0; y < imDepthToFeed.rows; ++y)
             {
                 const float* top = depth.ptr<float>(2*y);
@@ -365,16 +369,19 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
                         if(d > 0 && std::isfinite(d))
                             valid[n++] = d;
 
-                    if(n == 4 || !n || (mode<8 && !(mode & (1 << (n-1)))))
+                    if(n == 4)
                         continue;
+
+                    // With two returns at a boundary, avoid choosing a side.
+                    if(n && (omit & (1 << (n-1))) && !supported.at<unsigned char>(y,x))
+                    {
+                        out[x] = 0;
+                        continue;
+                    }
 
                     // Lower median favors the foreground in a tie.
                     std::sort(valid,valid+n);
-                    out[x] = valid[(n-1)/2];
-                    if(mode==8) out[x]=valid[n/2];
-                    if(mode==9 && valid[0]!=valid[n-1]) out[x]=0;
-                    if(mode==10) out[x]=0;
-                    if(mode==11 && valid[0]!=valid[n-1]) out[x]=depthmap.at<unsigned short>(2*y,2*x);
+                    out[x] = n ? valid[(n-1)/2] : 0;
                 }
             }
         }
