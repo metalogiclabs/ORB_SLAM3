@@ -351,6 +351,10 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
             cv::Mat depth;
             depthmap.convertTo(depth,CV_32F);
             imDepthToFeed.convertTo(imDepthToFeed,CV_32F);
+            // An empty neighboring block marks the boundary of depth coverage.
+            cv::Mat supported = imDepthToFeed > 0;
+            cv::erode(supported,supported,cv::Mat());
+
             for(int y = 0; y < imDepthToFeed.rows; ++y)
             {
                 const float* top = depth.ptr<float>(2*y);
@@ -366,6 +370,13 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
 
                     if(n == 4)
                         continue;
+
+                    // With two returns at a boundary, avoid choosing a side.
+                    if(n == 2 && !supported.at<unsigned char>(y,x))
+                    {
+                        out[x] = 0;
+                        continue;
+                    }
 
                     // Lower median favors the foreground in a tie.
                     std::sort(valid,valid+n);

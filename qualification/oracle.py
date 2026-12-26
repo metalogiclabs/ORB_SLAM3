@@ -53,6 +53,21 @@ int main(){
     if(cv::norm(u,v,cv::NORM_INF)!=0)return 6;
   }
  }
+ int neighborhoods=0;
+ for(int bits=0;bits<256;++bits) for(int mask=1;mask<=15;++mask){
+    cv::Mat m=cv::Mat::zeros(6,6,CV_16U);
+    int k=0;
+    for(int i=0;i<9;++i) if(i!=4){
+        if(bits & (1<<k)) m(cv::Rect(2*(i%3),2*(i/3),2,2)).setTo(1000);
+        ++k;
+    }
+    for(int i=0;i<4;++i) if(mask&(1<<i))m.at<unsigned short>(2+i/2,2+i%2)=4000;
+    Settings size{{3,3}};
+    auto v=resizeNew(m,&size).at<float>(1,1);
+    if(v!=((__builtin_popcount(mask)==2 && bits!=255)?0:4000))return 7;
+    ++neighborhoods;
+ }
+ std::cout<<"NEIGHBORHOODS "<<neighborhoods<<std::endl;
  std::cout<<"PATCHES "<<count<<" DENSE "<<dense<<" PARTIAL_EDGES "<<edges<<" OLD_UNOBSERVED "<<phantom<<" NEW_UNOBSERVED 0"<<std::endl;
 }
 """)
