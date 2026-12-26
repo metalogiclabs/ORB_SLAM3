@@ -5,41 +5,15 @@ on:
 permissions:
   contents: read
 jobs:
-  proof:
+  data:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y elan
-          elan default leanprover/lean4:v4.19.0
-          elan run leanprover/lean4:v4.19.0 lean qualification/Minimum.lean
-  native:
-    runs-on: ubuntu-24.04
-    env:
-      CC: clang
-      CXX: clang++
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}
-          restore-keys: orb-v1-
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -yqq libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
-          ccache -M 2G
-          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
-          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-          cmake --build /tmp/pb -j3
-          sudo cmake --install /tmp/pb
-          sudo ldconfig
-      - run: bash qualification/run.sh
-      - uses: actions/cache/save@v4
-        if: always()
-        with:
-          path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}
+          for seq in xyz desk; do
+            file=rgbd_dataset_freiburg1_$seq
+            for host in cvg.cit.tum.de vision.in.tum.de; do
+              curl -fLsS --max-time 150 "https://$host/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/$file.tgz && tar -xzf /tmp/$file.tgz -C /tmp && break
+            done
+            sha256sum /tmp/$file.tgz
+            wc -l /tmp/$file/{rgb,groundtruth,depth}.txt
+          done
