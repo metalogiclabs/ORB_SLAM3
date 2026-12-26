@@ -1,0 +1,30 @@
+name: Reconstruct forecasts directly from saved native poses
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/independent.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3, slam, '360']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay sealed values
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEQ: ${{ matrix.seq }}
+        run: |
+          run=51972985159
+          if [ "$SEQ" = slam ] || [ "$SEQ" = 360 ]; then run=51974683769; fi
+          for n in {1..100}; do
+            if gh run download "$run" -n "locked-$SEQ" -D .; then break; fi
+            sleep 20
+          done
+          sha256sum -c seal
+          node qualification/rebuild.js
