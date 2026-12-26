@@ -1,0 +1,946 @@
+{
+  "runs": {
+    "extract": {
+      "sha": "a6f8fbf3ad8b1d275527a627dbc901174ae1914e",
+      "run": 51970004542,
+      "artifacts": [
+        {
+          "id": 17921020820,
+          "name": "physical-desk2",
+          "digest": "sha256:84b9b93f8731ad356a731362cd5f7a0d23e0f37a2e0b365f6c9f123e816036ad"
+        },
+        {
+          "id": 17920757039,
+          "name": "physical-desk",
+          "digest": "sha256:13e15d224de3b02b3d2a8a70dee125c4c09d565c0fd486a63516189a4da6f484"
+        },
+        {
+          "id": 17920735724,
+          "name": "physical-rpy",
+          "digest": "sha256:77b316a303f0a0e583477fe577b4cd8586a8fdd4dfbd85a9df4d442080fbd53f"
+        },
+        {
+          "id": 17920646366,
+          "name": "physical-xyz",
+          "digest": "sha256:4856c21017c2eed76264ef7c1c15a459c679fa464bef13830094216fce6aa78d"
+        },
+        {
+          "id": 17920511543,
+          "name": "physical-room",
+          "digest": "sha256:b2b3a373f3545be7fcb5584a3e38996884189fca1b4165a04bd155e327e3b305"
+        }
+      ]
+    },
+    "guard": {
+      "sha": "60f4ca93f8321d6b04030af7b4ef82750f36e246",
+      "run": 51970242563,
+      "artifacts": [
+        {
+          "id": 17921037756,
+          "name": "guard-desk",
+          "digest": "sha256:6953be308c1284263027732827408d0c76a0ff77c13f56ad29dc90f92d102d01"
+        },
+        {
+          "id": 17920901399,
+          "name": "guard-room",
+          "digest": "sha256:a198feeffe8169ca0d93fc0204c5df143567cb068392ba5ebbfe50c2fe8ecb06"
+        },
+        {
+          "id": 17920518155,
+          "name": "guard-desk2",
+          "digest": "sha256:9be67a43ca48ff5690cc521aa49861b519cfafe28965561a86c5951ca65371ff"
+        },
+        {
+          "id": 17919798921,
+          "name": "guard-xyz",
+          "digest": "sha256:432230202936fd82c2c9e0833c1294dafce82844dba692c52777ecb81cebddbc"
+        },
+        {
+          "id": 17919614290,
+          "name": "guard-rpy",
+          "digest": "sha256:1ebc026f920783e51ce3aecc1c9a0dade0417848db8fe72d06ad62dabad53ec3"
+        }
+      ]
+    },
+    "lean": {
+      "sha": "02039c95fd71ae90aa791de420f30bff38422ff3",
+      "run": 51970299769,
+      "artifacts": []
+    },
+    "desk": {
+      "sha": "21ba9fdb032d55ad8b91a9ccfbd74d327904e61f",
+      "run": 51970811385,
+      "artifacts": [
+        {
+          "id": 17921315253,
+          "name": "guard-desk",
+          "digest": "sha256:a81c3ae5f9cf4fd5d2ca962644d83c53b18688a0276be71a509a11e99b90dd04"
+        }
+      ]
+    },
+    "blind": {
+      "sha": "c6edbddb1e7561ad178f0893b932554d6ebda52b",
+      "run": 51970408276,
+      "artifacts": [
+        {
+          "id": 17920533701,
+          "name": "blind-360",
+          "digest": "sha256:cc411f53fd9ddc23b4cd86fc2db44ef93dec22c2eea5e2b5e5f5fc4e6282058c"
+        },
+        {
+          "id": 17920234100,
+          "name": "blind-plant",
+          "digest": "sha256:f29f880d006815da348060317c575ee92ee1f1edd9c529721c0ae760f5c30354"
+        }
+      ]
+    }
+  },
+  "metrics": "DISTANCE = [scored windows with estimates, median absolute mm, mean absolute mm, count above 20 mm]. Missing counter keys are zero.",
+  "recordings": {
+    "360": {
+      "DISTANCE": {
+        "chain": [
+          643,
+          12.678556543595874,
+          18.684796130182374,
+          190
+        ],
+        "flanks": [
+          643,
+          18.73399966340564,
+          21.105067925564118,
+          307
+        ],
+        "inertial": [
+          643,
+          11.044895448802563,
+          15.340047994239766,
+          162
+        ],
+        "shift": [
+          643,
+          38.557638162338165,
+          52.45826808411547,
+          473
+        ]
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 171,
+          "inside_good": 438,
+          "alarm_bad": 16,
+          "unknown_bad": 100,
+          "inside_bad": 7,
+          "alarm_good": 2
+        },
+        "flanks": {
+          "unknown_good": 276,
+          "inside_good": 328,
+          "alarm_good": 7,
+          "unknown_bad": 82,
+          "alarm_bad": 41
+        },
+        "shift": {
+          "unknown_good": 298,
+          "inside_good": 207,
+          "alarm_good": 106,
+          "unknown_bad": 82,
+          "alarm_bad": 14,
+          "inside_bad": 27
+        },
+        "inertial": {
+          "unknown_good": 195,
+          "inside_good": 414,
+          "alarm_bad": 35,
+          "unknown_bad": 88,
+          "alarm_good": 2
+        },
+        "joint_shift": {
+          "unknown_good": 429,
+          "inside_good": 182,
+          "unknown_bad": 114,
+          "alarm_bad": 3,
+          "inside_bad": 6
+        },
+        "joint_flanks": {
+          "unknown_good": 308,
+          "inside_good": 303,
+          "unknown_bad": 118,
+          "alarm_bad": 5
+        },
+        "joint_inertial": {
+          "unknown_good": 239,
+          "inside_good": 372,
+          "alarm_bad": 5,
+          "unknown_bad": 118
+        },
+        "old": {
+          "inside_good": 117,
+          "unknown_good": 494,
+          "unknown_bad": 116,
+          "inside_bad": 7
+        },
+        "guard": {
+          "unknown_good": 514,
+          "unknown_bad": 123,
+          "inside_good": 97
+        }
+      }
+    },
+    "room": {
+      "DISTANCE": {
+        "chain": [
+          1312,
+          9.305275812844698,
+          12.228258421473573,
+          235
+        ],
+        "flanks": [
+          1312,
+          15.379054552585238,
+          18.264708991612572,
+          484
+        ],
+        "inertial": [
+          1312,
+          9.48256072724822,
+          12.253120132660273,
+          230
+        ],
+        "shift": [
+          1312,
+          23.801656781799565,
+          29.954188939407658,
+          747
+        ]
+      },
+      "orb": {
+        "chain": {
+          "unknown_good": 1767,
+          "inside_good": 6672,
+          "unknown_bad": 598,
+          "alarm_bad": 1568,
+          "alarm_good": 52,
+          "inside_bad": 79
+        },
+        "flanks": {
+          "unknown_good": 2873,
+          "inside_good": 5398,
+          "unknown_bad": 531,
+          "alarm_bad": 1658,
+          "alarm_good": 220,
+          "inside_bad": 56
+        },
+        "shift": {
+          "unknown_good": 3307,
+          "inside_good": 4451,
+          "alarm_bad": 1286,
+          "unknown_bad": 696,
+          "inside_bad": 263,
+          "alarm_good": 733
+        },
+        "inertial": {
+          "unknown_good": 2126,
+          "inside_good": 6274,
+          "unknown_bad": 681,
+          "alarm_good": 91,
+          "alarm_bad": 1527,
+          "inside_bad": 37
+        },
+        "joint_shift": {
+          "unknown_good": 4641,
+          "inside_good": 3842,
+          "unknown_bad": 1109,
+          "alarm_bad": 1106,
+          "alarm_good": 8,
+          "inside_bad": 30
+        },
+        "joint_flanks": {
+          "unknown_good": 3473,
+          "inside_good": 4999,
+          "unknown_bad": 777,
+          "alarm_bad": 1442,
+          "inside_bad": 26,
+          "alarm_good": 19
+        },
+        "joint_inertial": {
+          "unknown_good": 2707,
+          "inside_good": 5779,
+          "unknown_bad": 844,
+          "alarm_bad": 1378,
+          "inside_bad": 23,
+          "alarm_good": 5
+        },
+        "old": {
+          "inside_good": 4864,
+          "unknown_good": 3618,
+          "unknown_bad": 1671,
+          "alarm_bad": 569,
+          "inside_bad": 5,
+          "alarm_good": 9
+        },
+        "guard": {
+          "unknown_good": 4239,
+          "inside_good": 4252,
+          "unknown_bad": 1741,
+          "alarm_bad": 503,
+          "inside_bad": 1
+        }
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 120,
+          "inside_good": 1205,
+          "alarm_good": 6,
+          "alarm_bad": 4,
+          "unknown_bad": 7
+        },
+        "flanks": {
+          "unknown_good": 391,
+          "inside_good": 926,
+          "alarm_good": 14,
+          "unknown_bad": 4,
+          "alarm_bad": 7
+        },
+        "shift": {
+          "unknown_good": 486,
+          "inside_good": 747,
+          "alarm_good": 98,
+          "unknown_bad": 5,
+          "alarm_bad": 2,
+          "inside_bad": 4
+        },
+        "inertial": {
+          "unknown_good": 238,
+          "inside_good": 1084,
+          "unknown_bad": 5,
+          "alarm_bad": 6,
+          "alarm_good": 9
+        },
+        "joint_shift": {
+          "unknown_good": 613,
+          "inside_good": 717,
+          "unknown_bad": 9,
+          "alarm_bad": 2,
+          "alarm_good": 1
+        },
+        "joint_flanks": {
+          "unknown_good": 439,
+          "inside_good": 891,
+          "unknown_bad": 8,
+          "alarm_bad": 3,
+          "alarm_good": 1
+        },
+        "joint_inertial": {
+          "unknown_good": 293,
+          "inside_good": 1036,
+          "unknown_bad": 9,
+          "alarm_bad": 2,
+          "alarm_good": 2
+        },
+        "old": {
+          "inside_good": 798,
+          "unknown_good": 533,
+          "unknown_bad": 11
+        },
+        "guard": {
+          "unknown_good": 619,
+          "inside_good": 712,
+          "unknown_bad": 11
+        }
+      }
+    },
+    "desk2": {
+      "DISTANCE": {
+        "chain": [
+          586,
+          11.424993773980574,
+          14.745534693114832,
+          155
+        ],
+        "flanks": [
+          586,
+          19.056779791284512,
+          24.638189698560982,
+          283
+        ],
+        "inertial": [
+          586,
+          11.938035365906885,
+          15.48775898680058,
+          162
+        ],
+        "shift": [
+          586,
+          31.042749558586948,
+          37.429176426541446,
+          395
+        ]
+      },
+      "orb": {
+        "chain": {
+          "unknown_good": 5432,
+          "inside_good": 17147,
+          "alarm_good": 117,
+          "unknown_bad": 545,
+          "inside_bad": 276,
+          "alarm_bad": 283
+        },
+        "flanks": {
+          "unknown_good": 8698,
+          "inside_good": 12238,
+          "alarm_good": 1760,
+          "unknown_bad": 378,
+          "inside_bad": 38,
+          "alarm_bad": 688
+        },
+        "shift": {
+          "unknown_good": 10615,
+          "inside_good": 9679,
+          "alarm_good": 2402,
+          "alarm_bad": 283,
+          "inside_bad": 324,
+          "unknown_bad": 497
+        },
+        "inertial": {
+          "unknown_good": 6462,
+          "inside_good": 15771,
+          "alarm_good": 463,
+          "unknown_bad": 474,
+          "alarm_bad": 606,
+          "inside_bad": 24
+        },
+        "joint_shift": {
+          "unknown_good": 14827,
+          "inside_good": 7842,
+          "unknown_bad": 981,
+          "alarm_good": 27,
+          "alarm_bad": 56,
+          "inside_bad": 67
+        },
+        "joint_flanks": {
+          "unknown_good": 11678,
+          "inside_good": 10967,
+          "unknown_bad": 845,
+          "inside_bad": 21,
+          "alarm_good": 51,
+          "alarm_bad": 238
+        },
+        "joint_inertial": {
+          "unknown_good": 9281,
+          "inside_good": 13394,
+          "alarm_good": 21,
+          "unknown_bad": 921,
+          "alarm_bad": 181,
+          "inside_bad": 2
+        },
+        "old": {
+          "unknown_good": 12346,
+          "inside_good": 10340,
+          "unknown_bad": 1036,
+          "inside_bad": 36,
+          "alarm_bad": 32,
+          "alarm_good": 10
+        },
+        "guard": {
+          "unknown_good": 14193,
+          "inside_good": 8503,
+          "unknown_bad": 1087,
+          "alarm_bad": 15,
+          "inside_bad": 2
+        }
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 51,
+          "inside_good": 523,
+          "inside_bad": 15,
+          "unknown_bad": 6
+        },
+        "flanks": {
+          "unknown_good": 204,
+          "inside_good": 345,
+          "unknown_bad": 11,
+          "alarm_good": 25,
+          "alarm_bad": 10
+        },
+        "shift": {
+          "unknown_good": 289,
+          "inside_good": 237,
+          "alarm_good": 48,
+          "alarm_bad": 6,
+          "unknown_bad": 13,
+          "inside_bad": 2
+        },
+        "inertial": {
+          "unknown_good": 124,
+          "inside_good": 444,
+          "unknown_bad": 11,
+          "alarm_good": 6,
+          "alarm_bad": 10
+        },
+        "joint_shift": {
+          "unknown_good": 344,
+          "inside_good": 230,
+          "unknown_bad": 20,
+          "inside_bad": 1
+        },
+        "joint_flanks": {
+          "unknown_good": 239,
+          "inside_good": 335,
+          "unknown_bad": 21
+        },
+        "joint_inertial": {
+          "unknown_good": 150,
+          "inside_good": 424,
+          "unknown_bad": 21
+        },
+        "old": {
+          "unknown_good": 293,
+          "inside_good": 281,
+          "unknown_bad": 20,
+          "inside_bad": 1
+        },
+        "guard": {
+          "unknown_good": 336,
+          "unknown_bad": 21,
+          "inside_good": 238
+        }
+      }
+    },
+    "desk": {
+      "DISTANCE": {
+        "chain": [
+          553,
+          7.26032662381607,
+          10.543954808071136,
+          86
+        ],
+        "flanks": [
+          553,
+          19.454000960272225,
+          25.449659105085896,
+          270
+        ],
+        "inertial": [
+          553,
+          9.47656144364396,
+          12.728496292277486,
+          103
+        ],
+        "shift": [
+          553,
+          26.310995204643746,
+          32.779263990820255,
+          335
+        ]
+      },
+      "orb": {
+        "chain": {
+          "unknown_good": 4595,
+          "inside_good": 35210,
+          "unknown_bad": 513,
+          "inside_bad": 202,
+          "alarm_bad": 16
+        },
+        "flanks": {
+          "unknown_good": 14559,
+          "alarm_good": 2576,
+          "alarm_bad": 437,
+          "inside_good": 22670,
+          "unknown_bad": 252,
+          "inside_bad": 42
+        },
+        "shift": {
+          "unknown_good": 16041,
+          "unknown_bad": 282,
+          "inside_good": 18719,
+          "alarm_good": 5045,
+          "alarm_bad": 449
+        },
+        "inertial": {
+          "unknown_good": 8841,
+          "inside_good": 30370,
+          "unknown_bad": 277,
+          "alarm_good": 594,
+          "alarm_bad": 453,
+          "inside_bad": 1
+        },
+        "joint_shift": {
+          "unknown_good": 22561,
+          "unknown_bad": 726,
+          "inside_good": 17244,
+          "alarm_bad": 5
+        },
+        "joint_flanks": {
+          "unknown_good": 17974,
+          "unknown_bad": 725,
+          "inside_good": 21831,
+          "inside_bad": 1,
+          "alarm_bad": 5
+        },
+        "joint_inertial": {
+          "unknown_good": 11377,
+          "inside_good": 28428,
+          "unknown_bad": 717,
+          "alarm_bad": 14
+        },
+        "old": {
+          "inside_good": 29060,
+          "unknown_good": 10745,
+          "unknown_bad": 721,
+          "inside_bad": 10
+        },
+        "guard": {
+          "unknown_good": 16034,
+          "inside_good": 23771,
+          "unknown_bad": 731
+        }
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 20,
+          "inside_good": 542,
+          "inside_bad": 1
+        },
+        "flanks": {
+          "unknown_good": 191,
+          "alarm_good": 34,
+          "inside_good": 337,
+          "alarm_bad": 1
+        },
+        "shift": {
+          "unknown_good": 217,
+          "inside_good": 278,
+          "alarm_good": 67,
+          "alarm_bad": 1
+        },
+        "inertial": {
+          "unknown_good": 105,
+          "inside_good": 449,
+          "alarm_good": 8,
+          "alarm_bad": 1
+        },
+        "joint_shift": {
+          "unknown_good": 290,
+          "inside_good": 272,
+          "unknown_bad": 1
+        },
+        "joint_flanks": {
+          "unknown_good": 226,
+          "inside_good": 336,
+          "unknown_bad": 1
+        },
+        "joint_inertial": {
+          "unknown_good": 118,
+          "inside_good": 444,
+          "unknown_bad": 1
+        },
+        "old": {
+          "inside_good": 424,
+          "unknown_good": 138,
+          "unknown_bad": 1
+        },
+        "guard": {
+          "unknown_good": 204,
+          "inside_good": 358,
+          "unknown_bad": 1
+        }
+      }
+    },
+    "xyz": {
+      "DISTANCE": {
+        "chain": [
+          768,
+          4.8852941521444535,
+          6.812144912983858,
+          48
+        ],
+        "flanks": [
+          768,
+          17.334887394217127,
+          20.5676393367712,
+          326
+        ],
+        "inertial": [
+          768,
+          5.783219437055813,
+          7.790228827826578,
+          46
+        ],
+        "shift": [
+          768,
+          16.552817373654875,
+          20.50787656723308,
+          327
+        ]
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 10,
+          "inside_good": 768
+        },
+        "flanks": {
+          "unknown_good": 218,
+          "inside_good": 547,
+          "alarm_good": 13
+        },
+        "shift": {
+          "unknown_good": 210,
+          "inside_good": 554,
+          "alarm_good": 14
+        },
+        "inertial": {
+          "unknown_good": 64,
+          "inside_good": 714
+        },
+        "joint_shift": {
+          "unknown_good": 224,
+          "inside_good": 554
+        },
+        "joint_flanks": {
+          "unknown_good": 231,
+          "inside_good": 547
+        },
+        "joint_inertial": {
+          "unknown_good": 64,
+          "inside_good": 714
+        },
+        "old": {
+          "inside_good": 743,
+          "unknown_good": 34,
+          "alarm_good": 1
+        },
+        "guard": {
+          "unknown_good": 87,
+          "inside_good": 691
+        }
+      }
+    },
+    "rpy": {
+      "DISTANCE": {
+        "chain": [
+          640,
+          7.617889363763322,
+          12.193290628873077,
+          88
+        ],
+        "flanks": [
+          640,
+          9.055414616014309,
+          13.395067138066718,
+          148
+        ],
+        "inertial": [
+          640,
+          10.013711735018429,
+          14.063929643108164,
+          154
+        ],
+        "shift": [
+          640,
+          108.25813869488675,
+          113.48015250337357,
+          614
+        ]
+      },
+      "orb": {
+        "chain": {
+          "unknown_good": 2788,
+          "inside_good": 22217,
+          "alarm_bad": 540,
+          "inside_bad": 125,
+          "unknown_bad": 1527,
+          "alarm_good": 3
+        },
+        "flanks": {
+          "unknown_good": 6370,
+          "inside_good": 18619,
+          "alarm_bad": 756,
+          "unknown_bad": 1375,
+          "inside_bad": 61,
+          "alarm_good": 19
+        },
+        "shift": {
+          "unknown_good": 6753,
+          "alarm_good": 16470,
+          "unknown_bad": 1060,
+          "alarm_bad": 744,
+          "inside_good": 1785,
+          "inside_bad": 388
+        },
+        "inertial": {
+          "unknown_good": 5619,
+          "inside_good": 19362,
+          "alarm_bad": 624,
+          "unknown_bad": 1477,
+          "inside_bad": 91,
+          "alarm_good": 27
+        },
+        "joint_shift": {
+          "unknown_good": 23425,
+          "unknown_bad": 1959,
+          "alarm_bad": 189,
+          "inside_good": 1583,
+          "inside_bad": 44
+        },
+        "joint_flanks": {
+          "unknown_good": 6952,
+          "inside_good": 18056,
+          "alarm_bad": 387,
+          "unknown_bad": 1792,
+          "inside_bad": 13
+        },
+        "joint_inertial": {
+          "unknown_good": 6275,
+          "inside_good": 18733,
+          "alarm_bad": 384,
+          "unknown_bad": 1798,
+          "inside_bad": 10
+        },
+        "old": {
+          "unknown_good": 15915,
+          "inside_good": 9093,
+          "alarm_bad": 231,
+          "unknown_bad": 1915,
+          "inside_bad": 46
+        },
+        "guard": {
+          "unknown_good": 17674,
+          "inside_good": 7334,
+          "alarm_bad": 178,
+          "unknown_bad": 2012,
+          "inside_bad": 2
+        }
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 67,
+          "inside_good": 600,
+          "inside_bad": 10,
+          "unknown_bad": 2,
+          "alarm_bad": 1
+        },
+        "flanks": {
+          "unknown_good": 163,
+          "inside_good": 504,
+          "unknown_bad": 12,
+          "inside_bad": 1
+        },
+        "shift": {
+          "unknown_good": 167,
+          "alarm_good": 447,
+          "inside_bad": 4,
+          "unknown_bad": 8,
+          "inside_good": 53,
+          "alarm_bad": 1
+        },
+        "inertial": {
+          "unknown_good": 150,
+          "inside_good": 516,
+          "inside_bad": 2,
+          "unknown_bad": 11,
+          "alarm_good": 1
+        },
+        "joint_shift": {
+          "unknown_good": 617,
+          "inside_bad": 4,
+          "unknown_bad": 9,
+          "inside_good": 50
+        },
+        "joint_flanks": {
+          "unknown_good": 179,
+          "inside_good": 488,
+          "unknown_bad": 12,
+          "inside_bad": 1
+        },
+        "joint_inertial": {
+          "unknown_good": 162,
+          "inside_good": 505,
+          "inside_bad": 2,
+          "unknown_bad": 11
+        },
+        "old": {
+          "unknown_good": 411,
+          "inside_good": 256,
+          "unknown_bad": 9,
+          "inside_bad": 4
+        },
+        "guard": {
+          "unknown_good": 458,
+          "inside_good": 209,
+          "unknown_bad": 12,
+          "inside_bad": 1
+        }
+      }
+    },
+    "plant": {
+      "DISTANCE": {
+        "chain": [
+          1046,
+          8.236988425435484,
+          9.884388425280017,
+          99
+        ],
+        "flanks": [
+          1046,
+          19.19368103578244,
+          22.806098995900985,
+          497
+        ],
+        "inertial": [
+          1046,
+          8.836492543844003,
+          11.136738968857795,
+          163
+        ],
+        "shift": [
+          1046,
+          27.032256653112512,
+          33.80411725875403,
+          654
+        ]
+      },
+      "rtab": {
+        "chain": {
+          "unknown_good": 108,
+          "inside_good": 996
+        },
+        "flanks": {
+          "unknown_good": 381,
+          "inside_good": 684,
+          "alarm_good": 39
+        },
+        "shift": {
+          "unknown_good": 449,
+          "alarm_good": 110,
+          "inside_good": 545
+        },
+        "inertial": {
+          "unknown_good": 188,
+          "inside_good": 916
+        },
+        "joint_shift": {
+          "unknown_good": 571,
+          "inside_good": 533
+        },
+        "joint_flanks": {
+          "unknown_good": 446,
+          "inside_good": 658
+        },
+        "joint_inertial": {
+          "unknown_good": 219,
+          "inside_good": 885
+        },
+        "old": {
+          "inside_good": 626,
+          "unknown_good": 478
+        },
+        "guard": {
+          "unknown_good": 532,
+          "inside_good": 572
+        }
+      }
+    }
+  }
+}
