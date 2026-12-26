@@ -1,27 +1,18 @@
-name: Metric RGB-D replay
+name: Randomized paired RGB-D replication
 on:
   push:
-    branches: [qualify/rgbd]
+    branches: [qualify/rgbd-repeat]
 permissions:
   contents: read
 jobs:
-  proof:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y elan
-          elan default leanprover/lean4:v4.19.0
-          elan run leanprover/lean4:v4.19.0 lean qualification/Minimum.lean
   native:
     strategy:
       fail-fast: false
       matrix:
-        seq: [xyz, desk]
+        seq: [1-desk-0, 1-desk-1, 1-desk-2, 1-desk-3, 1-desk-4, 1-desk-5, 1-desk2-6, 1-rpy-7, 1-room-8, 2-xyz-9, 3-structure_texture_near-10]
     runs-on: ubuntu-24.04
     env:
-      SEQ: ${{ matrix.seq }}
+      CASE: ${{ matrix.seq }}
       CC: clang
       CXX: clang++
     steps:
@@ -43,24 +34,21 @@ jobs:
           sudo cmake --install /tmp/pb
           sudo ldconfig
       - run: |
-          for seq in $SEQ; do
-            file=rgbd_dataset_freiburg1_$seq
+          IFS=- read -r series seq block <<< "$CASE"
+          for seq in "$seq"; do
+            file=rgbd_dataset_freiburg${series}_$seq
             for host in cvg.cit.tum.de vision.in.tum.de; do
-              curl -fLsS --max-time 360 "https://$host/rgbd/dataset/freiburg1/$file.tgz" -o /tmp/$file.tgz && tar -xzf /tmp/$file.tgz -C /tmp && break
+              curl -fLsS --max-time 360 "https://$host/rgbd/dataset/freiburg${series}/$file.tgz" -o /tmp/$file.tgz && tar -xzf /tmp/$file.tgz -C /tmp && break
             done
             sha256sum /tmp/$file.tgz
             wc -l /tmp/$file/{rgb,groundtruth,depth}.txt
           done
-          echo "a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98  /tmp/rgbd_dataset_freiburg1_xyz.tgz
-          e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c  /tmp/rgbd_dataset_freiburg1_desk.tgz" | sha256sum -c --ignore-missing
+          if [ "$seq" = desk ]; then
+            echo "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c  /tmp/$file.tgz" | sha256sum -c
+          fi
       - run: bash qualification/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tracks-${{ matrix.seq }}
           path: '*.pairs'
-      - uses: actions/cache/save@v4
-        if: always()
-        with:
-          path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}

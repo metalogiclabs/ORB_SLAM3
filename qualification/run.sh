@@ -25,10 +25,10 @@ CMAKE
 cp src/System.cc /tmp/fixed.cc
 git show 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4:src/System.cc > src/System.cc
 build . metric
-/usr/bin/python3 qualification/real.py baseline
-git show 0d1609b180eefcb1f5946a835fc45a05b38c70ed:src/System.cc > src/System.cc
+cp lib/libORB_SLAM3.so /tmp/base.so
+git show 8bdccd0e9e9ca5bb210d5f490a11e392c7d4885a:src/System.cc > src/System.cc
+cmp /tmp/fixed.cc src/System.cc
 cmake --build build --target metric -j2
-/usr/bin/python3 qualification/real.py normalized
-cp /tmp/fixed.cc src/System.cc
-cmake --build build --target metric -j2
-/usr/bin/python3 qualification/real.py repaired
+cp lib/libORB_SLAM3.so /tmp/fix.so
+ldd build/metric | grep libORB_SLAM3
+/usr/bin/python3 qualification/real.py
