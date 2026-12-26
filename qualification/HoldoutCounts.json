@@ -1,0 +1,894 @@
+{
+  "perSequence": {
+    "360": {
+      "predictions orb-10-0": {
+        "total": 725,
+        "good": 658,
+        "good_in": 73,
+        "good_?": 585,
+        "bad": 67,
+        "bad_?": 55,
+        "bad_out": 12,
+        "missing": 9
+      },
+      "predictions orb-10-1": {
+        "total": 725,
+        "good": 707,
+        "good_in": 683,
+        "good_?": 24,
+        "bad": 18,
+        "bad_?": 7,
+        "bad_out": 11,
+        "violations": 11,
+        "missing": 9
+      },
+      "predictions orb-30-0": {
+        "total": 667,
+        "good": 495,
+        "good_in": 6,
+        "good_?": 489,
+        "bad": 172,
+        "bad_?": 118,
+        "bad_out": 54,
+        "missing": 9
+      },
+      "predictions orb-30-1": {
+        "total": 667,
+        "good": 625,
+        "good_in": 562,
+        "violations": 69,
+        "bad": 42,
+        "bad_?": 12,
+        "good_?": 63,
+        "missing": 9,
+        "bad_out": 30
+      },
+      "predictions rtab-10-0": {
+        "total": 818,
+        "good": 816,
+        "good_in": 88,
+        "good_?": 728,
+        "missing": 9,
+        "bad": 2,
+        "bad_?": 2
+      },
+      "predictions rtab-10-1": {
+        "total": 818,
+        "good": 818,
+        "good_in": 793,
+        "good_?": 25,
+        "violations": 12,
+        "missing": 9
+      },
+      "predictions rtab-30-0": {
+        "total": 798,
+        "good": 769,
+        "good_in": 10,
+        "good_?": 759,
+        "bad": 29,
+        "bad_?": 29,
+        "missing": 9
+      },
+      "predictions rtab-30-1": {
+        "total": 798,
+        "good": 798,
+        "good_in": 727,
+        "violations": 86,
+        "good_?": 71,
+        "missing": 9
+      },
+      "laser orb-10-0": {
+        "total": 725,
+        "good": 658,
+        "good_in": 57,
+        "good_?": 601,
+        "bad": 67,
+        "bad_?": 56,
+        "missing": 384,
+        "violations": 11,
+        "bad_out": 11
+      },
+      "laser orb-10-1": {
+        "total": 725,
+        "good": 707,
+        "good_in": 269,
+        "violations": 137,
+        "good_?": 438,
+        "missing": 384,
+        "bad": 18,
+        "bad_?": 8,
+        "bad_out": 10
+      },
+      "laser orb-30-0": {
+        "total": 667,
+        "good": 495,
+        "good_in": 9,
+        "good_?": 486,
+        "bad": 172,
+        "bad_?": 142,
+        "missing": 379,
+        "bad_out": 30,
+        "violations": 13
+      },
+      "laser orb-30-1": {
+        "total": 667,
+        "good": 625,
+        "good_in": 195,
+        "violations": 145,
+        "good_?": 424,
+        "bad": 42,
+        "bad_?": 12,
+        "missing": 379,
+        "bad_out": 30,
+        "good_out": 6
+      },
+      "laser rtab-10-0": {
+        "total": 818,
+        "good": 816,
+        "good_in": 53,
+        "good_?": 763,
+        "missing": 460,
+        "bad": 2,
+        "bad_?": 2,
+        "violations": 11
+      },
+      "laser rtab-10-1": {
+        "total": 818,
+        "good": 818,
+        "good_in": 299,
+        "violations": 148,
+        "good_?": 518,
+        "missing": 460,
+        "good_out": 1
+      },
+      "laser rtab-30-0": {
+        "total": 798,
+        "good": 769,
+        "good_in": 9,
+        "good_?": 760,
+        "missing": 503,
+        "bad": 29,
+        "bad_?": 29,
+        "violations": 13
+      },
+      "laser rtab-30-1": {
+        "total": 798,
+        "good": 798,
+        "good_in": 220,
+        "violations": 152,
+        "good_?": 568,
+        "missing": 503,
+        "good_out": 10
+      },
+      "both orb-10-0": {
+        "total": 725,
+        "good": 658,
+        "good_in": 41,
+        "good_?": 617,
+        "bad": 67,
+        "bad_?": 56,
+        "missing": 386,
+        "bad_out": 11
+      },
+      "both orb-10-1": {
+        "total": 725,
+        "good": 707,
+        "good_in": 264,
+        "good_?": 443,
+        "missing": 386,
+        "bad": 18,
+        "bad_?": 8,
+        "violations": 4,
+        "bad_out": 10
+      },
+      "both orb-30-0": {
+        "total": 667,
+        "good": 495,
+        "good_in": 3,
+        "good_?": 492,
+        "bad": 172,
+        "bad_?": 142,
+        "missing": 379,
+        "bad_out": 30
+      },
+      "both orb-30-1": {
+        "total": 667,
+        "good": 625,
+        "good_in": 195,
+        "good_?": 430,
+        "violations": 11,
+        "bad": 42,
+        "bad_?": 12,
+        "missing": 379,
+        "bad_out": 30
+      },
+      "both rtab-10-0": {
+        "total": 818,
+        "good": 816,
+        "good_in": 40,
+        "good_?": 776,
+        "missing": 462,
+        "bad": 2,
+        "bad_?": 2
+      },
+      "both rtab-10-1": {
+        "total": 818,
+        "good": 818,
+        "good_in": 295,
+        "good_?": 523,
+        "missing": 462,
+        "violations": 4
+      },
+      "both rtab-30-0": {
+        "total": 798,
+        "good": 769,
+        "good_in": 2,
+        "good_?": 767,
+        "missing": 503,
+        "bad": 29,
+        "bad_?": 29
+      },
+      "both rtab-30-1": {
+        "total": 798,
+        "good": 798,
+        "good_in": 218,
+        "good_?": 580,
+        "violations": 11,
+        "missing": 503
+      }
+    },
+    "slam": {
+      "predictions orb-10-0": {
+        "total": 1891,
+        "good": 1760,
+        "good_in": 174,
+        "good_?": 1586,
+        "bad": 115,
+        "bad_?": 96,
+        "missing": 36,
+        "unscored": 16,
+        "bad_out": 19
+      },
+      "predictions orb-10-1": {
+        "total": 1891,
+        "good": 1850,
+        "good_in": 1794,
+        "good_?": 56,
+        "missing": 36,
+        "violations": 32,
+        "unscored": 16,
+        "bad": 25,
+        "bad_?": 9,
+        "bad_out": 16
+      },
+      "predictions orb-30-0": {
+        "total": 1759,
+        "good": 1554,
+        "good_?": 1499,
+        "bad": 190,
+        "bad_?": 150,
+        "missing": 32,
+        "good_in": 55,
+        "unscored": 15,
+        "bad_out": 40,
+        "violations": 3
+      },
+      "predictions orb-30-1": {
+        "total": 1759,
+        "good": 1697,
+        "good_in": 1599,
+        "good_?": 98,
+        "missing": 32,
+        "violations": 246,
+        "unscored": 15,
+        "bad": 47,
+        "bad_out": 42,
+        "bad_?": 5
+      },
+      "predictions rtab-10-0": {
+        "total": 2141,
+        "good": 2062,
+        "good_in": 213,
+        "good_?": 1849,
+        "missing": 37,
+        "unscored": 39,
+        "bad": 40,
+        "bad_out": 10,
+        "bad_?": 30
+      },
+      "predictions rtab-10-1": {
+        "total": 2141,
+        "good": 2099,
+        "good_in": 2025,
+        "good_?": 74,
+        "missing": 37,
+        "violations": 33,
+        "unscored": 39,
+        "bad": 3,
+        "bad_out": 2,
+        "bad_?": 1
+      },
+      "predictions rtab-30-0": {
+        "total": 2114,
+        "good": 1999,
+        "good_?": 1944,
+        "good_in": 55,
+        "missing": 37,
+        "unscored": 47,
+        "bad": 68,
+        "bad_out": 6,
+        "bad_?": 62,
+        "violations": 3
+      },
+      "predictions rtab-30-1": {
+        "total": 2114,
+        "good": 2063,
+        "good_in": 1948,
+        "good_?": 115,
+        "missing": 37,
+        "violations": 312,
+        "unscored": 47,
+        "bad": 4,
+        "bad_out": 2,
+        "bad_?": 2
+      },
+      "laser orb-10-0": {
+        "total": 1891,
+        "good": 1760,
+        "good_in": 101,
+        "good_?": 1659,
+        "missing": 475,
+        "bad": 115,
+        "bad_?": 95,
+        "violations": 32,
+        "unscored": 16,
+        "bad_out": 20
+      },
+      "laser orb-10-1": {
+        "total": 1891,
+        "good": 1850,
+        "good_in": 1192,
+        "violations": 403,
+        "good_?": 654,
+        "missing": 475,
+        "unscored": 16,
+        "bad": 25,
+        "bad_?": 7,
+        "good_out": 4,
+        "bad_out": 18
+      },
+      "laser orb-30-0": {
+        "total": 1759,
+        "good": 1554,
+        "good_?": 1548,
+        "missing": 741,
+        "good_in": 5,
+        "violations": 39,
+        "bad": 190,
+        "bad_?": 158,
+        "unscored": 15,
+        "bad_out": 32,
+        "good_out": 1
+      },
+      "laser orb-30-1": {
+        "total": 1759,
+        "good": 1697,
+        "good_?": 1024,
+        "violations": 480,
+        "good_in": 625,
+        "missing": 741,
+        "good_out": 48,
+        "unscored": 15,
+        "bad": 47,
+        "bad_out": 30,
+        "bad_?": 17
+      },
+      "laser rtab-10-0": {
+        "total": 2141,
+        "good": 2062,
+        "good_in": 101,
+        "good_?": 1961,
+        "missing": 525,
+        "violations": 31,
+        "unscored": 39,
+        "bad": 40,
+        "bad_?": 34,
+        "bad_out": 6
+      },
+      "laser rtab-10-1": {
+        "total": 2141,
+        "good": 2099,
+        "good_in": 1349,
+        "violations": 450,
+        "good_?": 744,
+        "missing": 525,
+        "unscored": 39,
+        "bad": 3,
+        "bad_out": 2,
+        "good_out": 6,
+        "bad_?": 1
+      },
+      "laser rtab-30-0": {
+        "total": 2114,
+        "good": 1999,
+        "good_?": 1983,
+        "missing": 850,
+        "violations": 37,
+        "unscored": 47,
+        "bad": 68,
+        "bad_?": 63,
+        "good_in": 16,
+        "bad_out": 4,
+        "bad_in": 1
+      },
+      "laser rtab-30-1": {
+        "total": 2114,
+        "good": 2063,
+        "good_?": 1236,
+        "violations": 613,
+        "good_in": 757,
+        "missing": 850,
+        "good_out": 70,
+        "unscored": 47,
+        "bad": 4,
+        "bad_out": 2,
+        "bad_?": 2
+      },
+      "both orb-10-0": {
+        "total": 1891,
+        "good": 1760,
+        "good_in": 42,
+        "good_?": 1718,
+        "missing": 510,
+        "bad": 115,
+        "bad_?": 97,
+        "unscored": 16,
+        "bad_out": 18
+      },
+      "both orb-10-1": {
+        "total": 1891,
+        "good": 1850,
+        "good_in": 1159,
+        "good_?": 691,
+        "missing": 510,
+        "violations": 19,
+        "unscored": 16,
+        "bad": 25,
+        "bad_?": 9,
+        "bad_out": 16
+      },
+      "both orb-30-0": {
+        "total": 1759,
+        "good": 1554,
+        "good_?": 1554,
+        "missing": 767,
+        "bad": 190,
+        "bad_?": 159,
+        "unscored": 15,
+        "bad_out": 31
+      },
+      "both orb-30-1": {
+        "total": 1759,
+        "good": 1697,
+        "good_?": 1092,
+        "good_in": 605,
+        "missing": 767,
+        "violations": 81,
+        "unscored": 15,
+        "bad": 47,
+        "bad_out": 30,
+        "bad_?": 17
+      },
+      "both rtab-10-0": {
+        "total": 2141,
+        "good": 2062,
+        "good_in": 49,
+        "good_?": 2013,
+        "missing": 560,
+        "unscored": 39,
+        "bad": 40,
+        "bad_?": 34,
+        "bad_out": 6
+      },
+      "both rtab-10-1": {
+        "total": 2141,
+        "good": 2099,
+        "good_in": 1313,
+        "good_?": 786,
+        "missing": 560,
+        "violations": 20,
+        "unscored": 39,
+        "bad": 3,
+        "bad_out": 2,
+        "bad_?": 1
+      },
+      "both rtab-30-0": {
+        "total": 2114,
+        "good": 1999,
+        "good_?": 1998,
+        "missing": 878,
+        "unscored": 47,
+        "bad": 68,
+        "bad_?": 64,
+        "good_in": 1,
+        "bad_out": 4
+      },
+      "both rtab-30-1": {
+        "total": 2114,
+        "good": 2063,
+        "good_?": 1332,
+        "good_in": 731,
+        "missing": 878,
+        "violations": 95,
+        "unscored": 47,
+        "bad": 4,
+        "bad_out": 2,
+        "bad_?": 2
+      }
+    }
+  },
+  "combined": {
+    "predictions orb-10-0": {
+      "total": 2616,
+      "good": 2418,
+      "good_in": 247,
+      "good_?": 2171,
+      "bad": 182,
+      "bad_?": 151,
+      "missing": 45,
+      "unscored": 16,
+      "bad_out": 31
+    },
+    "predictions orb-10-1": {
+      "total": 2616,
+      "good": 2557,
+      "good_in": 2477,
+      "good_?": 80,
+      "missing": 45,
+      "violations": 43,
+      "unscored": 16,
+      "bad": 43,
+      "bad_?": 16,
+      "bad_out": 27
+    },
+    "predictions orb-30-0": {
+      "total": 2426,
+      "good": 2049,
+      "good_?": 1988,
+      "bad": 362,
+      "bad_?": 268,
+      "missing": 41,
+      "good_in": 61,
+      "unscored": 15,
+      "bad_out": 94,
+      "violations": 3
+    },
+    "predictions orb-30-1": {
+      "total": 2426,
+      "good": 2322,
+      "good_in": 2161,
+      "good_?": 161,
+      "missing": 41,
+      "violations": 315,
+      "unscored": 15,
+      "bad": 89,
+      "bad_out": 72,
+      "bad_?": 17
+    },
+    "predictions rtab-10-0": {
+      "total": 2959,
+      "good": 2878,
+      "good_in": 301,
+      "good_?": 2577,
+      "missing": 46,
+      "unscored": 39,
+      "bad": 42,
+      "bad_out": 10,
+      "bad_?": 32
+    },
+    "predictions rtab-10-1": {
+      "total": 2959,
+      "good": 2917,
+      "good_in": 2818,
+      "good_?": 99,
+      "missing": 46,
+      "violations": 45,
+      "unscored": 39,
+      "bad": 3,
+      "bad_out": 2,
+      "bad_?": 1
+    },
+    "predictions rtab-30-0": {
+      "total": 2912,
+      "good": 2768,
+      "good_?": 2703,
+      "good_in": 65,
+      "missing": 46,
+      "unscored": 47,
+      "bad": 97,
+      "bad_out": 6,
+      "bad_?": 91,
+      "violations": 3
+    },
+    "predictions rtab-30-1": {
+      "total": 2912,
+      "good": 2861,
+      "good_in": 2675,
+      "good_?": 186,
+      "missing": 46,
+      "violations": 398,
+      "unscored": 47,
+      "bad": 4,
+      "bad_out": 2,
+      "bad_?": 2
+    },
+    "laser orb-10-0": {
+      "total": 2616,
+      "good": 2418,
+      "good_in": 158,
+      "good_?": 2260,
+      "missing": 859,
+      "bad": 182,
+      "bad_?": 151,
+      "violations": 43,
+      "unscored": 16,
+      "bad_out": 31
+    },
+    "laser orb-10-1": {
+      "total": 2616,
+      "good": 2557,
+      "good_in": 1461,
+      "violations": 540,
+      "good_?": 1092,
+      "missing": 859,
+      "unscored": 16,
+      "bad": 43,
+      "bad_?": 15,
+      "good_out": 4,
+      "bad_out": 28
+    },
+    "laser orb-30-0": {
+      "total": 2426,
+      "good": 2049,
+      "good_?": 2034,
+      "missing": 1120,
+      "good_in": 14,
+      "violations": 52,
+      "bad": 362,
+      "bad_?": 300,
+      "unscored": 15,
+      "bad_out": 62,
+      "good_out": 1
+    },
+    "laser orb-30-1": {
+      "total": 2426,
+      "good": 2322,
+      "good_?": 1448,
+      "violations": 625,
+      "good_in": 820,
+      "missing": 1120,
+      "good_out": 54,
+      "unscored": 15,
+      "bad": 89,
+      "bad_out": 60,
+      "bad_?": 29
+    },
+    "laser rtab-10-0": {
+      "total": 2959,
+      "good": 2878,
+      "good_in": 154,
+      "good_?": 2724,
+      "missing": 985,
+      "violations": 42,
+      "unscored": 39,
+      "bad": 42,
+      "bad_?": 36,
+      "bad_out": 6
+    },
+    "laser rtab-10-1": {
+      "total": 2959,
+      "good": 2917,
+      "good_in": 1648,
+      "violations": 598,
+      "good_?": 1262,
+      "missing": 985,
+      "unscored": 39,
+      "bad": 3,
+      "bad_out": 2,
+      "good_out": 7,
+      "bad_?": 1
+    },
+    "laser rtab-30-0": {
+      "total": 2912,
+      "good": 2768,
+      "good_?": 2743,
+      "missing": 1353,
+      "violations": 50,
+      "unscored": 47,
+      "bad": 97,
+      "bad_?": 92,
+      "good_in": 25,
+      "bad_out": 4,
+      "bad_in": 1
+    },
+    "laser rtab-30-1": {
+      "total": 2912,
+      "good": 2861,
+      "good_?": 1804,
+      "violations": 765,
+      "good_in": 977,
+      "missing": 1353,
+      "good_out": 80,
+      "unscored": 47,
+      "bad": 4,
+      "bad_out": 2,
+      "bad_?": 2
+    },
+    "both orb-10-0": {
+      "total": 2616,
+      "good": 2418,
+      "good_in": 83,
+      "good_?": 2335,
+      "missing": 896,
+      "bad": 182,
+      "bad_?": 153,
+      "unscored": 16,
+      "bad_out": 29
+    },
+    "both orb-10-1": {
+      "total": 2616,
+      "good": 2557,
+      "good_in": 1423,
+      "good_?": 1134,
+      "missing": 896,
+      "violations": 23,
+      "unscored": 16,
+      "bad": 43,
+      "bad_?": 17,
+      "bad_out": 26
+    },
+    "both orb-30-0": {
+      "total": 2426,
+      "good": 2049,
+      "good_?": 2046,
+      "missing": 1146,
+      "bad": 362,
+      "bad_?": 301,
+      "unscored": 15,
+      "bad_out": 61,
+      "good_in": 3
+    },
+    "both orb-30-1": {
+      "total": 2426,
+      "good": 2322,
+      "good_?": 1522,
+      "good_in": 800,
+      "missing": 1146,
+      "violations": 92,
+      "unscored": 15,
+      "bad": 89,
+      "bad_out": 60,
+      "bad_?": 29
+    },
+    "both rtab-10-0": {
+      "total": 2959,
+      "good": 2878,
+      "good_in": 89,
+      "good_?": 2789,
+      "missing": 1022,
+      "unscored": 39,
+      "bad": 42,
+      "bad_?": 36,
+      "bad_out": 6
+    },
+    "both rtab-10-1": {
+      "total": 2959,
+      "good": 2917,
+      "good_in": 1608,
+      "good_?": 1309,
+      "missing": 1022,
+      "violations": 24,
+      "unscored": 39,
+      "bad": 3,
+      "bad_out": 2,
+      "bad_?": 1
+    },
+    "both rtab-30-0": {
+      "total": 2912,
+      "good": 2768,
+      "good_?": 2765,
+      "missing": 1381,
+      "unscored": 47,
+      "bad": 97,
+      "bad_?": 93,
+      "good_in": 3,
+      "bad_out": 4
+    },
+    "both rtab-30-1": {
+      "total": 2912,
+      "good": 2861,
+      "good_?": 1912,
+      "good_in": 949,
+      "missing": 1381,
+      "violations": 106,
+      "unscored": 47,
+      "bad": 4,
+      "bad_out": 2,
+      "bad_?": 2
+    }
+  },
+  "native": [
+    {
+      "id": 17923855527,
+      "name": "locked-slam",
+      "digest": "sha256:b73250ff4d6f937e52aeeef71577f6af127c5beb4671b0e5c9a8ac6d47e2b8f6"
+    },
+    {
+      "id": 17923840887,
+      "name": "counts-slam",
+      "digest": "sha256:ac2d054b31be9b5c7acdb02739e6a40c0bf9330d7726862ad8a4dad6958c5e9d"
+    },
+    {
+      "id": 17923581586,
+      "name": "locked-360",
+      "digest": "sha256:70168316438a7634611d8a422c712858c0987cf0d7d90f0bdd8d4c4a27c1ffea"
+    },
+    {
+      "id": 17923206276,
+      "name": "rtab-slam",
+      "digest": "sha256:33bfd1d7a655685f9973075ea833d3f91ffaa4f2308b085529ed4e94446ab062"
+    },
+    {
+      "id": 17923070144,
+      "name": "rtab-360",
+      "digest": "sha256:ea65edd0e302181b5eca8eec3578935ac19b00794b4370e6513bab77aebd1b82"
+    },
+    {
+      "id": 17922843083,
+      "name": "counts-360",
+      "digest": "sha256:da1d08ceb7189aec5023731ba88e5f9085061705cac7b14ec45f37130e5621f2"
+    },
+    {
+      "id": 17922735980,
+      "name": "wheel-slam",
+      "digest": "sha256:7dac33338a503dc50923dabc00b0d1bf137dc2c164b1084e89b246dfc1a6e217"
+    },
+    {
+      "id": 17922153168,
+      "name": "orb-slam",
+      "digest": "sha256:b66428ef3182a9260404ff6a69a2f0a6e31e73718e0ffcc2efcab23bbdf557de"
+    },
+    {
+      "id": 17922089396,
+      "name": "wheel-360",
+      "digest": "sha256:bf642f687f267be32d4c528fb7732ecc0f216f11334d14f31d6b6bc6a7d72259"
+    },
+    {
+      "id": 17921828981,
+      "name": "orb-360",
+      "digest": "sha256:237635a228a2bc786633f64b8c039fa0239dd0d534717ef9e699d93a64d3f4b6"
+    }
+  ],
+  "proof": [
+    {
+      "id": 17923113944,
+      "name": "replay-slam",
+      "digest": "sha256:cf7eec1a157231d49a3b4855cab829122993aa4bc12ca301fbc5f6233825c10f"
+    },
+    {
+      "id": 17923002534,
+      "name": "replay-360",
+      "digest": "sha256:2fbf44582e5fad8d5a2a2a9cf2576ff67fcd23d129db08d81e501a0ca64176e7"
+    },
+    {
+      "id": 17922193770,
+      "name": "replay-slam2",
+      "digest": "sha256:49523ced15898f4e600e6a0a5eb6006623482b7d5b2127932ec0339b332d7002"
+    },
+    {
+      "id": 17922092969,
+      "name": "replay-slam3",
+      "digest": "sha256:f03d98aa9b16adb0cc5afff54ec9af75de5fd35fe8074de9ab59ca7672a0a24e"
+    }
+  ]
+}
