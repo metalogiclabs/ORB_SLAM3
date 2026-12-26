@@ -1,46 +1,25 @@
-name: Depth boundary and metric replay
+name: Independent rescore
 on:
   push:
-    branches: [qualify/rgbd-finite]
+    branches: [qualify/rgbd-minimum]
 permissions:
   contents: read
+  actions: read
 jobs:
-  proof:
+  score:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 51965625567
+          github-token: ${{ github.token }}
+          pattern: tracks-*
       - run: |
+          pip install numpy
+          python qualification/analysis.py
+          cat Empirical.lean
           sudo apt-get update -qq
           sudo apt-get install -y elan
           elan default leanprover/lean4:v4.19.0
-          elan run leanprover/lean4:v4.19.0 lean qualification/Minimum.lean
-          elan run leanprover/lean4:v4.19.0 lean qualification/Boundary.lean
-  native:
-    runs-on: ubuntu-24.04
-    env:
-      CC: clang
-      CXX: clang++
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}
-          restore-keys: orb-v1-
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -yqq libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
-          ccache -M 2G
-          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
-          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-          cmake --build /tmp/pb -j3
-          sudo cmake --install /tmp/pb
-          sudo ldconfig
-      - run: bash qualification/run.sh
-      - uses: actions/cache/save@v4
-        if: always()
-        with:
-          path: ~/.cache/ccache
-          key: orb-v1-${{ github.sha }}
+          elan run leanprover/lean4:v4.19.0 lean Empirical.lean
