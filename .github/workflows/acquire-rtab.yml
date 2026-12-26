@@ -1,0 +1,74 @@
+name: Acquisition RTAB and measurements
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/acquire-rtab.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [1-floor, 2-desk]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap
+          dpkg-query -W ros-jazzy-rtabmap
+      - run: |
+          IFS=- read -r series seq <<< "${{ matrix.seq }}"
+          file=rgbd_dataset_freiburg${series}_$seq
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg${series}/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz > source.sha
+          tar xzf /tmp/data.tgz -C /tmp
+          mv /tmp/$file/groundtruth.txt /tmp/held.txt
+          sed "s/freiburg1_/freiburg${series}_/" qualification/inputs.py >/tmp/in.py
+          python3 /tmp/in.py "$seq"
+          source /opt/ros/jazzy/setup.bash
+          mkdir /tmp/output
+          rtabmap-rgbd_dataset --output /tmp/output --output_name monitor --Rtabmap/DetectionRate 0 --RGBD/LinearUpdate 0 --RGBD/AngularUpdate 0 --Mem/BinDataKept false /tmp/input/$file > native.log 2>&1 || { tail -30 native.log; exit 1; }
+          cp /tmp/output/monitor_poses.txt trajectory.txt
+          wc -l frames trajectory.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          IFS=- read -r series seq <<< "${{ matrix.seq }}"
+          file=rgbd_dataset_freiburg${series}_$seq
+          python3 -m venv /tmp/env
+          source /tmp/env/bin/activate
+          pip install numpy==2.2.6 opencv-python-headless==4.11.0.86
+          gh run download 51970004542 -n physical-rpy -D rpy
+          mkdir raw
+          cp frames raw/
+          cp /tmp/$file/accelerometer.txt raw/accel.txt
+          if [[ "$series" = 2 ]];then
+            sed -i 's/517.3,0,318.6/520.908620,0,325.141442/;s/516.5,255.3/521.007327,249.701764/;s/0.2624,-0.9531,-0.0054,0.0026,1.1633/0.231222,-0.784899,-0.003257,-0.000105,0.917205/' qualification/{steps,witness}.py
+          fi
+          python qualification/steps.py /tmp/input/$file
+          mv steps.npy raw/
+          python qualification/claims.py
+          python qualification/physical.py calibrate
+          python qualification/physical.py predict
+          python qualification/witness.py /tmp/input/$file > motion.txt
+          cp /tmp/held.txt reference.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channels-${{ matrix.seq }}
+          path: |
+            poses
+            estimates.json
+            motion.txt
+            frames
+            source.sha
+            axes.json
+            raw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-${{ matrix.seq }}
+          path: reference.txt
