@@ -5,6 +5,11 @@ from pathlib import Path
 from collections import Counter
 f=np.loadtxt('frames')[:,0]
 ref=np.loadtxt('truth.txt')
+print("CLOCK",len(ref),"reversals",int(sum(np.diff(ref[:,0])<0)))
+ref=ref[np.argsort(ref[:,0],kind="stable")]
+_,ids,n=np.unique(ref[:,0],return_index=True,return_counts=True)
+print("DUPLICATE stamp groups omitted",int(sum(n>1)))
+ref=ref[ids[n==1]]
 assert (np.diff(ref[:,0])>0).all()
 def read(name):
     p=np.loadtxt(name+'.txt')

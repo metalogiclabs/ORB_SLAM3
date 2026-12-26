@@ -1,4 +1,4 @@
-name: Alarm replay from native poses
+name: Ordered reference replay from native poses
 on:
   push:
     branches: [qualification/pioneer-witness-v1]
