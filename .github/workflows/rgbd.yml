@@ -1,7 +1,7 @@
 name: Randomized paired RGB-D replication
 on:
   push:
-    branches: [qualify/rgbd-repeat]
+    branches: [qualify/rgbd-validation]
 permissions:
   contents: read
 jobs:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seq: [1-desk-0, 1-desk-1, 1-desk-2, 1-desk-3, 1-desk-4, 1-desk-5, 1-desk2-6, 1-rpy-7, 1-room-8, 2-xyz-9, 3-structure_texture_near-10]
+        seq: [1-rpy-30, 1-rpy-31, 1-rpy-32, 1-xyz-33, 1-desk-34, 1-desk2-35, 1-room-36, 3-structure_texture_near-37, 2-xyz-38, 2-xyz-39]
     runs-on: ubuntu-24.04
     env:
       CASE: ${{ matrix.seq }}
