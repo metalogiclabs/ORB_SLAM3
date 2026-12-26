@@ -1,0 +1,297 @@
+{
+  "art": {
+    "51972780848": [
+      {
+        "name": "orb-2-desk",
+        "id": 17922405122,
+        "digest": "sha256:037744d4128cfa808535c5a6dd355aa63f9517500175fdf1be983d22ceababa6"
+      },
+      {
+        "name": "orb-1-floor",
+        "id": 17920854591,
+        "digest": "sha256:19cabdb0ec4aa3506e401d421b944c2d9d234cda490021044c225ba09de63e1c"
+      }
+    ],
+    "51972823377": [
+      {
+        "name": "reference-2-desk",
+        "id": 17924065006,
+        "digest": "sha256:c5fafe49bfeabe6372b7396bdd0676b88485bd6e99f66948c8930d47db12f0b0"
+      },
+      {
+        "name": "channels-1-floor",
+        "id": 17922815007,
+        "digest": "sha256:4b38c564b5682d7747a129f831b9950d0261ff8affa48e0ca031962af49dcb7e"
+      },
+      {
+        "name": "channels-2-desk",
+        "id": 17922649244,
+        "digest": "sha256:f575e0b8cd1c396fdbf644492754970c5d7f37f6bdcea184cf516cdc21379ca6"
+      },
+      {
+        "name": "reference-1-floor",
+        "id": 17922301230,
+        "digest": "sha256:a9df893bce6d5e65de21a21fdf482cebd45212231abfdc521b33267b0002da05"
+      }
+    ],
+    "51973155915": [
+      {
+        "name": "purchase-2-desk",
+        "id": 17923068282,
+        "digest": "sha256:a651f6f0a8d30bbf333322545a3bff235a0975a3d5a271d92d3b4d6d4f1702f1"
+      },
+      {
+        "name": "purchase-1-floor",
+        "id": 17922148076,
+        "digest": "sha256:a3d581129f2e20898589111eb1d2253265cae4e78b4fc85df4fdd8498c01ec4c"
+      }
+    ],
+    "51973594719": [],
+    "51974425257": [
+      {
+        "name": "history",
+        "id": 17921534748,
+        "digest": "sha256:7ba3387475188a7b6c623302a08b04b8448a02121e0436428ddd0d3bd73016e8"
+      }
+    ]
+  },
+  "floor": [
+    [
+      "orb",
+      {
+        "stats": {
+          "total": 1113,
+          "possible": 1217,
+          "imu": 167,
+          "paid": 27993,
+          "oracle": 27671,
+          "CI_first": 45663,
+          "full": 47859,
+          "atLeastTwoWrong": 0,
+          "E_C_bothWrong": 0,
+          "unscored": 40
+        },
+        "counts": {
+          "policy": {
+            "unknown_good": 202,
+            "inside_good": 817,
+            "alarm_bad": 25,
+            "unknown_bad": 29
+          },
+          "endpoint": {
+            "inside_good": 899,
+            "unknown_good": 120,
+            "alarm_bad": 22,
+            "unknown_bad": 32
+          },
+          "chain": {
+            "unknown_good": 198,
+            "inside_good": 821,
+            "alarm_bad": 27,
+            "unknown_bad": 27
+          },
+          "inertial": {
+            "unknown_good": 201,
+            "inside_good": 818,
+            "alarm_bad": 27,
+            "unknown_bad": 27
+          },
+          "full": {
+            "unknown_good": 202,
+            "inside_good": 817,
+            "alarm_bad": 25,
+            "unknown_bad": 29
+          },
+          "oracle": {
+            "unknown_good": 202,
+            "inside_good": 817,
+            "alarm_bad": 25,
+            "unknown_bad": 29
+          },
+          "CI_first": {
+            "unknown_good": 202,
+            "inside_good": 817,
+            "alarm_bad": 25,
+            "unknown_bad": 29
+          },
+          "budget": {
+            "unknown_good": 222,
+            "inside_good": 797,
+            "alarm_bad": 23,
+            "unknown_bad": 31
+          }
+        }
+      }
+    ],
+    [
+      "rtab",
+      {
+        "stats": {
+          "total": 965,
+          "possible": 1217,
+          "imu": 153,
+          "paid": 24443,
+          "oracle": 24137,
+          "CI_first": 39565,
+          "full": 41495,
+          "atLeastTwoWrong": 0,
+          "E_C_bothWrong": 0,
+          "unscored": 40
+        },
+        "counts": {
+          "policy": {
+            "unknown_good": 143,
+            "inside_good": 782
+          },
+          "endpoint": {
+            "inside_good": 869,
+            "unknown_good": 56
+          },
+          "chain": {
+            "unknown_good": 143,
+            "inside_good": 782
+          },
+          "inertial": {
+            "unknown_good": 143,
+            "inside_good": 782
+          },
+          "full": {
+            "unknown_good": 143,
+            "inside_good": 782
+          },
+          "oracle": {
+            "unknown_good": 143,
+            "inside_good": 782
+          },
+          "CI_first": {
+            "unknown_good": 143,
+            "inside_good": 782
+          },
+          "budget": {
+            "unknown_good": 162,
+            "inside_good": 763
+          }
+        }
+      }
+    ]
+  ],
+  "desk": [
+    [
+      "orb",
+      {
+        "stats": {
+          "total": 2883,
+          "possible": 2883,
+          "imu": 178,
+          "paid": 67164,
+          "oracle": 66904,
+          "CI_first": 118351,
+          "full": 123969,
+          "atLeastTwoWrong": 0,
+          "E_C_bothWrong": 0,
+          "unscored": 742
+        },
+        "counts": {
+          "policy": {
+            "unknown_good": 138,
+            "inside_good": 1985,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          },
+          "endpoint": {
+            "inside_good": 2034,
+            "unknown_good": 89,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          },
+          "chain": {
+            "unknown_good": 174,
+            "inside_good": 1949,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          },
+          "inertial": {
+            "unknown_good": 155,
+            "inside_good": 1968,
+            "alarm_bad": 18
+          },
+          "full": {
+            "unknown_good": 138,
+            "inside_good": 1985,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          },
+          "oracle": {
+            "unknown_good": 138,
+            "inside_good": 1985,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          },
+          "CI_first": {
+            "unknown_good": 138,
+            "inside_good": 1985,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          },
+          "budget": {
+            "unknown_good": 214,
+            "inside_good": 1909,
+            "unknown_bad": 1,
+            "alarm_bad": 17
+          }
+        }
+      }
+    ],
+    [
+      "rtab",
+      {
+        "stats": {
+          "total": 2883,
+          "possible": 2883,
+          "imu": 54,
+          "paid": 64560,
+          "oracle": 64534,
+          "CI_first": 118337,
+          "full": 123969,
+          "atLeastTwoWrong": 0,
+          "E_C_bothWrong": 0,
+          "unscored": 742
+        },
+        "counts": {
+          "policy": {
+            "unknown_good": 12,
+            "inside_good": 2129
+          },
+          "endpoint": {
+            "inside_good": 2140,
+            "unknown_good": 1
+          },
+          "chain": {
+            "unknown_good": 53,
+            "inside_good": 2088
+          },
+          "inertial": {
+            "unknown_good": 33,
+            "inside_good": 2108
+          },
+          "full": {
+            "unknown_good": 12,
+            "inside_good": 2129
+          },
+          "oracle": {
+            "unknown_good": 12,
+            "inside_good": 2129
+          },
+          "CI_first": {
+            "unknown_good": 12,
+            "inside_good": 2129
+          },
+          "budget": {
+            "unknown_good": 53,
+            "inside_good": 2088
+          }
+        }
+      }
+    ]
+  ]
+}
