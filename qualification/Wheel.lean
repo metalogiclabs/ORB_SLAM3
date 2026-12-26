@@ -117,7 +117,7 @@ theorem minimumWheel (d c t b r : Int) (ht : 0 ≤ t) (hb : 0 ≤ b) (hr : 0 ≤
 
 -- Omitting a positive lever term can produce a false alarm at equality.
 theorem radiusMatters : Near 100 20 120 ∧ Near 120 20 140 ∧
-    Near 190 50 140 ∧ 100+20 < (190:Int)-50 := by decide
+    Near 190 50 140 ∧ 100+20 < (190:Int)-50 := by unfold Near; omega
 
 -- The angle between poses is unchanged by a fixed camera alignment.
 -- This theorem assumes an angle error budget in integer degrees.
@@ -126,3 +126,12 @@ theorem angular (c d w : Int) (h : Near d 2 w) (alarm : c+7 < d ∨ d+7 < c) :
 #print axioms feasible
 #print axioms minimumWheel
 #print axioms angular
+
+-- If wheel slip is unbounded, a single independent channel can never
+-- justify rejection by itself, regardless of nominal sensor accuracy.
+theorem untrusted (c : Int) (r : Int → Bool) :
+    ¬ (∀ w, misses [r] w ≤ 1 → ¬ Near c 50 w) := by
+  intro h
+  have := minimum [r] (Near c 50) ⟨c, by unfold Near; omega⟩ 1 h
+  simp at this
+#print axioms untrusted
