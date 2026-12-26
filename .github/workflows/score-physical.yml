@@ -1,0 +1,46 @@
+name: Independent physical witness scoring
+on:
+  push:
+    branches: [qualification/pioneer-witness-v1]
+    paths: ['.github/workflows/score-physical.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [slam2, slam3]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify both sealed recordings before downloading any reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in {1..100}; do
+            if [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51971818092 --jq '.status')" = completed ]; then break; fi
+            sleep 15
+          done
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51971818092 --jq '.conclusion')" = success
+          gh run download 51971818092 -n locked-$SEQ -D .
+          sha256sum -c seal
+          cat seal
+      - run: |
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum -c input.sha
+          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > truth.txt
+          pip install numpy==2.2.6
+          python qualification/score-physical.py
+          node qualification/check-physical.js
+          sha256sum -c seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: counts-${{ matrix.seq }}
+          path: '*-counts.json'
