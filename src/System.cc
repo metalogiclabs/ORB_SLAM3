@@ -19,6 +19,7 @@
 
 
 #include "System.h"
+#include <limits>
 #include "Converter.h"
 #include <thread>
 #include <pangolin/pangolin.h>
@@ -340,7 +341,16 @@ Sophus::SE3f System::TrackRGBD(const cv::Mat &im, const cv::Mat &depthmap, const
         cv::resize(im,resizedIm,settings_->newImSize());
         imToFeed = resizedIm;
 
-        cv::resize(depthmap,imDepthToFeed,settings_->newImSize());
+        // Missing depth must contribute neither range nor weight.
+        cv::Mat ranges, weights;
+        depthmap.convertTo(ranges, CV_32F);
+        cv::Mat valid = (ranges > 0) & (ranges < std::numeric_limits<float>::infinity());
+        ranges.setTo(0, ~valid);
+        valid.convertTo(weights, CV_32F, 1.0 / 255);
+        cv::resize(ranges, ranges, settings_->newImSize());
+        cv::resize(weights, weights, settings_->newImSize());
+        cv::divide(ranges, weights, imDepthToFeed);
+        imDepthToFeed.setTo(0, weights == 0);
     }
 
     // Check mode change
