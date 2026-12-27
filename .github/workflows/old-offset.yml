@@ -1,0 +1,39 @@
+name: Historical camera-centre checks
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/old-offset.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52049780630 -n frozen-$SEQ
+          sha256sum -c seal
+          gh run download 52081259727 -n sensor-$SEQ -D calibration
+          cmp source.sha calibration/source.sha
+          cp calibration/extrinsics.json .
+          pip install numpy==2.2.6 scipy
+          python qualification/offset.py
+          python qualification/verify-offset.py
+          gh run download 52049780630 -n scores-$SEQ
+          python qualification/evaluate-offset.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: old-${{ matrix.seq }}
+          path: |
+            offset.json
+            summary.json
+            extrinsics.json
