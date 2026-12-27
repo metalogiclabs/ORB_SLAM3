@@ -1,0 +1,193 @@
+{
+  "base": {
+    "adoption": "1983ca287249d3d1e97c68e25da213a13d0475628a83198ad67e1795131d8398",
+    "passed": [
+      "bounds",
+      "preserve",
+      "rescue"
+    ]
+  },
+  "pass": {
+    "adoption": "1983ca287249d3d1e97c68e25da213a13d0475628a83198ad67e1795131d8398",
+    "changed": [],
+    "recheck_reasons": {
+      "bounds": {
+        "changed_inputs": [],
+        "claim": "Do not certify over-wide uncertainty",
+        "previously_unresolved": false,
+        "via_claims": []
+      },
+      "preserve": {
+        "changed_inputs": [],
+        "claim": "Keep fifteen admissible distances within tolerance",
+        "previously_unresolved": false,
+        "via_claims": []
+      },
+      "rescue": {
+        "changed_inputs": [],
+        "claim": "Repair the ten missed distance errors",
+        "previously_unresolved": false,
+        "via_claims": []
+      }
+    },
+    "results": {
+      "bounds": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      },
+      "preserve": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      },
+      "rescue": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      }
+    },
+    "snapshot": "1d5030cdaa6b07ebe98fa805dd41e3b13b0d0184f73f693d38575e79433f0db0",
+    "surviving_routes": {}
+  },
+  "negative": {
+    "adoption": "1983ca287249d3d1e97c68e25da213a13d0475628a83198ad67e1795131d8398",
+    "changed": [
+      "candidate.py"
+    ],
+    "recheck_reasons": {
+      "bounds": {
+        "changed_inputs": [
+          "candidate.py"
+        ],
+        "claim": "Do not certify over-wide uncertainty",
+        "previously_unresolved": false,
+        "via_claims": []
+      },
+      "preserve": {
+        "changed_inputs": [
+          "candidate.py"
+        ],
+        "claim": "Keep fifteen admissible distances within tolerance",
+        "previously_unresolved": false,
+        "via_claims": []
+      },
+      "rescue": {
+        "changed_inputs": [
+          "candidate.py"
+        ],
+        "claim": "Repair the ten missed distance errors",
+        "previously_unresolved": false,
+        "via_claims": []
+      }
+    },
+    "results": {
+      "bounds": {
+        "expected": [],
+        "observed": [
+          569,
+          570,
+          571,
+          572,
+          562,
+          563,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571,
+          1837,
+          1838,
+          1777,
+          1778,
+          1779,
+          1780,
+          1781,
+          1783,
+          1784,
+          1785,
+          1786
+        ],
+        "status": "FAIL"
+      },
+      "preserve": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      },
+      "rescue": {
+        "expected": [],
+        "observed": [
+          570,
+          1837,
+          1777,
+          1778,
+          1779,
+          1780,
+          1783,
+          1784,
+          1785,
+          1786
+        ],
+        "status": "FAIL"
+      }
+    },
+    "snapshot": "1cd7d65a99d57d7df7390755f44174cab2a31ef16b792721942aa5a9e08aac2d",
+    "surviving_routes": {}
+  },
+  "restored": {
+    "adoption": "1983ca287249d3d1e97c68e25da213a13d0475628a83198ad67e1795131d8398",
+    "changed": [],
+    "recheck_reasons": {
+      "bounds": {
+        "changed_inputs": [],
+        "claim": "Do not certify over-wide uncertainty",
+        "previously_unresolved": true,
+        "via_claims": []
+      },
+      "preserve": {
+        "changed_inputs": [],
+        "claim": "Keep fifteen admissible distances within tolerance",
+        "previously_unresolved": false,
+        "via_claims": []
+      },
+      "rescue": {
+        "changed_inputs": [],
+        "claim": "Repair the ten missed distance errors",
+        "previously_unresolved": true,
+        "via_claims": []
+      }
+    },
+    "results": {
+      "bounds": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      },
+      "preserve": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      },
+      "rescue": {
+        "expected": [],
+        "observed": [],
+        "status": "PASS"
+      }
+    },
+    "snapshot": "1d5030cdaa6b07ebe98fa805dd41e3b13b0d0184f73f693d38575e79433f0db0",
+    "surviving_routes": {}
+  },
+  "modules": {
+    "assurance_store.py": "03d18eadde83b885ab4fbe8114e067a3b6dafd459fbbe237b984529b07d1fb49",
+    "assurance_client.py": "fc93e73835a3d0afcc33c041b19fbdd3987ce1786e78ce85e3373ebaaad49dca",
+    "codex_hook.py": "1a8a0ea7333c1b77a80387ee76e7e3b87a3075e220a171c1e696d25ebd424020",
+    "warrant_resolution.py": "91aab437c7f3a47b9eac3f8de253e1b6127e999827cf607771ef66a2840b1de1",
+    "claim_impact.py": "5e4095ea7a80931e37871be09a97402290af6656f9ca485e2dd642d7c4bc6829",
+    "casebook.py": "d22372eeb745146c302c59d8efb34e3944127b5d333e7a82ff1c230ee697c447",
+    "assurance_history.py": "ccf87f047e462a59c9b07a4fdd29665dc54f0586168b1592b8f7824a66e24079",
+    "__init__.py": "c24ef3d28e19c7bb91df25e0a1cec9ef0ba1bd89255fa312ee31ebf64dd08b0c"
+  }
+}
