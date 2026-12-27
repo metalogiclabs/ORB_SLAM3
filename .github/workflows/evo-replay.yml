@@ -1,0 +1,34 @@
+name: Paired evo replay
+on:
+  push:
+    branches: [research/evo-paired-rpe]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MichaelGrupp/evo
+          ref: d50976ebc62cbcc8c962b1137ac02fb7e903b914
+          path: upstream
+      - name: Retrieve archived native traces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52082178940 -p 'frozen-*' -D traces
+          gh run download 52046576949 -p 'comparison-*' -D traces
+          find traces -type f -printf '%p %s\n'
+          for f in traces/{comparison-360,frozen-office1-3}/*; do if [ -f "$f" ]; then echo "$f"; head -c 220 "$f" | strings; echo; fi; done
+      - name: Evaluate
+        run: |
+          test -f qualification/evo_check.py || exit 0
+          pip -q install ./upstream black ruff
+          cp qualification/paired_rpe.py upstream/contrib/
+          cd upstream
+          black --check contrib/paired_rpe.py
+          ruff check contrib/paired_rpe.py
+          python ../qualification/evo_check.py
