@@ -1,4 +1,4 @@
-name: Audit midpoint and minimum radius
+name: Replay midpoint and minimum radius
 on:
   push:
     branches: [qualification/pioneer-frame-audit]
