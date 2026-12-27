@@ -1,0 +1,21 @@
+name: Inspect OpenLORIS packaging
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/source-format.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          url=https://huggingface.co/datasets/shixuesong/openloris-scene/resolve/cbc03108723d08322b23d0338680bffa9404cce9
+          curl -fsSL "$url/package/groundtruth.zip" -o gt.zip
+          unzip -Z1 gt.zip | head -30
+          for file in rosbag/office1-1_7-rosbag.tar package/office1-1_7-package.tar rosbag/cafe1-1_2-rosbag.tar; do
+            curl -fsSL --retry 2 --range 0-1048575 "$url/$file" -o chunk
+            ls -l chunk
+            tar tvf chunk 2>/dev/null | head -12
+            head -c 64 chunk | od -c
+          done
