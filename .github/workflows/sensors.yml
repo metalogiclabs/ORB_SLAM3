@@ -1,0 +1,30 @@
+name: Independent wheel and laser traces
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/sensors.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash qualification/openloris.sh
+          pip install rosbags numpy==2.2.6 scipy
+          python qualification/wheel.py
+          python qualification/laser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sensor-${{ matrix.seq }}
+          path: |
+            wheel.txt
+            laser.txt
+            source.sha
