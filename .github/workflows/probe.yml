@@ -1,0 +1,38 @@
+name: Scale probe
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['qualification/ScaleProbe.lean','.github/workflows/probe.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for s in slam2 slam3; do
+            gh run download 51972985159 -n locked-$s -D $s
+            (cd $s && sha256sum -c seal && python ../qualification/probe.py mask)
+            mkdir $s/test
+            cp $s/panel $s/test
+            (cd $s/test && python ../../qualification/probe.py predict && sha256sum sealed > digest && cat digest)
+          done
+      - run: |
+          for s in slam2 slam3; do
+            (cd $s/test && sha256sum -c digest && cp ../secret . && node ../../qualification/probe-check.js)
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probes
+          path: slam*/test/*
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          ~/.elan/bin/lean qualification/ScaleProbe.lean
