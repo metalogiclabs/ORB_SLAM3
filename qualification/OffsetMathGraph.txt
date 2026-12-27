@@ -1,0 +1,14 @@
+geometry {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 0, "status": "PASS"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+old {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+full {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 0, "status": "PASS"}, "inside": {"expected": 0, "observed": 52, "status": "FAIL"}}
+reversed {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 0, "status": "PASS"}, "inside": {"expected": 0, "observed": 54, "status": "FAIL"}}
+budget {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 68, "status": "FAIL"}}
+geometry {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 0, "status": "PASS"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+c24ef3d28e19c7bb91df25e0a1cec9ef0ba1bd89255fa312ee31ebf64dd08b0c  mathgraph_check/__init__.py
+fc93e73835a3d0afcc33c041b19fbdd3987ce1786e78ce85e3373ebaaad49dca  mathgraph_check/assurance_client.py
+ccf87f047e462a59c9b07a4fdd29665dc54f0586168b1592b8f7824a66e24079  mathgraph_check/assurance_history.py
+03d18eadde83b885ab4fbe8114e067a3b6dafd459fbbe237b984529b07d1fb49  mathgraph_check/assurance_store.py
+d22372eeb745146c302c59d8efb34e3944127b5d333e7a82ff1c230ee697c447  mathgraph_check/casebook.py
+5e4095ea7a80931e37871be09a97402290af6656f9ca485e2dd642d7c4bc6829  mathgraph_check/claim_impact.py
+1a8a0ea7333c1b77a80387ee76e7e3b87a3075e220a171c1e696d25ebd424020  mathgraph_check/codex_hook.py
+91aab437c7f3a47b9eac3f8de253e1b6127e999827cf607771ef66a2840b1de1  mathgraph_check/warrant_resolution.py

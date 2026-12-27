@@ -16,5 +16,5 @@ jobs:
           sudo apt-get install -yqq elan
           elan default leanprover/lean4:v4.19.0
           lean qualification/Lever.lean | tee result
-          test "$(grep -c 'depends on axioms' result)" = 5
+          test "$(grep -c 'depends on axioms' result)" = 8
           ! grep -E 'sorryAx|error:' result

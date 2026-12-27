@@ -62,3 +62,41 @@ theorem sharp (s t r : Int) (hs : 0 ≤ s) (ht : 0 ≤ t) :
 #print axioms minimumEvidence
 #print axioms magnitudesInsufficient
 #print axioms sharp
+
+-- The scalar query is weaker than vector recovery. The missing scalar
+-- is twice the projection term plus squared lever change.
+def sq (x y : Int) := x*x + y*y
+def extra (x y u v : Int) :=
+  (x*u + u*x + u*u) + (y*v + v*y + v*v)
+
+theorem scalarIdentity (x y u v : Int) :
+    sq (x+u) (y+v) = sq x y + extra x y u v := by
+  simp only [sq, extra, Int.add_mul, Int.mul_add]
+  omega
+
+theorem scalarMinimum {M : Type} (encode : Int → Int → Int → Int → M) :
+    (∃ f : Int → M → Int, ∀ x y u v,
+      f (sq x y) (encode x y u v) = sq (x+u) (y+v)) ↔
+    (∃ g : Int → M → Int, ∀ x y u v,
+      g (sq x y) (encode x y u v) = extra x y u v) := by
+  constructor
+  · rintro ⟨f,h⟩
+    refine ⟨fun d m => f d m - d, ?_⟩
+    intro x y u v
+    change f (sq x y) (encode x y u v) - sq x y = extra x y u v
+    rw [h, scalarIdentity]
+    omega
+  · rintro ⟨g,h⟩
+    refine ⟨fun d m => d + g d m, ?_⟩
+    intro x y u v
+    change sq x y + g (sq x y) (encode x y u v) = sq (x+u) (y+v)
+    rw [h, scalarIdentity]
+
+-- With exact witnesses the old two-source alarm cannot fire in this band.
+theorem invisible (err tol w l : Int) :
+    (err > tol+w ∧ err > tol+l) ↔ err > tol + max w l := by
+  omega
+
+#print axioms scalarIdentity
+#print axioms scalarMinimum
+#print axioms invisible
