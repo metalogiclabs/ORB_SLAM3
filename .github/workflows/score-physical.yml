@@ -1,46 +1,43 @@
-name: Independent physical witness scoring
+name: Independent decisions and reference scoring
 on:
   push:
-    branches: [qualification/pioneer-witness-v1]
+    branches: [qualification/pioneer-frame-audit]
     paths: ['.github/workflows/score-physical.yml']
 permissions:
   contents: read
   actions: read
 jobs:
-  evaluate:
+  inspect:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        seq: [slam2, slam3]
+        seq: [office1-1,office1-2,cafe1-1]
     env:
       SEQ: ${{ matrix.seq }}
-      CC: clang
-      CXX: clang++
     steps:
       - uses: actions/checkout@v4
-      - name: Verify both sealed recordings before downloading any reference
-        env:
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for n in {1..100}; do
-            if [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51971818092 --jq '.status')" = completed ]; then break; fi
-            sleep 15
+          for n in {1..120}; do
+            conclusion=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52049338657 --jq '.conclusion')
+            if [ "$conclusion" = success ]; then break; fi
+            if [ "$conclusion" = failure ]; then exit 1; fi
+            sleep 12
           done
-          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51971818092 --jq '.conclusion')" = success
-          gh run download 51971818092 -n locked-$SEQ -D .
+          test "$conclusion" = success
+          gh run download 52049338657 -n frozen-$SEQ
           sha256sum -c seal
-          cat seal
+          python qualification/rebuild-physical.py
       - run: |
-          file=rgbd_dataset_freiburg2_pioneer_$SEQ
-          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
-          sha256sum -c input.sha
-          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > truth.txt
-          pip install numpy==2.2.6
+          pip install rosbags numpy==2.2.6 scipy
+          mv source.sha expected
+          bash qualification/openloris.sh
+          cmp expected source.sha
           python qualification/score-physical.py
-          node qualification/check-physical.js
           sha256sum -c seal
       - uses: actions/upload-artifact@v4
         with:
-          name: counts-${{ matrix.seq }}
-          path: '*-counts.json'
+          name: scores-${{ matrix.seq }}
+          path: '*-score.json'
