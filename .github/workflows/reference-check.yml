@@ -1,0 +1,35 @@
+name: Score sealed forecasts with standalone reference files
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/reference-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-3,office1-4,cafe1-2]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=52082178940
+          for n in {1..150}; do
+            count=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs --jq '[.jobs[]|select((.name|startswith("freeze (")) and .conclusion=="success")]|length')
+            if [ "$count" = 3 ]; then break; fi
+            sleep 10
+          done
+          test "$count" = 3
+          gh run download "$run" -n frozen-$SEQ
+          sha256sum -c seal
+          curl -fsSL --retry 3 "https://huggingface.co/datasets/shixuesong/openloris-scene/resolve/cbc03108723d08322b23d0338680bffa9404cce9/package/groundtruth.zip" -o gt.zip
+          sha256sum gt.zip
+          unzip -p gt.zip "per-sequence/$SEQ/groundtruth.txt" > truth
+          python qualification/package-check.py
