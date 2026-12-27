@@ -1,0 +1,49 @@
+name: Selective coordinate correction
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/select.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: ['360', slam]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for paired native outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in {1..90}; do
+            doneFlag=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52046933531 --jq '.status')
+            if [ "$doneFlag" = completed ]; then break; fi
+            sleep 20
+          done
+          gh run download 52046933531 -p "step-$SEQ-*" -D data
+          pip install numpy==2.2.6 scipy
+          python qualification/step-score.py predict
+          python qualification/select-step.py
+          sha256sum pred.json > seal
+      - name: Independent reference
+        run: |
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          for sha in data/*/source.sha; do sha256sum -c "$sha"; done
+          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > truth.txt
+          python qualification/step-score.py score
+          sha256sum -c seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: select-${{ matrix.seq }}
+          path: |
+            pred.json
+            seal
+            counts.json
+            *.csv
