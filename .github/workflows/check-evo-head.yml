@@ -1,0 +1,42 @@
+name: Paired evo replay
+on:
+  push:
+    branches: [ci/paired-rpe-cf160da]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: metalogiclabs/evo
+          ref: cf160da9b0b50360e28691158f4668536d60d9da
+          path: upstream
+      - name: Retrieve archived native traces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52082178940 -p 'frozen-*' -D traces
+          gh run download 52046933531 -p 'step-*' -D traces
+          find traces -type f -printf '%p %s\n'
+          for f in traces/frozen-*; do (cd "$f" && sha256sum -c seal); done
+      - name: Evaluate
+        run: |
+          pip -q install ./upstream black ruff pytest mypy types-PyYAML
+          test "$(git -C upstream rev-parse HEAD)" = cf160da9b0b50360e28691158f4668536d60d9da
+          cmp qualification/paired_rpe.py upstream/contrib/paired_rpe.py
+          cd upstream
+          black --check contrib/paired_rpe.py
+          ruff check contrib/paired_rpe.py
+          python ../qualification/evo_check.py
+      - name: Upstream Linux checks
+        working-directory: upstream
+        run: |
+          evo_config show --brief --no_color
+          mypy .
+          ruff check evo/ examples/ test/
+          black --check .
+          pytest -q
