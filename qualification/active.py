@@ -32,6 +32,7 @@ def generate():
         if n==5:worlds[3]=worlds[2].copy()
         path,count=solve(worlds)
         print('PLAN',n,path,count)
+        Path('model%d.json'%n).write_text(json.dumps([[[[x,y,v] for (x,y),v in w.items()] for w in worlds],path]))
         if path is None:continue
         k=rng.randrange(4)
         truth.append([n,k])
