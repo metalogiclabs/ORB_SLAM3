@@ -28,7 +28,7 @@ def load(path):
         raise ValueError(f"Invalid trajectory {path}: {details}")
     if not np.isfinite(traj.positions_xyz).all():
         raise ValueError(f"Non-finite position in {path}")
-    return dict(zip(traj.timestamps, traj.poses_se3))
+    return dict(zip(traj.timestamps, traj.poses_se3, strict=True))
 
 
 def distance(poses, start, end):
