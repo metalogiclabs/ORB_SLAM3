@@ -1,0 +1,29 @@
+name: Check all feasible planar lever directions
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/directions.yml','qualification/Directions.lean']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh run download 52081517267 -n old-cafe1-1
+          gh run download 52049780630 -n scores-cafe1-1
+          python qualification/certify-directions.py
+          cmp Directions.lean qualification/Directions.lean
+          sudo apt-get update -qq
+          sudo apt-get install -yqq elan
+          elan default leanprover/lean4:v4.19.0
+          lean qualification/Directions.lean
+          echo "COUNT $(grep -c '^theorem' qualification/Directions.lean)"
+          lean qualification/Lever.lean | tee result
+          test "$(grep -c 'depends on axioms' result)" = 8
+          ! grep -E 'sorryAx|error:' result
