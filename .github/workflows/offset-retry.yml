@@ -1,0 +1,60 @@
+name: Isolated live retries after abort
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/offset-retry.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-4,cafe1-2]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap libpcl-dev libopencv-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev
+          dpkg-query -W ros-jazzy-rtabmap
+          pip install numpy==2.2.6 scipy rosbags opencv-python-headless==4.11.0.86
+
+          bash qualification/bag.sh
+          python qualification/openloris.py
+          tar xf Vocabulary/ORBvoc.txt.tar.gz -C Vocabulary
+          gh run download 52048862895 -n metric -D bin
+          tar xzf bin/metric.tgz
+          ok=0
+          for n in 1 2 3; do
+            if LD_LIBRARY_PATH=$PWD/dist dist/metric /tmp/list orb.txt > orb-$n.log 2>&1; then
+              ok=1; break
+            fi
+            wc -l orb.txt
+            tail -15 orb-$n.log
+            mv orb.txt failed-$n.txt
+          done
+          source /opt/ros/jazzy/setup.bash
+          core=$(find /opt/ros -iname '*rtabmap*core*.so*' | head -1)
+          util=$(find /opt/ros -iname '*rtabmap*utilite*.so*' | head -1)
+          echo "LINK $core $util"
+          g++ -O2 -std=c++17 -I/opt/ros/jazzy/include/rtabmap-0.23 -I/opt/ros/jazzy/include -I/usr/include/eigen3 -I/usr/include/pcl-1.14 qualification/rt-live.cc -o bin/rt-live -L/opt/ros/jazzy/lib "$core" "$util" $(pkg-config --cflags --libs opencv4)
+          bin/rt-live > rt.log 2>&1 || { tail -20 rt.log; exit 1; }
+          test "$ok" = 1
+          wc -l rtab-live.txt orb.txt steps.txt frames
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-${{ matrix.seq }}
+          path: |
+            frames
+            orb.txt
+            steps.txt
+            rtab-live.txt
+            source.sha
