@@ -1,0 +1,26 @@
+name: Check necessary precision for detection
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/precision.yml','qualification/Precision.lean']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh run download 52081517267 -n old-cafe1-1
+          gh run download 52049780630 -n scores-cafe1-1
+          python qualification/precision.py
+          sudo apt-get update -qq
+          sudo apt-get install -yqq elan
+          elan default leanprover/lean4:v4.19.0
+          lean qualification/Precision.lean | tee result
+          test "$(grep -c 'depends on axioms' result)" = 3
+          ! grep -E 'sorryAx|error:' result
