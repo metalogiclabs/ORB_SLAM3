@@ -1,0 +1,66 @@
+name: Native coordinate and motion audit
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/frame-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  orb:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: ['360-a','360-b','360-c','slam-a']
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth=1 origin 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: orb-v1-${{ github.sha }}-${{ matrix.seq }}-${{ matrix.seq }}
+          restore-keys: orb-v1-
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          ccache -M 2G
+          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
+          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build /tmp/pb -j3
+          sudo cmake --install /tmp/pb
+          sudo ldconfig
+      - run: |
+          SEQ=${SEQ%-*}
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 2 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum /tmp/data.tgz | tee source.sha
+          tar xzf /tmp/data.tgz -C /tmp --exclude='*groundtruth*'
+          python3 qualification/inputs.py "$SEQ"
+      - run: |
+          python3 qualification/instrument.py
+          bash qualification/build-track.sh
+          order="1 0"
+          if [[ $SEQ = *-b ]]; then order="0 1"; fi
+          for flag in $order; do
+            cp Examples/RGB-D/TUM2.yaml /tmp/real.yaml
+            echo -e "\nloopClosing: $flag" >> /tmp/real.yaml
+            build/metric /tmp/list pose-$flag.txt > run-$flag.log 2> trace-$flag.log
+            wc -l pose-$flag.txt
+            grep ^EVENT trace-$flag.log || true
+            python3 qualification/jump.py "$flag"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-${{ matrix.seq }}
+          path: |
+            pose-*.txt
+            trace-*.log
+            run-*.log
+            frames
+            source.sha
