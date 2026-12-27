@@ -1,0 +1,45 @@
+name: Replay independent physical checks
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/step-witness.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: ['360', slam]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for paired native outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in {1..90}; do
+            doneFlag=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52047038835 --jq '.status')
+            if [ "$doneFlag" = completed ]; then break; fi
+            sleep 20
+          done
+          gh run download 52046933531 -p "step-$SEQ-*" -D data
+          gh run download 52047038835 -n "checked-$SEQ" -D checked
+          (cd checked && sha256sum -c seal)
+          gh run download 51974683769 -n "locked-$SEQ" -D original
+          (cd original && sha256sum -c seal)
+          cp original/{frames,input.sha,wheel.txt,laser.txt} .
+          pip install numpy==2.2.6
+          python qualification/step-witness.py make
+          sha256sum alarms.json > alarm-seal
+          python qualification/step-witness.py score
+          sha256sum -c alarm-seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alarms-${{ matrix.seq }}
+          path: |
+            alarms.json
+            alarm-seal
