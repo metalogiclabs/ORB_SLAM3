@@ -69,6 +69,12 @@ def predict(engine):
         for i,j in enumerate(stops):
             t,f,_=lines[j].split()
             rows=a[abs(a[:,0]-float(t))<.002]
+            # Only within a commanded stationary dwell, never across an edge.
+            for earlier in range(j-1,(-1 if i==0 else j-2),-1):
+                if len(rows):break
+                u,g,d=lines[earlier].split()
+                if Path(f).read_bytes()!=Path(g).read_bytes() or Path(lines[j].split()[2]).read_bytes()!=Path(d).read_bytes():break
+                rows=a[abs(a[:,0]-float(u))<.002]
             if not len(rows):break
             pts.append(rows[0,1:4])
             for h in range(i):
