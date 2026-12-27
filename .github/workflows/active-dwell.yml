@@ -1,0 +1,110 @@
+name: Fresh stationary dwell panel
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/active-dwell.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install numpy opencv-python-headless
+          python qualification/active.py gen
+          node qualification/active-check.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenes
+          path: |
+            case*
+            public.json
+            model*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labels
+          path: answers
+  orb:
+    needs: render
+    runs-on: ubuntu-24.04
+    env:
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: orb-v1-${{ github.sha }}-active-active
+          restore-keys: orb-v1-
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          ccache -M 2G
+          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
+          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build /tmp/pb -j3
+          sudo cmake --install /tmp/pb
+          sudo ldconfig
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenes
+      - run: sudo apt-get install -yqq python3-opencv
+      - run: |
+          sed -E 's/^(Camera1\.(k[123]|p[12])):.*/\1: 0.0/;s/^(Camera1\.f[xy]):.*/\1: 525.0/;s/Camera1.cx:.*/Camera1.cx: 320.0/;s/Camera1.cy:.*/Camera1.cy: 240.0/;s/DepthMapFactor:.*/DepthMapFactor: 5000.0/' Examples/RGB-D/TUM2.yaml >/tmp/real.yaml
+          sed '/^cp lib\/libORB_SLAM3.so /,$d' qualification/run.sh > /tmp/build.sh
+          bash /tmp/build.sh
+          for i in case*/list; do
+            build/metric "$i" "$(dirname "$i")/poses" >native.log 2>&1 || { tail native.log; exit 1; }
+          done
+          /usr/bin/python3 qualification/active.py orb
+          sha256sum votes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orb
+          path: |
+            votes
+            case*/poses
+  rtab:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq ros-jazzy-rtabmap
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenes
+      - run: sudo apt-get install -yqq python3-opencv
+      - run: |
+          source /opt/ros/jazzy/setup.bash
+          for i in case*/list; do
+            d=$(dirname "$i")
+            mkdir /tmp/$d
+            rtabmap-rgbd_dataset --output /tmp/$d --output_name monitor --Rtabmap/DetectionRate 0 --RGBD/LinearUpdate 0 --RGBD/AngularUpdate 0 --Mem/BinDataKept false "$PWD/$d/rgbd_dataset_freiburg1_active" >native.log 2>&1 || { tail native.log; exit 1; }
+            cp /tmp/$d/monitor_poses.txt $d/poses
+          done
+          /usr/bin/python3 qualification/active.py rtab
+          sha256sum votes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtab
+          path: |
+            votes
+            case*/poses
+  score:
+    needs: [orb,rtab]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: |
+          node - <<'JS'
+          const read=f=>JSON.parse(require('fs').readFileSync(f))
+          for(let k of ['orb','rtab']){
+            let a=read(k+'/votes'),t=read('labels/answers')
+            console.log('RESULT',k,t.map(([i,x])=>[i,x,a.find(z=>z[0]==i)[1]]))
+          }
+          JS
