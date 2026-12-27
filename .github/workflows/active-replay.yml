@@ -1,0 +1,27 @@
+name: Independent active replay
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/active-replay.yml','qualification/active-replay.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install pillow
+          for id in 52050672208 52051198530; do
+            for i in {1..70}; do
+              if [[ $(gh run view "$id" --json status --jq .status) == completed ]];then break;fi
+              sleep 15
+            done
+            gh run download "$id" -D "$id"
+            mode=exact
+            if [[ "$id" == 52051198530 ]];then mode=dwell;fi
+            (cd "$id" && python ../qualification/active-replay.py "$mode")
+          done
