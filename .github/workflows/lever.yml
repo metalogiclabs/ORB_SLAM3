@@ -1,0 +1,20 @@
+name: Lever-arm minimum
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/lever.yml','qualification/Lever.lean']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq elan
+          elan default leanprover/lean4:v4.19.0
+          lean qualification/Lever.lean | tee result
+          test "$(grep -c 'depends on axioms' result)" = 5
+          ! grep -E 'sorryAx|error:' result
