@@ -1,0 +1,21 @@
+name: Check pose coverage
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/inspect-active.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52050672208 -R metalogiclabs/ORB_SLAM3 -n rtab
+          python - <<'PY'
+          import glob
+          for f in sorted(glob.glob('case*/poses')):
+              print('RESULT',f,[round((float(l.split()[0])-1300000000)*30,3) for l in open(f) if l.strip() and not l.startswith('#')])
+          PY
