@@ -1,0 +1,34 @@
+name: Verify office inputs before full panel
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/office-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52049042445 -n sensor-$SEQ -D sensor
+          gh run download 52049146825 -n live-$SEQ -D live
+          gh run download 52049682016 -n rtab-$SEQ -D rt
+          for file in source.sha frames intrinsics; do cmp rt/$file live/$file; done
+          cp rt/rtab-live.txt .
+          cmp sensor/source.sha live/source.sha
+          cp sensor/*.txt live/* .
+          pip install numpy==2.2.6 scipy
+          python qualification/physical.py
+          python qualification/rebuild-physical.py
+          python qualification/stress.py predict
+          sha256sum stress.json orb.txt steps.txt rtab-live.txt wheel.txt laser.txt frames source.sha decisions.json | tee seal
