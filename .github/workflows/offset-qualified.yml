@@ -1,0 +1,92 @@
+name: Frozen transfer after native retry
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/offset-qualified.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-3,office1-4,cafe1-2]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          live=52081223420
+          if [ "$SEQ" = office1-4 ]; then live=52082142117; fi
+          for n in {1..210}; do
+            status=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$live/jobs --jq ".jobs[]|select(.name==\"inspect ($SEQ)\")|.conclusion")
+            if [ "$status" = success ]; then break; fi
+            if [ "$status" = failure ]; then
+              test "$SEQ" = cafe1-2 && test "$live" = 52081223420 || exit 1
+              live=52082142117
+            fi
+            sleep 10
+          done
+          echo "SOURCE $live $SEQ"
+          test "$status" = success
+          gh run download 52081259727 -n sensor-$SEQ -D sensor
+          gh run download "$live" -n live-$SEQ -D live
+          cp sensor/extrinsics.json .
+          cmp sensor/source.sha live/source.sha
+          cp sensor/*.txt live/* .
+          pip install numpy==2.2.6 scipy
+          python qualification/physical.py
+          python qualification/rebuild-physical.py
+          python qualification/offset.py
+          python qualification/verify-offset.py
+          sha256sum offset.json extrinsics.json orb.txt steps.txt rtab-live.txt wheel.txt laser.txt frames source.sha decisions.json | tee seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-${{ matrix.seq }}
+          path: |
+            seal
+            offset.json
+            extrinsics.json
+            decisions.json
+            frames
+            source.sha
+            orb.txt
+            steps.txt
+            rtab-live.txt
+            laser.txt
+            wheel.txt
+  score:
+    needs: freeze
+
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-3,office1-4,cafe1-2]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n frozen-$SEQ
+          sha256sum -c seal
+          pip install rosbags numpy==2.2.6 scipy
+          mv source.sha expected
+          bash qualification/bag.sh
+          cmp expected source.sha
+          python qualification/score-physical.py
+          python qualification/evaluate-offset.py
+          python qualification/envelope.py
+          sha256sum -c seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-${{ matrix.seq }}
+          path: |
+            *-score.json
+            summary.json
