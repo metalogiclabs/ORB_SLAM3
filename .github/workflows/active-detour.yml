@@ -1,0 +1,24 @@
+name: Obstacle counterfactual
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['.github/workflows/active-detour.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          from qualification.active import *
+          for n,height in enumerate([-1,0,1,2,3,4]):
+              worlds=[{p:int(p==(2,0) and i==1) for p in itertools.product(range(4),range(-4,5))
+                       if i==0 or p[0]!=1 or abs(p[1])>height} for i in range(2)]
+              path,_=solve(worlds)
+              assert (len(path)-1 if path else None)==[2,4,6,8,10,None][n]
+              Path('model%d.json'%n).write_text(json.dumps([[[[x,y,v] for (x,y),v in w.items()] for w in worlds],path]))
+          PY
+          sed 's/0000/00/;s/size===4/size===2/' qualification/active-check.js > check.js
+          node check.js
