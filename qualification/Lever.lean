@@ -28,6 +28,7 @@ theorem minimumEvidence {M : Type} (encode : Int → Int → M) :
   · rintro ⟨g,h⟩
     refine ⟨fun d m => d + g m, ?_⟩
     intro p q a b
+    change (q-p)+g (encode a b) = shift p q a b
     rw [h]
     unfold shift
     omega
@@ -38,8 +39,11 @@ theorem magnitudesInsufficient :
     ¬ ∃ f : Nat → Nat → Nat, ∀ d a b : Int,
       f d.natAbs (b-a).natAbs = (shift 0 d a b).natAbs := by
   rintro ⟨f,h⟩
-  have u : f 200 200 = 0 := h 200 100 (-100)
-  have v : f 200 200 = 400 := h (-200) 100 (-100)
+  have u := h 200 100 (-100)
+  have v := h (-200) 100 (-100)
+  rw [show (-200 : Int).natAbs = (200 : Int).natAbs by decide] at v
+  rw [show (shift 0 200 100 (-100)).natAbs = 0 by decide] at u
+  rw [show (shift 0 (-200) 100 (-100)).natAbs = 400 by decide] at v
   omega
 
 -- Scalar worst case given separate signed residual bounds, with no
