@@ -1,0 +1,21 @@
+name: Active proof
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['qualification/Active.lean','.github/workflows/active-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52050672208 -n scenes
+          node qualification/active-check.js
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          ~/.elan/bin/lean qualification/Active.lean
