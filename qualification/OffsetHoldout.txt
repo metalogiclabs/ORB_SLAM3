@@ -1,0 +1,9 @@
+office1-3 geometry {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+office1-3 full {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+office1-3 old {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+office1-4 geometry {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+office1-4 full {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+office1-4 old {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 0, "status": "PASS"}}
+cafe1-2 geometry {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 0, "status": "PASS"}, "inside": {"expected": 0, "observed": 13, "status": "FAIL"}}
+cafe1-2 full {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 0, "status": "PASS"}, "inside": {"expected": 0, "observed": 152, "status": "FAIL"}}
+cafe1-2 old {"alarm": {"expected": 0, "observed": 0, "status": "PASS"}, "distance": {"expected": 0, "observed": 1, "status": "FAIL"}, "inside": {"expected": 0, "observed": 16, "status": "FAIL"}}
