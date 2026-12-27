@@ -1,0 +1,29 @@
+name: Replay minimum and concrete miss certificates
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/misses.yml','qualification/Misses.lean']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh run download 52081517267 -n old-cafe1-1
+          gh run download 52049780630 -n scores-cafe1-1
+          python qualification/certify-offset.py
+          cmp Misses.lean qualification/Misses.lean
+          sudo apt-get update -qq
+          sudo apt-get install -yqq elan
+          elan default leanprover/lean4:v4.19.0
+          lean qualification/Misses.lean
+          echo "COUNT $(grep -c '^theorem' qualification/Misses.lean)"
+          lean qualification/Lever.lean | tee result
+          test "$(grep -c 'depends on axioms' result)" = 8
+          ! grep -E 'sorryAx|error:' result
