@@ -1,0 +1,35 @@
+name: Independent wheel and laser traces
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/offset-sensor.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1,office1-3,office1-4,cafe1-2]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash qualification/bag.sh
+          pip install rosbags numpy==2.2.6 scipy
+          python qualification/read-offset.py
+          case "$SEQ" in
+            office1-3|office1-4|cafe1-2)
+              python qualification/wheel.py
+              python qualification/laser.py ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sensor-${{ matrix.seq }}
+          path: |
+            wheel.txt
+            laser.txt
+            source.sha
+            extrinsics.json
