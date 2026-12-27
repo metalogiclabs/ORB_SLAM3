@@ -25,9 +25,17 @@ jobs:
           for f in traces/frozen-*; do (cd "$f" && sha256sum -c seal); done
       - name: Evaluate
         run: |
-          pip -q install ./upstream black ruff
+          pip -q install ./upstream black ruff pytest mypy types-PyYAML
           cp qualification/paired_rpe.py upstream/contrib/
           cd upstream
           black --check contrib/paired_rpe.py
           ruff check contrib/paired_rpe.py
-          if test -f ../qualification/evo_check.py; then python ../qualification/evo_check.py; fi
+          python ../qualification/evo_check.py
+      - name: Upstream Linux checks
+        working-directory: upstream
+        run: |
+          evo_config show --brief --no_color
+          mypy .
+          ruff check evo/ examples/ test/
+          black --check .
+          pytest -q
