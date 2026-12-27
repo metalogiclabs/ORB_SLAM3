@@ -1,0 +1,83 @@
+name: Paired transfer and independent scoring
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/paired-transfer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in 52049682016 52049146825; do
+            for n in {1..90}; do
+              status=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$run --jq '.status')
+              if [ "$status" = completed ]; then break; fi
+              sleep 12
+            done
+          done
+          gh run download 52049042445 -n sensor-$SEQ -D sensor
+          gh run download 52049146825 -n live-$SEQ -D live
+          gh run download 52049682016 -n rtab-$SEQ -D rt
+          for file in source.sha frames intrinsics; do cmp rt/$file live/$file; done
+          cp rt/rtab-live.txt .
+          cmp sensor/source.sha live/source.sha
+          cp sensor/*.txt live/* .
+          pip install numpy==2.2.6 scipy
+          python qualification/physical.py
+          python qualification/rebuild-physical.py
+          python qualification/stress.py predict
+          sha256sum stress.json orb.txt steps.txt rtab-live.txt wheel.txt laser.txt frames source.sha decisions.json | tee seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-${{ matrix.seq }}
+          path: |
+            seal
+            stress.json
+            decisions.json
+            frames
+            source.sha
+            orb.txt
+            steps.txt
+            rtab-live.txt
+            laser.txt
+            wheel.txt
+  score:
+    needs: freeze
+
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n frozen-$SEQ
+          sha256sum -c seal
+          pip install rosbags numpy==2.2.6 scipy
+          mv source.sha expected
+          bash qualification/openloris.sh
+          cmp expected source.sha
+          python qualification/score-physical.py
+          python qualification/stress.py score
+          sha256sum -c seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-${{ matrix.seq }}
+          path: '*-score.json'
