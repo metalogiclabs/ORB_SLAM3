@@ -1,0 +1,42 @@
+name: Pioneer minimum
+on:
+  push:
+    branches: [qualification/motion-witness-20261227]
+    paths: ['qualification/PioneerMinimum.lean','.github/workflows/pioneer-min.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for seq in slam2 slam3; do
+            gh run download 51972985159 -n locked-$seq -D $seq
+            (cd $seq && sha256sum -c seal)
+          done
+          python - <<'PY'
+          import itertools,json,collections
+          V=['?','in','out']
+          def f(a,b):return a if a==b else '?'
+          for i in (0,1):
+              print('stop after',i,[v for v in V if len({f(*p) for p in itertools.product(V,repeat=2) if p[i]==v})==1])
+          for s in ['slam2','slam3']:
+              w,l,b=[json.load(open(s+'/'+x+'.json')) for x in ['predictions','laser','both']]
+              assert len(w)==len(l)==len(b)
+              c=collections.defaultdict(collections.Counter)
+              for x,y,z in zip(w,l,b):
+                  assert x[:6]==y[:6]==z[:6]
+                  if x[1]!=10: continue
+                  a=x[9]
+                  r='?' if a=='?' else f(a,y[9])
+                  assert r==z[8]
+                  c[x[0]].update(['total',r,'skipLaser' if a=='?' else 'buyLaser','skipWheel' if y[9]=='?' else 'buyWheel'])
+              print('RESULT',s,dict(c))
+          PY
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          ~/.elan/bin/lean qualification/PioneerMinimum.lean
