@@ -1,0 +1,66 @@
+name: Build frozen native motion adapters
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/build-fresh.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  orb:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [orb]
+    env:
+      SEQ: ${{ matrix.seq }}
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth=1 origin 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: orb-v1-${{ github.sha }}-${{ matrix.seq }}-${{ matrix.seq }}
+          restore-keys: orb-v1-
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq python3-numpy libopencv-dev libeigen3-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev ccache ninja-build
+          ccache -M 2G
+          git clone -q --depth 1 -b v0.8 https://github.com/stevenlovegrove/Pangolin /tmp/pango
+          cmake -S /tmp/pango -B /tmp/pb -GNinja -DCMAKE_CXX_FLAGS="-include cstdint -include array -include limits -Wno-error" -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_PANGOLIN_PYTHON=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build /tmp/pb -j3
+          sudo cmake --install /tmp/pb
+          sudo ldconfig
+      - run: |
+          git show 4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4:src/System.cc > src/System.cc
+          git apply qualification/rgbd-step.patch
+          cp qualification/step.cc qualification/real.cc
+          sed -i '/^git show /d' qualification/build-track.sh
+          bash qualification/build-track.sh
+          mkdir -p dist
+          cp build/metric dist/
+          ldd build/metric | awk '/=> \/(home|usr\/local)/ {print $3}' | xargs -I{} cp -L {} dist/
+          tar czf metric.tgz dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric
+          path: metric.tgz
+  rtab:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap libopencv-dev
+          source /opt/ros/jazzy/setup.bash
+          dpkg-query -W ros-jazzy-rtabmap
+          find /opt/ros -name Rtabmap.h
+          g++ -O2 -std=c++17 -I/opt/ros/jazzy/include/rtabmap-0.23 -I/opt/ros/jazzy/include -I/usr/include/eigen3 qualification/rt-live.cc -o rt-live -L/opt/ros/jazzy/lib -lrtabmap_core -lrtabmap_utilite $(pkg-config --cflags --libs opencv4)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rt-live
+          path: rt-live
