@@ -1,0 +1,39 @@
+name: Predeclared scalar positive control
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/stress.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in {1..120}; do
+            conclusion=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52049338657 --jq '.conclusion')
+            if [ "$conclusion" = success ]; then break; fi
+            if [ "$conclusion" = failure ]; then exit 1; fi
+            sleep 12
+          done
+          test "$conclusion" = success
+          gh run download 52049338657 -n frozen-$SEQ
+          sha256sum -c seal
+          python qualification/stress.py predict
+          sha256sum stress.json > stress-seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stress-${{ matrix.seq }}
+          path: |
+            stress-seal
+            stress.json
