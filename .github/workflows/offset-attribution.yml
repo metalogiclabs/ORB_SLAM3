@@ -1,0 +1,31 @@
+name: Reference sensitivity on the original misses
+on:
+  push:
+    branches: [qualification/camera-offset]
+    paths: ['.github/workflows/offset-attribution.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52049780630 -n frozen-$SEQ
+          gh run download 52049780630 -n scores-$SEQ
+          gh run download 52081517267 -n old-$SEQ
+          mv source.sha expected
+          bash qualification/bag.sh
+          cmp source.sha expected
+          sha256sum -c seal
+          pip install rosbags numpy==2.2.6 scipy
+          python qualification/attribution.py
