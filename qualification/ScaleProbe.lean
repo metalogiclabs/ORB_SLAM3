@@ -21,7 +21,14 @@ theorem minimum (d : Int) (h : 0 ≤ d) :
 theorem cheapest (a b : Int) (p q : Prop) (ha : p)
     (order : q → a ≤ b) : ∀ c, (c = a ∧ p ∨ c = b ∧ q) → a ≤ c := by
   rintro c (⟨rfl,_⟩ | ⟨rfl,h⟩)
-  · exact le_refl _
+  · omega
   · exact order h
 #print axioms separation
 #print axioms minimum
+#print axioms cheapest
+theorem uncertainMinimum (d e : Int) (h : 0 ≤ e) (p : e ≤ d) :
+    (¬ ∃ y, possible (d-e) (d+e) y ∧ normal (d-e) (d+e) y) ↔
+    3*d > 400 + 5*e := by
+  rw [separation (d-e) (d+e) (by omega) (by omega)]
+  omega
+#print axioms uncertainMinimum
