@@ -53,3 +53,31 @@ theorem insufficient :
 #print axioms compose
 #print axioms required
 #print axioms insufficient
+
+-- Recover the exact change from the two reported steps. Neither translation
+-- lengths nor angles alone are the input. The current pose cancels.
+theorem recover (a b c : Change X) :
+    (rel a c) ∘ (rel c b) = rel a b := by
+  funext p
+  exact compose a c b p
+
+theorem uniqueBridge (a b c : Change X) (u : X → X) :
+    (∀ p, u (rel b c p) = rel a c p) ↔ u = rel a b := by
+  constructor
+  · intro h
+    funext x
+    have H := h (rel c b x)
+    rw [compose, compose] at H
+    simpa only [rel, b.cancel] using H
+  · intro h p
+    rw [h]
+    exact compose a b c p
+
+-- A gate on the bridge is independent of the current camera pose.
+theorem invariantGate (test : (X → X) → Bool) (a b c d : Change X) :
+    test ((rel a c) ∘ (rel c b)) = test ((rel a d) ∘ (rel d b)) := by
+  rw [recover, recover]
+
+#print axioms recover
+#print axioms uniqueBridge
+#print axioms invariantGate

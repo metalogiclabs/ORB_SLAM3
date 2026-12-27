@@ -1,0 +1,20 @@
+name: Check motion independence
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/recover.yml','qualification/Coordinate.lean']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq elan
+          elan default leanprover/lean4:v4.19.0
+          lean qualification/Coordinate.lean | tee axioms
+          test "$(grep -c 'depends on axioms' axioms)" = 7
+          ! grep -E 'sorryAx|error:' axioms
+        shell: bash
