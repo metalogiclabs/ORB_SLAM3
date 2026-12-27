@@ -1,0 +1,410 @@
+{
+  "52046365648": [
+    {
+      "name": "orb (360-a)",
+      "id": 160926812730,
+      "conclusion": "success",
+      "lines": [
+        "35bd9d764e29a52a90c166ae93fe648a1c540f636c5f690d87aca5f884e2c8ce  /tmp/data.tgz",
+        "EVENT MergeLocal 1311876851.135829926 353",
+        "TRACKED 1 748 830",
+        "JUMP 1 572 raw 0.0505 0.951 rebase (0.0, 0.0) local (0.0505, 0.951) id map change big reloc inliers [572   2  65   0 497 292]",
+        "JUMP 1 582 raw 3.5425 158.971 rebase (3.5401, 157.608) local (0.0478, 1.365) id map change big reloc inliers [582   2  55   0 497 207]",
+        "TRACKED 0 718 830",
+        "JUMP 0 572 raw 0.0518 0.909 rebase (0.0, 0.0) local (0.0518, 0.909) id map change big reloc inliers [572   3  19   0 114 277]"
+      ]
+    },
+    {
+      "name": "orb (slam-a)",
+      "id": 160926812936,
+      "conclusion": "success",
+      "lines": [
+        "f05a702c9aa0379de7d14067adeade21af1f23939de7cf7e5affa6a9fb896bf6  /tmp/data.tgz",
+        "EVENT MergeLocal 1311878311.285878897 718",
+        "EVENT MergeLocal 1311878319.895520926 732",
+        "TRACKED 1 1970 2198",
+        "JUMP 1 572 raw 0.0039 0.349 rebase (0.0, 0.0) local (0.0039, 0.349) id map change big reloc inliers [572   0  97   0   0 245]",
+        "JUMP 1 793 raw 0.6757 16.27 rebase (0.0, 0.0) local (0.6757, 16.27) id map change big reloc inliers [793   0 126   0   0  88]",
+        "JUMP 1 1852 raw 1.834 51.066 rebase (1.8382, 49.905) local (0.0195, 1.868) id map change big reloc inliers [1852    5  146    0 1784  251]",
+        "TRACKED 0 1923 2198",
+        "JUMP 0 572 raw 0.0035 0.314 rebase (0.0, 0.0) local (0.0035, 0.314) id map change big reloc inliers [572   0  92   0   0 279]",
+        "JUMP 0 793 raw 0.7529 16.634 rebase (0.0, 0.0) local (0.7529, 16.634) id map change big reloc inliers [793   0 122   0   0  93]"
+      ]
+    },
+    {
+      "name": "orb (360-c)",
+      "id": 160926812942,
+      "conclusion": "success",
+      "lines": [
+        "35bd9d764e29a52a90c166ae93fe648a1c540f636c5f690d87aca5f884e2c8ce  /tmp/data.tgz",
+        "EVENT MergeLocal 1311876850.570090055 345",
+        "TRACKED 1 751 830",
+        "JUMP 1 572 raw 0.0516 0.935 rebase (0.0, 0.0) local (0.0516, 0.935) id map change big reloc inliers [572   2  76   0 115 278]",
+        "JUMP 1 578 raw 3.331 146.957 rebase (3.3231, 146.323) local (0.0227, 0.665) id map change big reloc inliers [578   2  55   0 115 222]",
+        "TRACKED 0 761 830"
+      ]
+    },
+    {
+      "name": "orb (360-b)",
+      "id": 160926812988,
+      "conclusion": "success",
+      "lines": [
+        "35bd9d764e29a52a90c166ae93fe648a1c540f636c5f690d87aca5f884e2c8ce  /tmp/data.tgz",
+        "TRACKED 0 723 830",
+        "EVENT MergeLocal 1311876854.142287970 360",
+        "TRACKED 1 760 830",
+        "JUMP 1 572 raw 0.0524 0.919 rebase (0.0, 0.0) local (0.0524, 0.919) id map change big reloc inliers [572   2  39   0 497 268]",
+        "JUMP 1 602 raw 3.7421 132.348 rebase (3.7427, 132.329) local (0.0016, 0.084) id map change big reloc inliers [602   2  56   0 497 266]"
+      ]
+    }
+  ],
+  "52046576949": [
+    {
+      "name": "measure (360)",
+      "id": 160927497915,
+      "conclusion": "success",
+      "lines": [
+        "TRACEPOINT data/audit-360-a 1 572 [[50.51, 0.95], [0.0, 0.0], [50.51, 0.95]] [571, 2, 65, 0, 497, 249] [572, 2, 65, 0, 497, 292] []",
+        "TRACEPOINT data/audit-360-a 1 581 [[33.47, 0.79], [0.0, 0.0], [33.47, 0.79]] [580, 2, 66, 0, 497, 251] [581, 2, 66, 0, 497, 246] ['EVENT MergeLocal 1311876851.135829926 353']",
+        "TRACEPOINT data/audit-360-a 1 582 [[3542.5, 158.97], [3540.14, 157.61], [47.76, 1.37]] [581, 2, 66, 0, 497, 246] [582, 2, 55, 0, 497, 207] []",
+        "TRACEPOINT data/audit-360-a 0 572 [[51.83, 0.91], [0.0, 0.0], [51.83, 0.91]] [571, 3, 19, 0, 114, 256] [572, 3, 19, 0, 114, 277] []",
+        "TRACEPOINT data/audit-360-b 1 572 [[52.44, 0.92], [0.0, 0.0], [52.44, 0.92]] [571, 2, 39, 0, 497, 230] [572, 2, 39, 0, 497, 268] []",
+        "TRACEPOINT data/audit-360-b 1 600 [[0.99, 0.02], [0.0, 0.0], [0.99, 0.02]] [599, 2, 40, 0, 497, 306] [600, 2, 40, 0, 497, 316] ['EVENT MergeLocal 1311876854.142287970 360']",
+        "TRACEPOINT data/audit-360-b 1 602 [[3742.09, 132.35], [3742.74, 132.33], [1.55, 0.08]] [601, 2, 40, 0, 497, 296] [602, 2, 56, 0, 497, 266] []",
+        "TRACEPOINT data/audit-360-c 1 572 [[51.55, 0.94], [0.0, 0.0], [51.55, 0.94]] [571, 2, 76, 0, 115, 245] [572, 2, 76, 0, 115, 278] []",
+        "TRACEPOINT data/audit-360-c 1 577 [[23.9, 0.99], [0.0, 0.0], [23.9, 0.99]] [576, 2, 77, 0, 115, 287] [577, 2, 77, 0, 115, 276] ['EVENT MergeLocal 1311876850.570090055 345']",
+        "TRACEPOINT data/audit-360-c 1 578 [[3330.99, 146.96], [3323.12, 146.32], [22.71, 0.67]] [577, 2, 77, 0, 115, 276] [578, 2, 55, 0, 115, 222] []",
+        "SUMMARY audit-360-a-1 1 {'scored': 744, 'complete': 744, 'unsupported': 0, 'raw': {'rms': [128.987, 5.802], 'worst': [3491.025, 157.442], 'bad': [15, 1], 'exclusive': [3, 1]}, 'step': {'rms': [15.713, 0.591], 'worst': [180.778, 4.405], 'bad': [12, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-a-1 10 {'scored': 717, 'complete': 708, 'unsupported': 9, 'raw': {'rms': [363.838, 18.749], 'worst': [3236.523, 158.236], 'bad': [72, 11], 'exclusive': [13, 11]}, 'step': {'rms': [29.042, 0.929], 'worst': [167.517, 4.175], 'bad': [62, 0], 'exclusive': [3, 0]}}",
+        "SUMMARY audit-360-a-0 1 {'scored': 713, 'complete': 713, 'unsupported': 0, 'raw': {'rms': [13.756, 0.546], 'worst': [159.464, 4.413], 'bad': [7, 0], 'exclusive': [0, 0]}, 'step': {'rms': [15.332, 0.557], 'worst': [232.374, 4.453], 'bad': [7, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-a-0 10 {'scored': 678, 'complete': 672, 'unsupported': 6, 'raw': {'rms': [21.41, 0.861], 'worst': [117.522, 4.009], 'bad': [27, 0], 'exclusive': [0, 0]}, 'step': {'rms': [21.232, 0.875], 'worst': [115.992, 4.118], 'bad': [27, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-b-1 1 {'scored': 753, 'complete': 753, 'unsupported': 0, 'raw': {'rms': [137.338, 4.857], 'worst': [3741.918, 132.297], 'bad': [16, 1], 'exclusive': [4, 1]}, 'step': {'rms': [15.257, 0.59], 'worst': [175.236, 4.379], 'bad': [12, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-b-1 10 {'scored': 727, 'complete': 699, 'unsupported': 28, 'raw': {'rms': [449.27, 15.857], 'worst': [3769.661, 132.741], 'bad': [46, 10], 'exclusive': [24, 10]}, 'step': {'rms': [26.492, 0.896], 'worst': [164.297, 4.054], 'bad': [33, 0], 'exclusive': [11, 0]}}",
+        "SUMMARY audit-360-b-0 1 {'scored': 719, 'complete': 719, 'unsupported': 0, 'raw': {'rms': [12.331, 0.537], 'worst': [164.454, 4.404], 'bad': [6, 0], 'exclusive': [0, 0]}, 'step': {'rms': [12.233, 0.538], 'worst': [164.454, 4.404], 'bad': [6, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-b-0 10 {'scored': 683, 'complete': 683, 'unsupported': 0, 'raw': {'rms': [15.273, 0.864], 'worst': [77.575, 4.068], 'bad': [9, 0], 'exclusive': [1, 0]}, 'step': {'rms': [15.017, 0.865], 'worst': [77.575, 4.029], 'bad': [8, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-c-1 1 {'scored': 747, 'complete': 747, 'unsupported': 0, 'raw': {'rms': [123.769, 5.396], 'worst': [3319.912, 146.491], 'bad': [20, 1], 'exclusive': [3, 1]}, 'step': {'rms': [21.355, 0.605], 'worst': [220.864, 4.479], 'bad': [17, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-c-1 10 {'scored': 720, 'complete': 711, 'unsupported': 9, 'raw': {'rms': [360.644, 17.429], 'worst': [3083.625, 148.082], 'bad': [90, 18], 'exclusive': [24, 18]}, 'step': {'rms': [31.328, 0.993], 'worst': [173.013, 3.913], 'bad': [72, 0], 'exclusive': [6, 0]}}",
+        "SUMMARY audit-360-c-0 1 {'scored': 758, 'complete': 758, 'unsupported': 0, 'raw': {'rms': [13.913, 0.543], 'worst': [127.244, 4.368], 'bad': [11, 0], 'exclusive': [0, 0]}, 'step': {'rms': [13.843, 0.544], 'worst': [127.244, 4.368], 'bad': [11, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-360-c-0 10 {'scored': 731, 'complete': 731, 'unsupported': 0, 'raw': {'rms': [16.532, 0.911], 'worst': [83.554, 4.087], 'bad': [15, 0], 'exclusive': [5, 0]}, 'step': {'rms': [15.497, 0.921], 'worst': [83.553, 4.087], 'bad': [10, 0], 'exclusive': [0, 0]}}"
+      ]
+    },
+    {
+      "name": "measure (slam)",
+      "id": 160927498205,
+      "conclusion": "success",
+      "lines": [
+        "TRACEPOINT data/audit-slam-a 1 572 [[3.89, 0.35], [0.0, 0.0], [3.89, 0.35]] [571, 0, 97, 0, 0, 241] [572, 0, 97, 0, 0, 245] []",
+        "TRACEPOINT data/audit-slam-a 1 793 [[675.65, 16.27], [0.0, 0.0], [675.65, 16.27]] [792, 0, 126, 0, 0, 278] [793, 0, 126, 0, 0, 88] []",
+        "TRACEPOINT data/audit-slam-a 1 1770 [[110.88, 6.69], [0.0, 0.0], [110.88, 6.69]] [1769, 4, 73, 0, 1488, 240] [1770, 4, 74, 0, 1488, 65] ['EVENT MergeLocal 1311878311.285878897 718']",
+        "TRACEPOINT data/audit-slam-a 1 1851 [[11.8, 1.7], [0.0, 0.0], [11.8, 1.7]] [1850, 5, 11, 0, 1784, 191] [1851, 5, 11, 0, 1784, 305] ['EVENT MergeLocal 1311878319.895520926 732']",
+        "TRACEPOINT data/audit-slam-a 1 1852 [[1833.99, 51.07], [1838.23, 49.9], [19.47, 1.87]] [1851, 5, 11, 0, 1784, 305] [1852, 5, 146, 0, 1784, 251] []",
+        "TRACEPOINT data/audit-slam-a 0 572 [[3.47, 0.31], [0.0, 0.0], [3.47, 0.31]] [571, 0, 92, 0, 0, 262] [572, 0, 92, 0, 0, 279] []",
+        "TRACEPOINT data/audit-slam-a 0 793 [[752.88, 16.63], [0.0, 0.0], [752.88, 16.63]] [792, 0, 122, 0, 0, 287] [793, 0, 122, 0, 0, 93] []",
+        "SUMMARY audit-slam-a-1 1 {'scored': 1927, 'complete': 1927, 'unsupported': 0, 'raw': {'rms': [44.653, 1.24], 'worst': [1813.983, 49.42], 'bad': [38, 1], 'exclusive': [1, 1]}, 'step': {'rms': [16.828, 0.52], 'worst': [258.848, 4.969], 'bad': [38, 0], 'exclusive': [1, 0]}}",
+        "SUMMARY audit-slam-a-1 10 {'scored': 1858, 'complete': 1814, 'unsupported': 44, 'raw': {'rms': [129.003, 3.82], 'worst': [1792.684, 51.697], 'bad': [83, 10], 'exclusive': [11, 10]}, 'step': {'rms': [23.745, 0.75], 'worst': [226.106, 4.716], 'bad': [76, 0], 'exclusive': [4, 0]}}",
+        "SUMMARY audit-slam-a-0 1 {'scored': 1893, 'complete': 1893, 'unsupported': 0, 'raw': {'rms': [16.853, 0.509], 'worst': [262.104, 4.581], 'bad': [26, 0], 'exclusive': [1, 0]}, 'step': {'rms': [16.708, 0.51], 'worst': [262.104, 4.581], 'bad': [25, 0], 'exclusive': [0, 0]}}",
+        "SUMMARY audit-slam-a-0 10 {'scored': 1824, 'complete': 1824, 'unsupported': 0, 'raw': {'rms': [20.776, 0.829], 'worst': [264.851, 6.117], 'bad': [55, 6], 'exclusive': [1, 0]}, 'step': {'rms': [20.746, 0.828], 'worst': [264.851, 6.117], 'bad': [58, 6], 'exclusive': [4, 0]}}"
+      ]
+    }
+  ],
+  "52047257620": [
+    {
+      "name": "measure (360)",
+      "id": 160929692654,
+      "conclusion": "success",
+      "lines": [
+        "EDGE original 572 dt 0.167315 raw [4136.625657380738, 133.51168443008436] wheel [50.37601793117623, 0.0, 37.452406437283514, 'out', 'out'] laser [36.456852054874254, 0.3934777062933726, 40.88551458248661, 'out', 'out'] ref [57.97835803125158, 2.7506018381442465]",
+        "EDGE audit-360-a 572 dt 0.167315 raw [50.50725993630644, 0.9509269299510126] wheel [50.37601793117623, 0.0, 37.452406437283514, 'in', 'in'] laser [36.456852054874254, 0.3934777062933726, 40.88551458248661, '?', 'in'] ref [57.97835803125158, 2.7506018381442465]",
+        "EDGE audit-360-a 582 dt 0.167899 raw [3542.503762959581, 158.97095133597685] wheel [51.10168351892784, 1.6986757073266465, 52.271430413592824, 'out', 'out'] laser [35.226014006931784, 0.9964344906786673, 46.145844018935136, 'out', 'out'] ref [51.479219108296554, 1.529090471884766]",
+        "EDGE audit-360-b 572 dt 0.167315 raw [52.44298803706575, 0.9192106958320824] wheel [50.37601793117623, 0.0, 37.452406437283514, 'in', 'in'] laser [36.456852054874254, 0.3934777062933726, 40.88551458248661, '?', 'in'] ref [57.97835803125158, 2.7506018381442465]",
+        "EDGE audit-360-b 602 dt 0.098576 raw [3742.090960611179, 132.34832490320503] wheel [0.0, 0.0, 37.452406437283514, 'out', 'out'] laser [1.4107658738352207, 0.0115794403553661, 37.553440637522016, 'out', 'out'] ref [0.17320508075683733, 0.051245824995441114]",
+        "EDGE audit-360-c 572 dt 0.167315 raw [51.550315066822414, 0.9351636542618259] wheel [50.37601793117623, 0.0, 37.452406437283514, 'in', 'in'] laser [36.456852054874254, 0.3934777062933726, 40.88551458248661, '?', 'in'] ref [57.97835803125158, 2.7506018381442465]",
+        "EDGE audit-360-c 578 dt 0.036995 raw [3330.992371661731, 146.95668428706594] wheel [10.785821993136866, 0.3585324194489695, 40.58062497801008, 'out', 'out'] laser [1.334684625515844, 0.027487895479489755, 37.69224653869882, 'out', 'out'] ref [11.080162453682936, 0.46591723394868273]"
+      ]
+    }
+  ],
+  "52047372788": [
+    {
+      "name": "measure (slam)",
+      "id": 160930069528,
+      "conclusion": "success",
+      "lines": [
+        "EDGE original 572 dt 0.036044 raw [4.020838711461999, 0.3437531084979499] wheel [0.0, 0.3522042669652177, 40.525413094991904, 'in', 'in'] laser [1.0354599897662327, 0.15904255879531307, 38.84008594833274, 'in', 'in'] ref [0.547722557505269, 0.3402774903240007]",
+        "EDGE original 793 dt 1.911247 raw [685.8080248406272, 16.329030342439065] wheel [576.5388647450127, 16.662461101751923, 182.14170837711114, '?', 'in'] laser [None, None, None, '?', '?'] ref [566.3911281084831, 16.277667320244348]",
+        "EDGE original 1776 dt 0.032089 raw [4277.847316079049, 113.42588817659194] wheel [9.999538101028998, 0.0, 37.452406437283514, 'out', 'out'] laser [17.313582726677264, 0.4994808463440183, 41.81035564215618, 'out', 'out'] ref [10.728466805652982, 0.7854031305892325]",
+        "EDGE original 1846 dt 0.071177 raw [1737.1929197637564, 57.979543420554535] wheel [21.733281636443458, 1.9165094281943715, 54.17133865656021, 'out', 'out'] laser [12.404141379489152, 0.541173157575994, 42.17410169574067, 'out', 'out'] ref [18.733392645220516, 5.088371804504959]",
+        "EDGE audit-slam-a 572 dt 0.036044 raw [3.8884382183521913, 0.3494212440640341] wheel [0.0, 0.3522042669652177, 40.525413094991904, 'in', 'in'] laser [1.0354599897662327, 0.15904255879531307, 38.84008594833274, 'in', 'in'] ref [0.547722557505269, 0.3402774903240007]",
+        "EDGE audit-slam-a 793 dt 1.911247 raw [675.6533183361098, 16.270160088894173] wheel [576.5388647450127, 16.662461101751923, 182.14170837711114, '?', 'in'] laser [None, None, None, '?', '?'] ref [566.3911281084831, 16.277667320244348]",
+        "EDGE audit-slam-a 1852 dt 0.067818 raw [1833.9915708849273, 51.065836078126885] wheel [None, None, None, '?', '?'] laser [35.76954564223352, 2.6297243746698027, 60.390976313398845, 'out', 'out'] ref [20.00849819451717, 1.6455216868028748]",
+        "EDGE audit-slam-off 572 dt 0.036044 raw [3.4689443339061654, 0.3142861481946722] wheel [0.0, 0.3522042669652177, 40.525413094991904, 'in', 'in'] laser [1.0354599897662327, 0.15904255879531307, 38.84008594833274, 'in', 'in'] ref [0.547722557505269, 0.3402774903240007]",
+        "EDGE audit-slam-off 793 dt 1.911247 raw [752.8785459779949, 16.634050838755293] wheel [576.5388647450127, 16.662461101751923, 182.14170837711114, '?', 'in'] laser [None, None, None, '?', '?'] ref [566.3911281084831, 16.277667320244348]"
+      ]
+    }
+  ],
+  "52046933531": [
+    {
+      "name": "orb (slam-a)",
+      "id": 160928650700,
+      "conclusion": "success",
+      "lines": [
+        "f05a702c9aa0379de7d14067adeade21af1f23939de7cf7e5affa6a9fb896bf6  /tmp/data.tgz",
+        "EVENT MergeLocal 1311878319.697978020 793",
+        "TRACKED 1 2027 2198",
+        "JUMP 1 572 raw 0.0019 0.304 rebase (0.0, 0.0) local (0.0019, 0.304) id map change big reloc inliers [572   0  86   0   0 308]",
+        "JUMP 1 793 raw 0.7324 15.89 rebase (0.0, 0.0) local (0.7324, 15.89) id map change big reloc inliers [793   0 115   0   0  85]",
+        "JUMP 1 1847 raw 1.7484 53.735 rebase (1.7811, 53.006) local (0.0666, 1.382) id map change big reloc inliers [1847    4  132    0 1780   40]",
+        "COUNT 1992 2198"
+      ]
+    },
+    {
+      "name": "orb (slam-b)",
+      "id": 160928650983,
+      "conclusion": "success",
+      "lines": [
+        "f05a702c9aa0379de7d14067adeade21af1f23939de7cf7e5affa6a9fb896bf6  /tmp/data.tgz",
+        "EVENT MergeLocal 1311878313.487577915 810",
+        "EVENT MergeLocal 1311878341.920624018 896",
+        "TRACKED 1 1970 2198",
+        "JUMP 1 572 raw 0.0032 0.344 rebase (0.0, 0.0) local (0.0032, 0.344) id map change big reloc inliers [572   0 114   0   0 246]",
+        "JUMP 1 793 raw 0.7658 16.498 rebase (0.0057, 0.069) local (0.7706, 16.536) id map change big reloc inliers [793   0 145   0   0  98]",
+        "JUMP 1 1787 raw 1.2585 29.864 rebase (1.3023, 33.081) local (0.0485, 3.219) id map change big reloc inliers [1787    3   72    0 1488  274]",
+        "JUMP 1 2115 raw 1.5215 156.354 rebase (1.5138, 156.766) local (0.0131, 0.421) id map change big reloc inliers [2115    5  183    0 2095  232]",
+        "COUNT 1944 2198"
+      ]
+    },
+    {
+      "name": "orb (360-a)",
+      "id": 160928651071,
+      "conclusion": "success",
+      "lines": [
+        "35bd9d764e29a52a90c166ae93fe648a1c540f636c5f690d87aca5f884e2c8ce  /tmp/data.tgz",
+        "EVENT MergeLocal 1311876850.570090055 352",
+        "EVENT CorrectLoop 1311876850.670331955 353",
+        "TRACKED 1 757 830",
+        "JUMP 1 572 raw 0.0508 1.051 rebase (0.0, 0.0) local (0.0508, 1.051) id map change big reloc inliers [572   2  46   0 307 274]",
+        "JUMP 1 579 raw 3.8536 130.514 rebase (3.9085, 133.423) local (0.1005, 2.912) id map change big reloc inliers [579   2  28   0 307 189]",
+        "COUNT 747 830"
+      ]
+    },
+    {
+      "name": "orb (360-b)",
+      "id": 160928651103,
+      "conclusion": "success",
+      "lines": [
+        "35bd9d764e29a52a90c166ae93fe648a1c540f636c5f690d87aca5f884e2c8ce  /tmp/data.tgz",
+        "EVENT MergeLocal 1311876849.671478033 298",
+        "TRACKED 1 720 830",
+        "JUMP 1 572 raw 3.8867 164.972 rebase (3.8802, 165.741) local (0.0509, 0.935) id map change big reloc inliers [572   1  55   0 500 210]",
+        "COUNT 706 830"
+      ]
+    }
+  ],
+  "52047038835": [
+    {
+      "name": "measure (slam)",
+      "id": 160928991973,
+      "conclusion": "success",
+      "lines": [
+        "DETAIL step-slam-a 572 raw/step [[1.891, 0.304], [1.891, 0.304]] [572, 0, 86, 0, 0, 308] []",
+        "DETAIL step-slam-a 793 raw/step [[732.374, 15.89], [732.375, 15.89]] [793, 0, 115, 0, 0, 85] []",
+        "DETAIL step-slam-a 1846 raw/step [[9.418, 1.063], [9.418, 1.063]] [1846, 4, 10, 0, 1780, 358] ['EVENT MergeLocal 1311878319.697978020 793']",
+        "DETAIL step-slam-a 1847 raw/step [[1748.386, 53.735], [66.627, 1.382]] [1847, 4, 132, 0, 1780, 40] []",
+        "CHECK step-slam-a valid/adjacent/frames 1992 2009 2198",
+        "DETAIL step-slam-b 572 raw/step [[3.214, 0.344], [3.214, 0.344]] [572, 0, 114, 0, 0, 246] []",
+        "DETAIL step-slam-b 793 raw/step [[765.782, 16.498], [770.634, 16.536]] [793, 0, 145, 0, 0, 98] []",
+        "DETAIL step-slam-b 1787 raw/step [[1258.461, 29.864], [48.497, 3.219]] [1787, 3, 72, 0, 1488, 274] ['EVENT MergeLocal 1311878313.487577915 810']",
+        "DETAIL step-slam-b 2115 raw/step [[1521.501, 156.354], [13.113, 0.421]] [2115, 5, 183, 0, 2095, 232] ['EVENT MergeLocal 1311878341.920624018 896']",
+        "CHECK step-slam-b valid/adjacent/frames 1944 1957 2198",
+        "RESULT step-slam-a 1 complete/scored 1971 1987 excluded bad [5, 0, 5, 0]",
+        "METRIC step-slam-a 1 raw bad [40, 1, 61, 8] unique [3, 1, 3, 1] rms [43.32, 1.26, 45.8, 1.48] max [1731.44, 51.36, 1733.27, 52.26]",
+        "METRIC step-slam-a 1 step bad [38, 0, 60, 7] unique [1, 0, 2, 0] rms [19.32, 0.52, 24.29, 0.9] max [296.35, 4.15, 320.27, 7.06]",
+        "ERRORS step-slam-a [571.0, 572.0, 1.34, 0.04, 1.93, 0.13, 1.34, 0.04, 1.93, 0.13]",
+        "ERRORS step-slam-a [1846.0, 1847.0, 1731.44, 51.36, 1733.27, 52.26, 49.68, 0.99, 71.96, 3.08]",
+        "RESULT step-slam-a 10 complete/scored 1840 1934 excluded bad [27, 8, 48, 13]",
+        "METRIC step-slam-a 10 raw bad [125, 2, 226, 5] unique [12, 2, 26, 2] rms [62.79, 1.87, 73.35, 2.05] max [1728.33, 53.04, 1744.61, 53.05]",
+        "METRIC step-slam-a 10 step bad [120, 0, 214, 3] unique [7, 0, 14, 0] rms [26.68, 0.73, 45.05, 1.11] max [226.79, 3.72, 364.79, 6.38]",
+        "RESULT step-slam-b 1 complete/scored 1922 1934 excluded bad [2, 0, 2, 0]",
+        "METRIC step-slam-b 1 raw bad [31, 2, 50, 5] unique [3, 2, 5, 2] rms [48.27, 3.63, 51.5, 3.76] max [1501.5, 155.45, 1539.65, 157.16]",
+        "METRIC step-slam-b 1 step bad [30, 0, 47, 3] unique [2, 0, 2, 0] rms [19.98, 0.5, 24.03, 0.84] max [357.46, 4.62, 437.31, 7.29]",
+        "ERRORS step-slam-b [571.0, 572.0, 2.67, 0.0, 3.33, 0.07, 2.67, 0.0, 3.33, 0.07]",
+        "ERRORS step-slam-b [1786.0, 1787.0, 1206.36, 26.2, 1276.08, 33.52, 3.61, 0.44, 11.56, 0.51]",
+        "ERRORS step-slam-b [2114.0, 2115.0, 1501.5, 155.45, 1539.65, 157.16, 6.89, 0.48, 7.2, 0.6]",
+        "RESULT step-slam-b 10 complete/scored 1826 1874 excluded bad [5, 0, 8, 3]",
+        "METRIC step-slam-b 10 raw bad [85, 22, 156, 27] unique [15, 20, 27, 20] rms [105.44, 10.92, 167.88, 11.82] max [1353.11, 156.42, 1942.79, 157.24]",
+        "METRIC step-slam-b 10 step bad [78, 2, 144, 7] unique [8, 0, 15, 0] rms [24.05, 0.76, 43.09, 1.08] max [312.13, 5.3, 449.24, 7.22]"
+      ]
+    },
+    {
+      "name": "measure (360)",
+      "id": 160928992125,
+      "conclusion": "success",
+      "lines": [
+        "DETAIL step-360-a 572 raw/step [[50.831, 1.051], [50.831, 1.051]] [572, 2, 46, 0, 307, 274] []",
+        "DETAIL step-360-a 577 raw/step [[25.29, 1.016], [25.289, 1.016]] [577, 2, 47, 0, 307, 294] ['EVENT MergeLocal 1311876850.570090055 352']",
+        "DETAIL step-360-a 579 raw/step [[3853.561, 130.514], [100.529, 2.912]] [579, 2, 28, 0, 307, 189] []",
+        "DETAIL step-360-a 591 raw/step [[43.334, 0.443], [43.334, 0.443]] [591, 2, 29, 0, 584, 170] ['EVENT CorrectLoop 1311876850.670331955 353']",
+        "CHECK step-360-a valid/adjacent/frames 747 752 830",
+        "DETAIL step-360-b 571 raw/step [[28.778, 0.265], [28.778, 0.265]] [571, 1, 81, 0, 500, 219] ['EVENT MergeLocal 1311876849.671478033 298']",
+        "DETAIL step-360-b 572 raw/step [[3886.651, 164.972], [50.919, 0.935]] [572, 1, 55, 0, 500, 210] []",
+        "CHECK step-360-b valid/adjacent/frames 706 712 830",
+        "RESULT step-360-a 1 complete/scored 747 752 excluded bad [1, 0, 1, 0]",
+        "METRIC step-360-a 1 raw bad [22, 1, 32, 10] unique [1, 1, 1, 1] rms [139.31, 4.72, 144.6, 5.01] max [3754.45, 127.83, 3877.42, 133.17]",
+        "METRIC step-360-a 1 step bad [21, 0, 31, 9] unique [0, 0, 0, 0] rms [23.15, 0.6, 27.97, 1.16] max [274.48, 4.37, 289.49, 8.83]",
+        "ERRORS step-360-a [571.0, 572.0, 7.15, 1.7, 34.03, 2.19, 7.15, 1.7, 34.03, 2.19]",
+        "ERRORS step-360-a [578.0, 579.0, 3754.45, 127.83, 3877.42, 133.17, 1.41, 0.23, 4.97, 0.57]",
+        "RESULT step-360-a 10 complete/scored 702 725 excluded bad [10, 5, 10, 5]",
+        "METRIC step-360-a 10 raw bad [57, 4, 104, 7] unique [5, 4, 3, 4] rms [252.36, 8.98, 296.51, 10.18] max [3341.07, 122.31, 3893.32, 134.19]",
+        "METRIC step-360-a 10 step bad [52, 0, 102, 3] unique [0, 0, 1, 0] rms [30.92, 0.87, 48.13, 1.29] max [202.39, 4.05, 299.23, 5.31]",
+        "RESULT step-360-b 1 complete/scored 706 712 excluded bad [0, 0, 0, 1]",
+        "METRIC step-360-b 1 raw bad [15, 1, 26, 8] unique [1, 1, 2, 1] rms [145.58, 6.13, 147.73, 6.33] max [3828.67, 162.22, 3858.9, 165.53]",
+        "METRIC step-360-b 1 step bad [14, 0, 24, 7] unique [0, 0, 0, 0] rms [20.36, 0.56, 26.75, 1.1] max [235.95, 4.41, 293.54, 9.2]",
+        "ERRORS step-360-b [571.0, 572.0, 3828.67, 162.22, 3858.9, 165.53, 7.06, 1.82, 45.14, 2.19]",
+        "RESULT step-360-b 10 complete/scored 673 687 excluded bad [1, 0, 1, 1]",
+        "METRIC step-360-b 10 raw bad [38, 10, 88, 15] unique [12, 10, 31, 10] rms [427.59, 20.05, 459.28, 20.2] max [3692.29, 165.64, 3867.13, 166.46]",
+        "METRIC step-360-b 10 step bad [27, 0, 58, 6] unique [1, 0, 1, 1] rms [21.52, 0.86, 43.53, 1.26] max [219.96, 3.94, 495.22, 5.29]"
+      ]
+    }
+  ],
+  "52047166391": [
+    {
+      "name": "measure (slam)",
+      "id": 160929403304,
+      "conclusion": "success",
+      "lines": [
+        "RESULT step-slam-a {'unsupported': 94, 'unsupportedAlarm': 5, 'paired': 1840, 'rawUnknown': 1780, 'stepUnknown': 1780, 'rawAlarm': 19, 'rawFalse': 0, 'stepAlarm': 17, 'stepFalse': 0, 'cleared': 2, 'clearedStillBad': 1}",
+        "RESULT step-slam-b {'unsupported': 48, 'unsupportedAlarm': 0, 'paired': 1826, 'rawUnknown': 1771, 'stepUnknown': 1779, 'rawAlarm': 9, 'rawFalse': 0, 'cleared': 9, 'clearedStillBad': 8}"
+      ]
+    },
+    {
+      "name": "measure (360)",
+      "id": 160929403450,
+      "conclusion": "success",
+      "lines": [
+        "RESULT step-360-a {'unsupported': 23, 'unsupportedAlarm': 5, 'paired': 702, 'stepUnknown': 661, 'rawUnknown': 656, 'rawAlarm': 6, 'rawFalse': 0, 'stepAlarm': 2, 'stepFalse': 0, 'cleared': 4, 'clearedStillBad': 0}",
+        "RESULT step-360-b {'unsupported': 14, 'unsupportedAlarm': 0, 'paired': 673, 'stepUnknown': 632, 'rawUnknown': 621, 'rawAlarm': 11, 'rawFalse': 0, 'cleared': 10, 'clearedStillBad': 0, 'stepAlarm': 1, 'stepFalse': 0}"
+      ]
+    }
+  ],
+  "52047530512": [
+    {
+      "name": "measure (360)",
+      "id": 160930591090,
+      "conclusion": "success",
+      "lines": [
+        "DETAIL step-360-a 572 raw/step [[50.831, 1.051], [50.831, 1.051]] [572, 2, 46, 0, 307, 274] []",
+        "DETAIL step-360-a 577 raw/step [[25.29, 1.016], [25.289, 1.016]] [577, 2, 47, 0, 307, 294] ['EVENT MergeLocal 1311876850.570090055 352']",
+        "DETAIL step-360-a 579 raw/step [[3853.561, 130.514], [100.529, 2.912]] [579, 2, 28, 0, 307, 189] []",
+        "DETAIL step-360-a 591 raw/step [[43.334, 0.443], [43.334, 0.443]] [591, 2, 29, 0, 584, 170] ['EVENT CorrectLoop 1311876850.670331955 353']",
+        "CHECK step-360-a valid/adjacent/frames 747 752 830",
+        "DETAIL step-360-b 571 raw/step [[28.778, 0.265], [28.778, 0.265]] [571, 1, 81, 0, 500, 219] ['EVENT MergeLocal 1311876849.671478033 298']",
+        "DETAIL step-360-b 572 raw/step [[3886.651, 164.972], [50.919, 0.935]] [572, 1, 55, 0, 500, 210] []",
+        "CHECK step-360-b valid/adjacent/frames 706 712 830",
+        "SWITCH [579]",
+        "SWITCH [572]",
+        "RESULT step-360-a 1 complete/scored 747 752 excluded bad [1, 0, 1, 0]",
+        "METRIC step-360-a 1 raw bad [22, 1, 32, 10] unique [1, 1, 1, 1] rms [139.31, 4.72, 144.6, 5.01] max [3754.45, 127.83, 3877.42, 133.17]",
+        "METRIC step-360-a 1 step bad [21, 0, 31, 9] unique [0, 0, 0, 0] rms [23.15, 0.6, 27.96, 1.16] max [274.48, 4.37, 289.49, 8.83]",
+        "ERRORS step-360-a [571.0, 572.0, 7.15, 1.7, 34.03, 2.19, 7.15, 1.7, 34.03, 2.19]",
+        "ERRORS step-360-a [578.0, 579.0, 3754.45, 127.83, 3877.42, 133.17, 1.41, 0.23, 4.97, 0.57]",
+        "RESULT step-360-a 10 complete/scored 702 725 excluded bad [10, 5, 10, 5]",
+        "METRIC step-360-a 10 raw bad [57, 4, 104, 7] unique [4, 4, 3, 4] rms [252.36, 8.98, 296.51, 10.18] max [3341.07, 122.31, 3893.32, 134.19]",
+        "METRIC step-360-a 10 step bad [53, 0, 101, 3] unique [0, 0, 0, 0] rms [30.64, 0.88, 48.04, 1.29] max [202.39, 4.1, 299.23, 5.31]",
+        "RESULT step-360-b 1 complete/scored 706 712 excluded bad [0, 0, 0, 1]",
+        "METRIC step-360-b 1 raw bad [15, 1, 26, 8] unique [1, 1, 1, 1] rms [145.58, 6.13, 147.73, 6.33] max [3828.67, 162.22, 3858.9, 165.53]",
+        "METRIC step-360-b 1 step bad [14, 0, 25, 7] unique [0, 0, 0, 0] rms [20.72, 0.56, 27.09, 1.1] max [235.95, 4.41, 293.54, 9.2]",
+        "ERRORS step-360-b [571.0, 572.0, 3828.67, 162.22, 3858.9, 165.53, 7.06, 1.82, 45.14, 2.19]",
+        "RESULT step-360-b 10 complete/scored 673 687 excluded bad [1, 0, 1, 1]",
+        "METRIC step-360-b 10 raw bad [38, 10, 88, 15] unique [9, 10, 3, 10] rms [427.59, 20.05, 459.28, 20.2] max [3692.29, 165.64, 3867.13, 166.46]",
+        "METRIC step-360-b 10 step bad [29, 0, 85, 5] unique [0, 0, 0, 0] rms [23.12, 0.85, 47.6, 1.26] max [219.96, 4.0, 526.37, 5.39]"
+      ]
+    },
+    {
+      "name": "measure (slam)",
+      "id": 160930591270,
+      "conclusion": "success",
+      "lines": [
+        "DETAIL step-slam-a 572 raw/step [[1.891, 0.304], [1.891, 0.304]] [572, 0, 86, 0, 0, 308] []",
+        "DETAIL step-slam-a 793 raw/step [[732.374, 15.89], [732.375, 15.89]] [793, 0, 115, 0, 0, 85] []",
+        "DETAIL step-slam-a 1846 raw/step [[9.418, 1.063], [9.418, 1.063]] [1846, 4, 10, 0, 1780, 358] ['EVENT MergeLocal 1311878319.697978020 793']",
+        "DETAIL step-slam-a 1847 raw/step [[1748.386, 53.735], [66.627, 1.382]] [1847, 4, 132, 0, 1780, 40] []",
+        "CHECK step-slam-a valid/adjacent/frames 1992 2009 2198",
+        "DETAIL step-slam-b 572 raw/step [[3.214, 0.344], [3.214, 0.344]] [572, 0, 114, 0, 0, 246] []",
+        "DETAIL step-slam-b 793 raw/step [[765.782, 16.498], [770.634, 16.536]] [793, 0, 145, 0, 0, 98] []",
+        "DETAIL step-slam-b 1787 raw/step [[1258.461, 29.864], [48.497, 3.219]] [1787, 3, 72, 0, 1488, 274] ['EVENT MergeLocal 1311878313.487577915 810']",
+        "DETAIL step-slam-b 2115 raw/step [[1521.501, 156.354], [13.113, 0.421]] [2115, 5, 183, 0, 2095, 232] ['EVENT MergeLocal 1311878341.920624018 896']",
+        "CHECK step-slam-b valid/adjacent/frames 1944 1957 2198",
+        "SWITCH [1847]",
+        "SWITCH [1787, 2115]",
+        "RESULT step-slam-a 1 complete/scored 1971 1987 excluded bad [5, 0, 5, 0]",
+        "METRIC step-slam-a 1 raw bad [40, 1, 61, 8] unique [1, 1, 0, 1] rms [43.32, 1.26, 45.8, 1.48] max [1731.44, 51.36, 1733.27, 52.26]",
+        "METRIC step-slam-a 1 step bad [39, 0, 61, 7] unique [0, 0, 0, 0] rms [18.88, 0.51, 24.0, 0.9] max [296.35, 4.15, 320.27, 7.06]",
+        "ERRORS step-slam-a [571.0, 572.0, 1.34, 0.04, 1.93, 0.13, 1.34, 0.04, 1.93, 0.13]",
+        "ERRORS step-slam-a [1846.0, 1847.0, 1731.44, 51.36, 1733.27, 52.26, 49.68, 0.99, 71.96, 3.08]",
+        "RESULT step-slam-a 10 complete/scored 1840 1934 excluded bad [27, 8, 48, 13]",
+        "METRIC step-slam-a 10 raw bad [125, 2, 226, 5] unique [1, 2, 1, 2] rms [62.79, 1.87, 73.35, 2.05] max [1728.33, 53.04, 1744.61, 53.05]",
+        "METRIC step-slam-a 10 step bad [124, 0, 225, 3] unique [0, 0, 0, 0] rms [27.81, 0.74, 46.41, 1.13] max [225.44, 3.72, 364.77, 6.38]",
+        "RESULT step-slam-b 1 complete/scored 1922 1934 excluded bad [2, 0, 2, 0]",
+        "METRIC step-slam-b 1 raw bad [31, 2, 50, 5] unique [2, 2, 2, 2] rms [48.27, 3.63, 51.5, 3.76] max [1501.5, 155.45, 1539.65, 157.16]",
+        "METRIC step-slam-b 1 step bad [29, 0, 48, 3] unique [0, 0, 0, 0] rms [19.99, 0.5, 23.9, 0.84] max [357.46, 4.73, 437.31, 7.29]",
+        "ERRORS step-slam-b [571.0, 572.0, 2.67, 0.0, 3.33, 0.07, 2.67, 0.0, 3.33, 0.07]",
+        "ERRORS step-slam-b [1786.0, 1787.0, 1206.36, 26.2, 1276.08, 33.52, 3.61, 0.44, 11.56, 0.51]",
+        "ERRORS step-slam-b [2114.0, 2115.0, 1501.5, 155.45, 1539.65, 157.16, 6.89, 0.48, 7.2, 0.6]",
+        "RESULT step-slam-b 10 complete/scored 1826 1874 excluded bad [5, 0, 8, 3]",
+        "METRIC step-slam-b 10 raw bad [85, 22, 156, 27] unique [11, 20, 9, 20] rms [105.44, 10.92, 167.88, 11.82] max [1353.11, 156.42, 1942.79, 157.24]",
+        "METRIC step-slam-b 10 step bad [74, 2, 147, 7] unique [0, 0, 0, 0] rms [23.9, 0.76, 42.88, 1.09] max [322.02, 5.26, 449.24, 7.22]"
+      ]
+    }
+  ],
+  "52047582159": [
+    {
+      "name": "measure (360)",
+      "id": 160930763253,
+      "conclusion": "success",
+      "lines": [
+        "RESULT step-360-a {'unsupported': 23, 'unsupportedAlarm': 5, 'paired': 702, 'rawUnknown': 656, 'stepUnknown': 660, 'rawAlarm': 6, 'rawFalse': 0, 'stepAlarm': 2, 'stepFalse': 0, 'cleared': 4, 'clearedStillBad': 0}",
+        "RESULT step-360-b {'unsupported': 14, 'unsupportedAlarm': 0, 'paired': 673, 'rawUnknown': 621, 'stepUnknown': 631, 'rawAlarm': 11, 'rawFalse': 0, 'cleared': 10, 'clearedStillBad': 1, 'stepAlarm': 1, 'stepFalse': 0}"
+      ]
+    },
+    {
+      "name": "measure (slam)",
+      "id": 160930763523,
+      "conclusion": "success",
+      "lines": [
+        "RESULT step-slam-a {'unsupported': 94, 'unsupportedAlarm': 5, 'paired': 1840, 'rawUnknown': 1780, 'stepUnknown': 1782, 'rawAlarm': 19, 'rawFalse': 0, 'stepAlarm': 17, 'stepFalse': 0, 'cleared': 2, 'clearedStillBad': 1}",
+        "RESULT step-slam-b {'unsupported': 48, 'unsupportedAlarm': 0, 'paired': 1826, 'rawUnknown': 1771, 'stepUnknown': 1780, 'rawAlarm': 9, 'rawFalse': 0, 'cleared': 9, 'clearedStillBad': 8}"
+      ]
+    }
+  ],
+  "52047678692": [
+    {
+      "name": "proof",
+      "id": 160931083208,
+      "conclusion": "success",
+      "lines": [
+        "'common' depends on axioms: [propext, Quot.sound]",
+        "'compose' depends on axioms: [propext]",
+        "'required' depends on axioms: [propext, Quot.sound]",
+        "'insufficient' depends on axioms: [propext, Quot.sound]",
+        "'recover' depends on axioms: [propext, Quot.sound]",
+        "'uniqueBridge' depends on axioms: [propext, Quot.sound]",
+        "'invariantGate' depends on axioms: [propext, Quot.sound]"
+      ]
+    }
+  ],
+  "52047678744": [
+    {
+      "name": "proof",
+      "id": 160931083455,
+      "conclusion": "success",
+      "lines": [
+        "'common' depends on axioms: [propext, Quot.sound]",
+        "'compose' depends on axioms: [propext]",
+        "'required' depends on axioms: [propext, Quot.sound]",
+        "'insufficient' depends on axioms: [propext, Quot.sound]",
+        "'recover' depends on axioms: [propext, Quot.sound]",
+        "'uniqueBridge' depends on axioms: [propext, Quot.sound]",
+        "'invariantGate' depends on axioms: [propext, Quot.sound]"
+      ]
+    }
+  ]
+}
