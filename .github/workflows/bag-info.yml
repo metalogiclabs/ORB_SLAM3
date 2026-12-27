@@ -1,0 +1,34 @@
+name: Inspect OpenLORIS packaging
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/bag-info.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash qualification/openloris.sh
+          pip install rosbags
+          python - <<'PY'
+          from rosbags.highlevel import AnyReader
+          from pathlib import Path
+          with AnyReader([Path('/tmp/data.bag')]) as r:
+              for c in r.connections:print('TOPIC',c.topic,c.msgtype,c.msgcount)
+              for c in r.connections:
+                  if 'camera_info' in c.topic or c.topic=='/tf_static':
+                      _,t,b=next(r.messages(connections=[c]))
+                      m=r.deserialize(b,c.msgtype)
+                      if hasattr(m,'transforms'):
+                          for a in m.transforms:print('TF',a.header.frame_id,a.child_frame_id,a.transform.translation)
+                      else:print('CAM',c.topic,m.width,m.height,m.K)
+          PY
