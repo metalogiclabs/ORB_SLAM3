@@ -1,0 +1,36 @@
+name: Audit decision reproducibility
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/numeric.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52049780630 -n frozen-$SEQ -D locked
+          (cd locked && sha256sum -c seal)
+          cp locked/*.txt locked/frames .
+          pip install numpy==2.2.6 scipy
+          for cpu in generic Haswell SkylakeX Zen; do
+            if [ "$cpu" = SkylakeX ] && ! grep -q avx512f /proc/cpuinfo; then continue; fi
+            if [ "$cpu" != generic ]; then export OPENBLAS_CORETYPE=$cpu; fi
+            python qualification/physical.py
+            python qualification/stress.py predict
+            mv decisions.json decisions-$cpu.json
+            mv stress.json stress-$cpu.json
+          done
+          sha256sum *.json
+          python qualification/numeric.py
