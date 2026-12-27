@@ -1,0 +1,15 @@
+name: Inspect OpenLORIS packaging
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/loris-info.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          curl -fsSL --retry 2 'https://huggingface.co/api/datasets/shixuesong/openloris-scene' -o meta
+          jq -r '.sha, .siblings[].rfilename' meta | head -100
+          df -h .
