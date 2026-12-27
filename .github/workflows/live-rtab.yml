@@ -1,0 +1,47 @@
+name: RTAB live adapter with installed ROS paths
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/live-rtab.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: [office1-1,office1-2,cafe1-1]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq ros-jazzy-rtabmap libpcl-dev libopencv-dev libboost-serialization-dev libglew-dev libgl1-mesa-dev
+          dpkg-query -W ros-jazzy-rtabmap
+          pip install numpy==2.2.6 scipy rosbags opencv-python-headless==4.11.0.86
+
+          mkdir bin
+          source /opt/ros/jazzy/setup.bash
+          dpkg -L ros-jazzy-rtabmap | grep -E 'lib.*\.so'
+          core=$(find /opt/ros -iname '*rtabmap*core*.so*' | head -1)
+          util=$(find /opt/ros -iname '*rtabmap*utilite*.so*' | head -1)
+          echo "LINK $core $util"
+          g++ -O2 -std=c++17 -I/opt/ros/jazzy/include/rtabmap-0.23 -I/opt/ros/jazzy/include -I/usr/include/eigen3 -I/usr/include/pcl-1.14 qualification/rt-live.cc -o bin/rt-live -L/opt/ros/jazzy/lib "$core" "$util" $(pkg-config --cflags --libs opencv4)
+      - run: |
+          bash qualification/openloris.sh
+          python qualification/openloris.py
+          source /opt/ros/jazzy/setup.bash
+          bin/rt-live > rt.log 2>&1 || { tail -25 rt.log; exit 1; }
+          wc -l rtab-live.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtab-${{ matrix.seq }}
+          path: |
+            frames
+            rtab-live.txt
+            source.sha
+            intrinsics
