@@ -1,0 +1,46 @@
+name: Single-transition reference and physical witnesses
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/boundary.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: ['360']
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for paired native outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in {1..90}; do
+            doneFlag=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52046365648 --jq '.status')
+            if [ "$doneFlag" = completed ]; then break; fi
+            sleep 20
+          done
+          gh run download 52046365648 -p "audit-$SEQ-*" -D data
+          pip install numpy==2.2.6 scipy
+          gh run download 51974683769 -n "locked-$SEQ" -D original
+          (cd original && sha256sum -c seal)
+          cp original/{frames,input.sha,wheel.txt,laser.txt} .
+          cmp input.sha data/audit-360-a/source.sha
+      - name: Independent reference
+        run: |
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          for sha in data/*/source.sha; do sha256sum -c "$sha"; done
+          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > truth.txt
+          python qualification/boundary.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boundaries-${{ matrix.seq }}
+          path: |
+            boundaries.json
