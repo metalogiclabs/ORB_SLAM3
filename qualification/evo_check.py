@@ -64,7 +64,9 @@ def evaluate(folder,engine):
     idx=[i for i in poses if i-1 in poses and (not orb or steps[i,1]==1)]
     assert idx
     observed=[]; want=[]
-    for seq in np.split(idx,np.where(np.diff(idx)!=1)[0]+1):
+    segments=np.split(idx,np.where(np.diff(idx)!=1)[0]+1)
+    longest=max(segments,key=len)
+    for seq in segments:
         k=seq[0]-1
         O=np.eye(4) if orb else odoms[k]
         p=[tum(rows[k][0],poses[k])]; o=[tum(rows[k][0],O)]
@@ -83,7 +85,18 @@ def evaluate(folder,engine):
             rot=A[:3,:3].T@B[:3,:3]@D[:3,:3].T
             angle=np.degrees(np.arctan2(np.linalg.norm(rot-rot.T)/np.sqrt(2),np.trace(rot)-1))
             want.append([rows[i-1][0],rows[i][0],np.linalg.norm(v),np.linalg.norm(w),np.linalg.norm(v-w),angle])
-        observed.extend(run(p,o))
+        data=run(p,o)
+        observed.extend(data)
+        if seq is longest and folder.name in ("step-360-b","frozen-cafe1-2"):
+            import zipfile
+            for col,rel in [(4,"trans_part"),(5,"angle_deg")]:
+                dest=root/f"{folder.name}-{engine}-{rel}.zip"
+                subprocess.run(["evo_rpe","tum",files[1],files[0],"--pose_relation",rel,
+                                "--all_pairs","--save_results",str(dest)],check=True)
+                with zipfile.ZipFile(dest) as z:
+                    vals=np.load(io.BytesIO(z.read("error_array.npy")))
+                np.testing.assert_allclose(data[:,col],vals,atol=1e-8,rtol=0)
+                print("CLI",folder.name,engine,rel,len(vals),"passed")
     x=np.array(observed); y=np.array(want)
     assert np.array_equal(x[:,:2],y[:,:2])
     np.testing.assert_allclose(x[:,2:],y[:,2:],rtol=0,atol=1e-8)
