@@ -1,0 +1,34 @@
+name: Independent historical reference and interpolation
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/ten-independent.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seq: ['360', slam]
+    env:
+      SEQ: ${{ matrix.seq }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for paired native outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52047530512 -n "select-$SEQ" -D checked
+          gh run download 52047582159 -n "selective-alarms-$SEQ" -D labels
+          (cd checked && sha256sum -c seal)
+          (cd labels && sha256sum -c alarm-seal)
+          gh run download 51974683769 -n "locked-$SEQ" -D original
+          (cd original && sha256sum -c seal)
+          file=rgbd_dataset_freiburg2_pioneer_$SEQ
+          curl -fsSL --retry 3 "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/$file.tgz" -o /tmp/data.tgz
+          sha256sum -c original/input.sha
+          tar xOzf /tmp/data.tgz "$file/groundtruth.txt" > gt
+          python qualification/independent-ten.py
