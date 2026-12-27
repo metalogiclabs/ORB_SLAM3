@@ -1,0 +1,20 @@
+name: Check minimum evidence
+on:
+  push:
+    branches: [qualification/pioneer-frame-audit]
+    paths: ['.github/workflows/minimum.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -yqq elan
+          elan default leanprover/lean4:v4.19.0
+          lean qualification/MinimumDistance.lean | tee result
+          test "$(grep -c 'depends on axioms' result)" = 6
+          ! grep -E 'sorryAx|error:' result
