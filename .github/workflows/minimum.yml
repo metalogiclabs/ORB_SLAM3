@@ -1,4 +1,4 @@
-name: Check minimum evidence
+name: Verify minimum evidence
 on:
   push:
     branches: [qualification/pioneer-frame-audit]

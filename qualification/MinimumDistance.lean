@@ -9,10 +9,10 @@ theorem endpoints (a b c d y r : Int) (ab : a ≤ b) (cd : c ≤ d) :
     Covers a b c d y r ↔ y - r ≤ 2 * min a c ∧ 2 * max b d ≤ y + r := by
   constructor
   · intro h
-    have ha := h a (.inl ⟨le_rfl,ab⟩)
-    have hb := h b (.inl ⟨ab,le_rfl⟩)
-    have hc := h c (.inr ⟨le_rfl,cd⟩)
-    have hd := h d (.inr ⟨cd,le_rfl⟩)
+    have ha := h a (.inl ⟨by omega,ab⟩)
+    have hb := h b (.inl ⟨ab,by omega⟩)
+    have hc := h c (.inr ⟨by omega,cd⟩)
+    have hd := h d (.inr ⟨cd,by omega⟩)
     omega
   · intro h x hx
     unfold Possible at hx
