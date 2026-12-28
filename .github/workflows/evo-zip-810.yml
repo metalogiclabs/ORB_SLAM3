@@ -1,0 +1,41 @@
+name: evo 810 saved result replay
+on:
+  push:
+    branches: [ci/evo-810-results]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: metalogiclabs/evo
+          ref: 03ceb51e0f1655d55349d6a2a6156bc27e5db4a8
+          path: upstream
+      - name: Retrieve archived native traces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52082178940 -p 'frozen-*' -D traces
+          gh run download 52046933531 -p 'step-*' -D traces
+          find traces -type f -printf '%p %s\n'
+          for f in traces/frozen-*; do (cd "$f" && sha256sum -c seal); done
+      - name: Evaluate
+        run: |
+          pip -q install ./upstream black ruff pytest mypy types-PyYAML
+          test "$(git -C upstream rev-parse HEAD)" = 03ceb51e0f1655d55349d6a2a6156bc27e5db4a8
+          cd upstream
+          black --check --diff contrib/paired_rpe.py
+          ruff check contrib/paired_rpe.py
+          python -u ../qualification/check_zips.py
+      - name: Upstream Linux checks
+        working-directory: upstream
+        run: |
+          evo_config show --brief --no_color
+          mypy .
+          ruff check evo/ examples/ test/
+          black --check .
+          pytest -q
